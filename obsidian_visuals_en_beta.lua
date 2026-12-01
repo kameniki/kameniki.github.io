@@ -33,6 +33,11 @@
 -- tables; the language is picked in UI Settings > Menu > Language, saved to
 -- ObsidianVisuals/language.txt; changing it unloads and relaunches the script automatically. (Free translation APIs
 -- were unreachable from the build environment, so translations are baked in.)
+-- Also added (2026-12-02): a Peer Sync box in the Visuals tab — script users in
+-- the same server share their effect state (wings / halo / trail / ForceField /
+-- rainbow) and executor name through the user's Cloudflare Worker
+-- (ovsync.yk8c8kpv49.workers.dev, KV-backed, 90 s TTL), and each client mirrors
+-- the others' effects locally and shows the executor name above their heads.
 -- Also added (2026-12-02): an Avatar Sync box in the Visuals tab — pick a target
 -- player and, on your screen only, you (and optionally everyone) wear their
 -- avatar; originals are restored on disable/unload. Local-only by design:
@@ -232,6 +237,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
 		["Target not found."] = "同期先が見つかりません。",
+		["Peer Sync"] = "ピア同期",
+		["Enable Peer Sync"] = "ピア同期を有効化",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "このサーバーの他の実行者と、同期サーバー経由でエフェクト状態を共有し、相手のエフェクトを自分の画面に再現します。",
+		["HTTP requests are not supported by this executor."] = "このエグゼキューターはHTTPリクエストに対応していません。",
+		["Peer sync needs a server with a JobId."] = "ピア同期にはJobIdのあるサーバーが必要です。",
+		["Peers connected: %d"] = "接続中のピア: %d人",
+		["Not connected"] = "未接続",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "あなたの画面では、あなた（と全員）が同期先のアバターになります。他の人には見えません。",
 		["Rain Sound Volume"] = "雨音の音量",
 		["Rainbow (cycles through colors)"] = "レインボー（色が循環します）",
@@ -384,6 +396,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
+		["Peer Sync"] = "피어 동기화",
+		["Enable Peer Sync"] = "피어 동기화 켜기",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "같은 서버의 다른 사용자와 동기화 서버를 통해 이펙트 상태를 공유하고, 상대의 이펙트를 내 화면에 재현합니다.",
+		["HTTP requests are not supported by this executor."] = "이 이그제큐터는 HTTP 요청을 지원하지 않습니다.",
+		["Peer sync needs a server with a JobId."] = "피어 동기화에는 JobId가 있는 서버가 필요합니다.",
+		["Peers connected: %d"] = "연결된 피어: %d명",
+		["Not connected"] = "연결 안 됨",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "내 화면에서만 나와 (선택 시) 전원이 대상의 아바타가 됩니다. 다른 사람에게는 보이지 않습니다.",
 		["Rain Sound Volume"] = "빗소리 볼륨",
 		["Rainbow (cycles through colors)"] = "무지개 (색상 순환)",
@@ -536,6 +555,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
 		["Target not found."] = "找不到同步目标。",
+		["Peer Sync"] = "同伴同步",
+		["Enable Peer Sync"] = "启用同伴同步",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "通过同步服务器与本服务器的其他使用者共享特效状态，并在你的屏幕上再现对方的特效。",
+		["HTTP requests are not supported by this executor."] = "此执行器不支持 HTTP 请求。",
+		["Peer sync needs a server with a JobId."] = "同伴同步需要有 JobId 的服务器。",
+		["Peers connected: %d"] = "已连接的同伴: %d",
+		["Not connected"] = "未连接",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "只在你的屏幕上，你（以及可选的所有人）会变成目标的头像。其他玩家看不到。",
 		["Rain Sound Volume"] = "雨声音量",
 		["Rainbow (cycles through colors)"] = "彩虹（颜色循环）",
@@ -688,6 +714,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Objetivo no encontrado.",
+		["Peer Sync"] = "Sincronización entre pares",
+		["Enable Peer Sync"] = "Activar sincronización entre pares",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Comparte tu estado de efectos con otros usuarios del script en este servidor a través del servidor de sincronización y reproduce los suyos en tu pantalla.",
+		["HTTP requests are not supported by this executor."] = "Este ejecutor no admite solicitudes HTTP.",
+		["Peer sync needs a server with a JobId."] = "La sincronización entre pares necesita un servidor con JobId.",
+		["Peers connected: %d"] = "Pares conectados: %d",
+		["Not connected"] = "Sin conexión",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Solo en tu pantalla, tú (y opcionalmente todos) llevan el avatar del objetivo. Los demás no lo ven.",
 		["Rain Sound Volume"] = "Volumen del sonido de lluvia",
 		["Rainbow (cycles through colors)"] = "Arcoíris (cicla colores)",
@@ -840,6 +873,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Alvo não encontrado.",
+		["Peer Sync"] = "Sincronização entre pares",
+		["Enable Peer Sync"] = "Ativar sincronização entre pares",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Compartilha seu estado de efeitos com outros usuários do script neste servidor pelo servidor de sincronização e reproduz os deles na sua tela.",
+		["HTTP requests are not supported by this executor."] = "Este executor não suporta requisições HTTP.",
+		["Peer sync needs a server with a JobId."] = "A sincronização entre pares precisa de um servidor com JobId.",
+		["Peers connected: %d"] = "Pares conectados: %d",
+		["Not connected"] = "Não conectado",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Apenas na sua tela, você (e opcionalmente todos) usa o avatar do alvo. Os outros não veem.",
 		["Rain Sound Volume"] = "Volume do som da chuva",
 		["Rainbow (cycles through colors)"] = "Arco-íris (cicla cores)",
@@ -992,6 +1032,13 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
 		["Target not found."] = "Цель не найдена.",
+		["Peer Sync"] = "Синхронизация между игроками",
+		["Enable Peer Sync"] = "Включить синхронизацию между игроками",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Делится вашим состоянием эффектов с другими пользователями скрипта на этом сервере через сервер синхронизации и воспроизводит их эффекты на вашем экране.",
+		["HTTP requests are not supported by this executor."] = "Этот исполнитель не поддерживает HTTP-запросы.",
+		["Peer sync needs a server with a JobId."] = "Для синхронизации нужен сервер с JobId.",
+		["Peers connected: %d"] = "Подключено игроков: %d",
+		["Not connected"] = "Нет подключения",
 		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Только на вашем экране вы (и при желании все) носите аватар цели. Другие этого не видят.",
 		["Rain Sound Volume"] = "Громкость звука дождя",
 		["Rainbow (cycles through colors)"] = "Радуга (переливание цветов)",
@@ -3416,6 +3463,426 @@ local function stopAvatarSync()
 	avatarSync.signature = nil
 end
 
+-- ===== Peer sync (via the user's Cloudflare Worker) =====
+-- Roblox gives clients no way to talk to each other, so script users share
+-- their state through a tiny external relay instead: every few seconds each
+-- client POSTs {userId, jobId, executor, fx} to the worker and GETs the
+-- states reported for the same JobId. Peers found that way get local mirror
+-- rigs (wings / halo / trail built like the player's own, ForceField
+-- material on their character) plus a BillboardGui above their head showing
+-- their executor name. Everything is still local-only: nothing here changes
+-- what non-users see. Worker: ~/workspace/cloudflare/ovsync-worker.js
+-- (KV namespace OVSYNC, entries expire after 90 s without a heartbeat).
+local PEER_SYNC_URL = "https://ovsync.yk8c8kpv49.workers.dev"
+local PEER_SYNC_KEY = "ovsync-v1"
+local HttpService = game:GetService("HttpService")
+
+local peerState = {
+	enabled = false,
+	rigs = {},
+	connections = {},
+	statusLabel = nil,
+}
+
+local function peerHttpRequest()
+	local f = nil
+	pcall(function()
+		if syn and syn.request then
+			f = syn.request
+		elseif http_request then
+			f = http_request
+		elseif request then
+			f = request
+		elseif http and http.request then
+			f = http.request
+		end
+	end)
+	return f
+end
+
+local function peerCall(method, path, body)
+	local req = peerHttpRequest()
+	if not req then
+		return nil
+	end
+	local ok, res = pcall(function()
+		return req({
+			Url = PEER_SYNC_URL .. path,
+			Method = method,
+			Headers = {
+				["Content-Type"] = "application/json",
+				["X-App-Key"] = PEER_SYNC_KEY,
+			},
+			Body = body and HttpService:JSONEncode(body) or nil,
+		})
+	end)
+	if not ok or not res or not res.Body then
+		return nil
+	end
+	local dok, decoded = pcall(function()
+		return HttpService:JSONDecode(res.Body)
+	end)
+	if not dok then
+		return nil
+	end
+	return decoded
+end
+
+local function myExecutorName()
+	local name = "Unknown"
+	pcall(function()
+		if identifyexecutor then
+			local n, v = identifyexecutor()
+			name = tostring(n)
+			if v then
+				name = name .. " " .. tostring(v)
+			end
+		end
+	end)
+	return name
+end
+
+local function myPeerState()
+	return {
+		userId = LocalPlayer.UserId,
+		jobId = game.JobId,
+		placeId = game.PlaceId,
+		name = LocalPlayer.Name,
+		executor = myExecutorName(),
+		fx = {
+			wings = tg("AngelToggle"),
+			halo = tg("HaloToggle"),
+			trail = tg("TrailToggle"),
+			forcefield = tg("ForceFieldToggle"),
+			rainbow = tg("RainbowToggle"),
+		},
+	}
+end
+
+local function newPeerHaloRing(parent, size, name)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Name = name
+	pe.Texture = "rbxassetid://8819682608"
+	pe.Rate = 7
+	pe.Lifetime = NumberRange.new(1, 1)
+	pe.Speed = NumberRange.new(0.001, 0.001)
+	pe.RotSpeed = NumberRange.new(-400, 400)
+	pe.Rotation = NumberRange.new(0, 360)
+	pe.Size = size
+	pe.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.2, 0),
+		NumberSequenceKeypoint.new(0.8, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	pe.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+	pe.LightEmission = 1
+	pe.Brightness = 2
+	pe.SpreadAngle = Vector2.new(5, 5)
+	pe.LockedToPart = true
+	pe.Shape = Enum.ParticleEmitterShape.Box
+	pe.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	pe.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	pe.Orientation = Enum.ParticleOrientation.VelocityPerpendicular
+	pe.Parent = parent
+	return pe
+end
+
+local function buildPeerRig(player, state)
+	local rig = {
+		userId = player.UserId,
+		fx = state.fx or {},
+		ffOriginals = setmetatable({}, { __mode = "k" }),
+		charRef = nil,
+	}
+	local folder = Instance.new("Folder")
+	folder.Name = "OVPeerFx_" .. player.UserId
+	folder.Parent = workspace_
+	rig.folder = folder
+
+	local haloPart = Instance.new("Part")
+	haloPart.Name = "HaloPart"
+	haloPart.Size = Vector3.new(2, 1, 1)
+	haloPart.Material = Enum.Material.ForceField
+	haloPart.Anchored = true
+	haloPart.CanCollide = false
+	haloPart.Transparency = 1
+	haloPart.Parent = folder
+	local haloAtt = Instance.new("Attachment")
+	haloAtt.CFrame = haloAttachment.CFrame
+	haloAtt.Visible = false
+	haloAtt.Parent = haloPart
+	rig.haloPart = haloPart
+	rig.haloEmitters = {
+		newPeerHaloRing(haloAtt, NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 2.5),
+			NumberSequenceKeypoint.new(1, 3),
+		}), "Ring1"),
+		newPeerHaloRing(haloAtt, NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 2),
+			NumberSequenceKeypoint.new(1, 3),
+		}), "Ring2"),
+	}
+
+	local wingPart = Instance.new("Part")
+	wingPart.Name = "AngelRoot"
+	wingPart.Size = Vector3.new(2, 2, 1)
+	wingPart.Material = Enum.Material.ForceField
+	wingPart.Anchored = true
+	wingPart.CanCollide = false
+	wingPart.Transparency = 1
+	wingPart.Parent = folder
+	local wAttL = Instance.new("Attachment")
+	wAttL.CFrame = attL.CFrame
+	wAttL.Parent = wingPart
+	local wAttR = Instance.new("Attachment")
+	wAttR.CFrame = attR.CFrame
+	wAttR.Parent = wingPart
+	local wAttC = Instance.new("Attachment")
+	wAttC.CFrame = attCenter.CFrame
+	wAttC.Parent = wingPart
+	rig.wingPart = wingPart
+	rig.wingEmitters = {
+		mkWingParticle(wAttL, Enum.NormalId.Back),
+		mkWingParticle(wAttR, Enum.NormalId.Front),
+		mkAmbientParticle(wAttC),
+	}
+
+	local trailRoot = Instance.new("Part")
+	trailRoot.Name = "TrailRoot"
+	trailRoot.Size = Vector3.new(0.1, 0.1, 0.1)
+	trailRoot.Transparency = 1
+	trailRoot.Anchored = true
+	trailRoot.CanCollide = false
+	trailRoot.Massless = true
+	trailRoot.Parent = folder
+	local tAtt0 = Instance.new("Attachment")
+	tAtt0.Position = Vector3.new(0, 0.5, 0)
+	tAtt0.Parent = trailRoot
+	local tAtt1 = Instance.new("Attachment")
+	tAtt1.Position = Vector3.new(0, -0.5, 0)
+	tAtt1.Parent = trailRoot
+	local tr = Instance.new("Trail")
+	tr.Attachment0 = tAtt0
+	tr.Attachment1 = tAtt1
+	tr.Lifetime = 0.4
+	tr.MinLength = 0.01
+	tr.FaceCamera = true
+	tr.LightEmission = 1
+	tr.LightInfluence = 0
+	tr.Brightness = 2
+	tr.WidthScale = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.4, 0.6),
+		NumberSequenceKeypoint.new(0.7, 0.25),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	tr.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0),
+		NumberSequenceKeypoint.new(0.5, 0.1),
+		NumberSequenceKeypoint.new(0.8, 0.5),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	tr.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+	tr.Parent = trailRoot
+	rig.trailRoot = trailRoot
+	rig.trail = tr
+
+	local tag = Instance.new("BillboardGui")
+	tag.Name = "OVPeerTag"
+	tag.Size = UDim2.new(6, 0, 1, 0)
+	tag.StudsOffset = Vector3.new(0, 3.4, 0)
+	tag.AlwaysOnTop = true
+	tag.MaxDistance = 80
+	local tagLabel = Instance.new("TextLabel")
+	tagLabel.Size = UDim2.new(1, 0, 1, 0)
+	tagLabel.BackgroundTransparency = 0.45
+	tagLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	tagLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	tagLabel.Font = Enum.Font.GothamBold
+	tagLabel.TextScaled = true
+	tagLabel.Text = state.executor or "Unknown"
+	tagLabel.Parent = tag
+	rig.tag = tag
+	rig.tagLabel = tagLabel
+
+	return rig
+end
+
+local function peerForceField(rig, character, on)
+	if on then
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				if rig.ffOriginals[obj] == nil then
+					rig.ffOriginals[obj] = obj.Material
+				end
+				obj.Material = Enum.Material.ForceField
+			end
+		end
+	else
+		for part, material in pairs(rig.ffOriginals) do
+			if part and part.Parent then
+				part.Material = material
+			end
+		end
+		rig.ffOriginals = setmetatable({}, { __mode = "k" })
+	end
+end
+
+local function removePeerRig(userId)
+	local rig = peerState.rigs[userId]
+	if not rig then
+		return
+	end
+	peerState.rigs[userId] = nil
+	for part, material in pairs(rig.ffOriginals) do
+		if part and part.Parent then
+			part.Material = material
+		end
+	end
+	if rig.folder then
+		rig.folder:Destroy()
+	end
+	if rig.tag then
+		rig.tag:Destroy()
+	end
+end
+
+local function applyPeerFx(rig, player, state)
+	rig.fx = state.fx or {}
+	if rig.tagLabel and state.executor then
+		rig.tagLabel.Text = state.executor
+	end
+	local char = player.Character
+	if char then
+		peerForceField(rig, char, rig.fx.forcefield == true)
+	end
+end
+
+local function peerFrameLoop()
+	for userId, rig in pairs(peerState.rigs) do
+		local player = AVPlayers:GetPlayerByUserId(userId)
+		local char = player and player.Character
+		if char then
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			local head = char:FindFirstChild("Head")
+			if hrp then
+				rig.wingPart.CFrame = hrp.CFrame
+				rig.trailRoot.CFrame = hrp.CFrame
+			end
+			if head then
+				rig.haloPart.CFrame = CFrame.new(head.Position.X, head.Position.Y + 1.5, head.Position.Z)
+				if rig.tag.Parent ~= head then
+					rig.tag.Parent = head
+				end
+			end
+			local color = rig.fx.rainbow and Color3.fromHSV(vState.hue, 0.85, 1) or Color3.fromRGB(133, 220, 255)
+			local seq = ColorSequence.new(color)
+			for _, pe in ipairs(rig.wingEmitters) do
+				pe.Enabled = rig.fx.wings == true
+				pe.Color = seq
+			end
+			for _, pe in ipairs(rig.haloEmitters) do
+				pe.Enabled = rig.fx.halo == true
+				pe.Color = seq
+			end
+			rig.trail.Enabled = rig.fx.trail == true
+			rig.trail.Color = seq
+			if rig.charRef ~= char then
+				rig.charRef = char
+				if rig.fx.forcefield then
+					peerForceField(rig, char, true)
+				end
+			end
+		end
+	end
+end
+
+local function reconcilePeers(states)
+	local now = os.time() * 1000
+	local seen = {}
+	for _, st in ipairs(states) do
+		if st.userId ~= LocalPlayer.UserId and (not st.ts or now - st.ts < 60000) then
+			local player = AVPlayers:GetPlayerByUserId(st.userId)
+			if player then
+				seen[st.userId] = true
+				local rig = peerState.rigs[st.userId]
+				if not rig then
+					rig = buildPeerRig(player, st)
+					peerState.rigs[st.userId] = rig
+				end
+				applyPeerFx(rig, player, st)
+			end
+		end
+	end
+	for userId in pairs(peerState.rigs) do
+		if not seen[userId] then
+			removePeerRig(userId)
+		end
+	end
+	if peerState.statusLabel then
+		local n = 0
+		for _ in pairs(peerState.rigs) do
+			n = n + 1
+		end
+		peerState.statusLabel:SetText(string.format(t("Peers connected: %d"), n))
+	end
+end
+
+local function startPeerSync()
+	if peerState.enabled then
+		return
+	end
+	if not peerHttpRequest() then
+		Library:Notify({ Title = t("Peer Sync"), Description = t("HTTP requests are not supported by this executor."), Time = 5 })
+		if Toggles.PeerSyncToggle then
+			Toggles.PeerSyncToggle:SetValue(false)
+		end
+		return
+	end
+	if game.JobId == "" then
+		Library:Notify({ Title = t("Peer Sync"), Description = t("Peer sync needs a server with a JobId."), Time = 5 })
+		if Toggles.PeerSyncToggle then
+			Toggles.PeerSyncToggle:SetValue(false)
+		end
+		return
+	end
+	peerState.enabled = true
+	table.insert(peerState.connections, RunService.RenderStepped:Connect(peerFrameLoop))
+	task.spawn(function()
+		while peerState.enabled and not Library.Unloaded do
+			peerCall("POST", "/report", myPeerState())
+			local res = peerCall("GET", "/peers?jobId=" .. HttpService:UrlEncode(game.JobId))
+			if res and res.peers then
+				reconcilePeers(res.peers)
+			end
+			task.wait(8)
+		end
+	end)
+end
+
+local function stopPeerSync()
+	if not peerState.enabled then
+		return
+	end
+	peerState.enabled = false
+	for _, conn in ipairs(peerState.connections) do
+		pcall(function()
+			conn:Disconnect()
+		end)
+	end
+	peerState.connections = {}
+	task.spawn(function()
+		peerCall("POST", "/leave", { userId = LocalPlayer.UserId, jobId = game.JobId })
+	end)
+	for userId in pairs(peerState.rigs) do
+		removePeerRig(userId)
+	end
+	if peerState.statusLabel then
+		peerState.statusLabel:SetText(t("Not connected"))
+	end
+end
+
 ----------------------------------------------------------------
 -- Visuals tab UI
 ----------------------------------------------------------------
@@ -3854,6 +4321,23 @@ AvatarBox:AddButton({
 	end,
 })
 
+local PeerBox = Tabs.Visuals:AddRightGroupbox(t("Peer Sync"), "network")
+
+PeerBox:AddToggle("PeerSyncToggle", {
+	Text = t("Enable Peer Sync"),
+	Default = false,
+	Tooltip = t("Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."),
+	Callback = function(Value)
+		if Value then
+			startPeerSync()
+		else
+			stopPeerSync()
+		end
+	end,
+})
+
+peerState.statusLabel = PeerBox:AddLabel(t("Not connected"))
+
 local MusicBox = Tabs.Visuals:AddRightGroupbox("turtlemusic", "music")
 
 MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
@@ -3986,6 +4470,7 @@ function VisualsAPI.Cleanup()
 	destroyRainSound()
 	removeSkybox()
 	stopAvatarSync()
+	stopPeerSync()
 	stopMusic()
 	if startupSong then
 		startupSong:Destroy()
