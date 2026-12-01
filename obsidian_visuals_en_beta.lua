@@ -35,13 +35,13 @@
 -- were unreachable from the build environment, so translations are baked in.)
 -- Also added (2026-12-02): a Peer Sync box in the Visuals tab — script users in
 -- the same server share their effect state (wings / halo / trail / ForceField /
--- rainbow) and executor name through the user's Cloudflare Worker
--- (ovsync.yk8c8kpv49.workers.dev, KV-backed, 90 s TTL), and each client mirrors
--- the others' effects locally and shows the executor name above their heads.
--- Also added (2026-12-02): an Avatar Sync box in the Visuals tab — pick a target
--- player and, on your screen only, you (and optionally everyone) wear their
--- avatar; originals are restored on disable/unload. Local-only by design:
--- a client script cannot change what other players' clients render.
+-- rainbow), executor name, bio, country and device through the user's
+-- Cloudflare Worker (ovsync.yk8c8kpv49.workers.dev, KV-backed, 90 s TTL), and
+-- each client mirrors the others' effects locally and shows a 3-line tag above
+-- their heads. Also via the same worker: proximity peer music (the peer's
+-- turtlemusic track played in 3D at their position when the same file is
+-- available locally) and a Peer Chat box (per-server messages, 10 min TTL).
+-- The earlier Avatar Sync box was removed on 2026-12-02 at the user's request.
 -- Also added (2026-12-01): a Skybox box in the Visuals tab — custom Sky presets.
 -- The "owner" set downloads its six faces from the user's GitHub repo and applies
 -- them via getcustomasset; the game's own Sky is parked and restored on disable.
@@ -237,6 +237,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
 		["Target not found."] = "同期先が見つかりません。",
+		["Profile Message"] = "プロフィールメッセージ",
+		["Write a short bio"] = "自己紹介を書く",
+		["Peer Music"] = "ピア音楽",
+		["Peer Music Volume"] = "ピア音楽の音量",
+		["Peer Chat"] = "ピアチャット",
+		["Send"] = "送信",
+		["Message"] = "メッセージ",
+		["No messages yet."] = "まだメッセージがありません。",
 		["Peer Sync"] = "ピア同期",
 		["Enable Peer Sync"] = "ピア同期を有効化",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "このサーバーの他の実行者と、同期サーバー経由でエフェクト状態を共有し、相手のエフェクトを自分の画面に再現します。",
@@ -396,6 +404,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
+		["Profile Message"] = "프로필 메시지",
+		["Write a short bio"] = "자기소개를 입력",
+		["Peer Music"] = "피어 음악",
+		["Peer Music Volume"] = "피어 음악 볼륨",
+		["Peer Chat"] = "피어 채팅",
+		["Send"] = "보내기",
+		["Message"] = "메시지",
+		["No messages yet."] = "아직 메시지가 없습니다.",
 		["Peer Sync"] = "피어 동기화",
 		["Enable Peer Sync"] = "피어 동기화 켜기",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "같은 서버의 다른 사용자와 동기화 서버를 통해 이펙트 상태를 공유하고, 상대의 이펙트를 내 화면에 재현합니다.",
@@ -555,6 +571,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
 		["Target not found."] = "找不到同步目标。",
+		["Profile Message"] = "个人简介",
+		["Write a short bio"] = "写一句自我介绍",
+		["Peer Music"] = "同伴音乐",
+		["Peer Music Volume"] = "同伴音乐音量",
+		["Peer Chat"] = "同伴聊天",
+		["Send"] = "发送",
+		["Message"] = "消息",
+		["No messages yet."] = "暂无消息。",
 		["Peer Sync"] = "同伴同步",
 		["Enable Peer Sync"] = "启用同伴同步",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "通过同步服务器与本服务器的其他使用者共享特效状态，并在你的屏幕上再现对方的特效。",
@@ -714,6 +738,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Objetivo no encontrado.",
+		["Profile Message"] = "Mensaje de perfil",
+		["Write a short bio"] = "Escribe una breve bio",
+		["Peer Music"] = "Música de pares",
+		["Peer Music Volume"] = "Volumen de música de pares",
+		["Peer Chat"] = "Chat entre pares",
+		["Send"] = "Enviar",
+		["Message"] = "Mensaje",
+		["No messages yet."] = "Aún no hay mensajes.",
 		["Peer Sync"] = "Sincronización entre pares",
 		["Enable Peer Sync"] = "Activar sincronización entre pares",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Comparte tu estado de efectos con otros usuarios del script en este servidor a través del servidor de sincronización y reproduce los suyos en tu pantalla.",
@@ -873,6 +905,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Alvo não encontrado.",
+		["Profile Message"] = "Mensagem de perfil",
+		["Write a short bio"] = "Escreva uma bio curta",
+		["Peer Music"] = "Música de pares",
+		["Peer Music Volume"] = "Volume da música de pares",
+		["Peer Chat"] = "Chat entre pares",
+		["Send"] = "Enviar",
+		["Message"] = "Mensagem",
+		["No messages yet."] = "Ainda não há mensagens.",
 		["Peer Sync"] = "Sincronização entre pares",
 		["Enable Peer Sync"] = "Ativar sincronização entre pares",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Compartilha seu estado de efeitos com outros usuários do script neste servidor pelo servidor de sincronização e reproduz os deles na sua tela.",
@@ -1032,6 +1072,14 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
 		["Target not found."] = "Цель не найдена.",
+		["Profile Message"] = "Сообщение профиля",
+		["Write a short bio"] = "Напишите коротко о себе",
+		["Peer Music"] = "Музыка игроков",
+		["Peer Music Volume"] = "Громкость музыки игроков",
+		["Peer Chat"] = "Чат игроков",
+		["Send"] = "Отправить",
+		["Message"] = "Сообщение",
+		["No messages yet."] = "Пока нет сообщений.",
 		["Peer Sync"] = "Синхронизация между игроками",
 		["Enable Peer Sync"] = "Включить синхронизацию между игроками",
 		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Делится вашим состоянием эффектов с другими пользователями скрипта на этом сервере через сервер синхронизации и воспроизводит их эффекты на вашем экране.",
@@ -3277,192 +3325,6 @@ local function applySkybox()
 	end)
 end
 
--- ===== Avatar sync =====
--- "Sync" here is local-only, because a client script cannot change what
--- other players' clients render: pick a target player and, on YOUR screen,
--- you (and optionally everyone else) wear the target's avatar. If every
--- script user picks the same target, the group matches on every screen.
--- Original avatars are snapshotted before anything is applied and restored
--- when the feature is turned off or the script unloads. A slow loop follows
--- the target's outfit changes and reapplies after respawns.
-local AVPlayers = game:GetService("Players")
-local AVLocalPlayer = AVPlayers.LocalPlayer
-
-local avatarSync = {
-	enabled = false,
-	description = nil,
-	signature = nil,
-	originals = {},
-	connections = {},
-}
-
-local function avatarDescSignature(d)
-	return table.concat({
-		tostring(d.Shirt),
-		tostring(d.Pants),
-		tostring(d.GraphicTShirt),
-		tostring(d.Face),
-		tostring(d.Head),
-		tostring(d.Torso),
-		tostring(#d.AccessoryBlob),
-	}, "|")
-end
-
-local function avatarHumanoid(player)
-	local char = player and player.Character
-	return char and char:FindFirstChildOfClass("Humanoid")
-end
-
-local function snapshotOriginal(player)
-	if avatarSync.originals[player.UserId] then
-		return
-	end
-	local hum = avatarHumanoid(player)
-	if hum then
-		local ok, desc = pcall(function()
-			return hum:GetAppliedDescription()
-		end)
-		if ok and desc then
-			avatarSync.originals[player.UserId] = desc
-		end
-	end
-end
-
-local function applyAvatarDesc(player, desc)
-	local hum = avatarHumanoid(player)
-	if hum and desc then
-		pcall(function()
-			hum:ApplyDescription(desc)
-		end)
-	end
-end
-
-local function avatarTargetPlayer()
-	local name = op("AvatarSyncTarget")
-	if not name then
-		return nil
-	end
-	return AVPlayers:FindFirstChild(name)
-end
-
-local function applyAvatarSyncAll()
-	local desc = avatarSync.description
-	if not desc then
-		return
-	end
-	for _, player in ipairs(AVPlayers:GetPlayers()) do
-		snapshotOriginal(player)
-	end
-	applyAvatarDesc(AVLocalPlayer, desc)
-	if tg("AvatarSyncOthers") then
-		for _, player in ipairs(AVPlayers:GetPlayers()) do
-			if player ~= AVLocalPlayer then
-				applyAvatarDesc(player, desc)
-			end
-		end
-	end
-end
-
-local function refreshAvatarTarget()
-	local target = avatarTargetPlayer()
-	local hum = target and avatarHumanoid(target)
-	if not hum then
-		return false
-	end
-	local ok, desc = pcall(function()
-		return hum:GetAppliedDescription()
-	end)
-	if not ok or not desc then
-		return false
-	end
-	avatarSync.description = desc
-	avatarSync.signature = avatarDescSignature(desc)
-	return true
-end
-
-local function restoreAvatars()
-	for _, player in ipairs(AVPlayers:GetPlayers()) do
-		local orig = avatarSync.originals[player.UserId]
-		if orig then
-			applyAvatarDesc(player, orig)
-		end
-	end
-end
-
-local function hookAvatarPlayer(player)
-	local conn = player.CharacterAdded:Connect(function()
-		if avatarSync.enabled then
-			task.wait(0.5)
-			snapshotOriginal(player)
-			if avatarSync.description then
-				if player == AVLocalPlayer or tg("AvatarSyncOthers") then
-					applyAvatarDesc(player, avatarSync.description)
-				end
-			end
-		end
-	end)
-	table.insert(avatarSync.connections, conn)
-end
-
-local function startAvatarSync()
-	if avatarSync.enabled then
-		return
-	end
-	if not refreshAvatarTarget() then
-		Library:Notify({ Title = t("Avatar Sync"), Description = t("Target not found."), Time = 4 })
-		if Toggles.AvatarSyncToggle then
-			Toggles.AvatarSyncToggle:SetValue(false)
-		end
-		return
-	end
-	avatarSync.enabled = true
-	for _, player in ipairs(AVPlayers:GetPlayers()) do
-		snapshotOriginal(player)
-		hookAvatarPlayer(player)
-	end
-	table.insert(avatarSync.connections, AVPlayers.PlayerAdded:Connect(function(player)
-		snapshotOriginal(player)
-		hookAvatarPlayer(player)
-	end))
-	applyAvatarSyncAll()
-	task.spawn(function()
-		while avatarSync.enabled and not Library.Unloaded do
-			task.wait(4)
-			if not avatarSync.enabled then
-				break
-			end
-			local target = avatarTargetPlayer()
-			local hum = target and avatarHumanoid(target)
-			if hum then
-				local ok, desc = pcall(function()
-					return hum:GetAppliedDescription()
-				end)
-				if ok and desc and avatarDescSignature(desc) ~= avatarSync.signature then
-					avatarSync.description = desc
-					avatarSync.signature = avatarDescSignature(desc)
-					applyAvatarSyncAll()
-				end
-			end
-		end
-	end)
-end
-
-local function stopAvatarSync()
-	if not avatarSync.enabled then
-		return
-	end
-	avatarSync.enabled = false
-	for _, conn in ipairs(avatarSync.connections) do
-		pcall(function()
-			conn:Disconnect()
-		end)
-	end
-	avatarSync.connections = {}
-	restoreAvatars()
-	avatarSync.description = nil
-	avatarSync.signature = nil
-end
-
 -- ===== Peer sync (via the user's Cloudflare Worker) =====
 -- Roblox gives clients no way to talk to each other, so script users share
 -- their state through a tiny external relay instead: every few seconds each
@@ -3473,6 +3335,9 @@ end
 -- their executor name. Everything is still local-only: nothing here changes
 -- what non-users see. Worker: ~/workspace/cloudflare/ovsync-worker.js
 -- (KV namespace OVSYNC, entries expire after 90 s without a heartbeat).
+local AVPlayers = game:GetService("Players")
+local AVLocalPlayer = AVPlayers.LocalPlayer
+
 local PEER_SYNC_URL = "https://ovsync.yk8c8kpv49.workers.dev"
 local PEER_SYNC_KEY = "ovsync-v1"
 local HttpService = game:GetService("HttpService")
@@ -3482,6 +3347,12 @@ local peerState = {
 	rigs = {},
 	connections = {},
 	statusLabel = nil,
+	profile = nil,
+	chatLines = {},
+	chatSeen = {},
+	chatLastTs = 0,
+	chatLabel = nil,
+	sentLog = {},
 }
 
 local function peerHttpRequest()
@@ -3542,13 +3413,66 @@ local function myExecutorName()
 	return name
 end
 
+local function myProfile()
+	if peerState.profile then
+		return peerState.profile
+	end
+	local device = "PC"
+	pcall(function()
+		local uis = game:GetService("UserInputService")
+		local gui = game:GetService("GuiService")
+		local vrOk, vr = pcall(function()
+			return game:GetService("VRService").VREnabled
+		end)
+		if vrOk and vr then
+			device = "VR"
+		elseif gui:IsTenFootInterface() then
+			device = "Console"
+		elseif uis.TouchEnabled and not uis.KeyboardEnabled then
+			device = "Mobile"
+		end
+	end)
+	local country = "??"
+	pcall(function()
+		local loc = game:GetService("LocalizationService")
+		local rid = loc.RobloxLocaleId
+		local suffix = rid and (rid:match("[-_](%a%a)$") or rid:match("^(%a%a)$"))
+		if suffix then
+			country = suffix:upper()
+		end
+	end)
+	peerState.profile = { country = country, device = device }
+	-- Refine the country with the proper API in the background (it yields);
+	-- later reports pick up the refined value.
+	task.spawn(function()
+		local ok, code = pcall(function()
+			return game:GetService("LocalizationService"):GetCountryCodeForPlayerAsync(LocalPlayer)
+		end)
+		if ok and code and code ~= "" and peerState.profile then
+			peerState.profile.country = code
+		end
+	end)
+	return peerState.profile
+end
+
 local function myPeerState()
+	local profile = myProfile()
+	local musicState = { playing = false, track = "", pos = 0, vol = music.volume or 0.5 }
+	if music.playing and music.sound then
+		local path = music.playlist[music.index]
+		musicState.playing = music.sound.IsPlaying == true
+		musicState.track = path and path:match("[^/\\]+$") or ""
+		musicState.pos = music.sound.TimePosition or 0
+	end
 	return {
 		userId = LocalPlayer.UserId,
 		jobId = game.JobId,
 		placeId = game.PlaceId,
 		name = LocalPlayer.Name,
 		executor = myExecutorName(),
+		bio = op("PeerBio") or "",
+		country = profile.country,
+		device = profile.device,
 		fx = {
 			wings = tg("AngelToggle"),
 			halo = tg("HaloToggle"),
@@ -3556,6 +3480,7 @@ local function myPeerState()
 			forcefield = tg("ForceFieldToggle"),
 			rainbow = tg("RainbowToggle"),
 		},
+		music = musicState,
 	}
 end
 
@@ -3688,23 +3613,52 @@ local function buildPeerRig(player, state)
 	rig.trailRoot = trailRoot
 	rig.trail = tr
 
+	-- Head tag: executor name, bio line, and country / device line.
 	local tag = Instance.new("BillboardGui")
 	tag.Name = "OVPeerTag"
-	tag.Size = UDim2.new(6, 0, 1, 0)
-	tag.StudsOffset = Vector3.new(0, 3.4, 0)
+	tag.Size = UDim2.new(7, 0, 1.9, 0)
+	tag.StudsOffset = Vector3.new(0, 3.9, 0)
 	tag.AlwaysOnTop = true
 	tag.MaxDistance = 80
-	local tagLabel = Instance.new("TextLabel")
-	tagLabel.Size = UDim2.new(1, 0, 1, 0)
-	tagLabel.BackgroundTransparency = 0.45
-	tagLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-	tagLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-	tagLabel.Font = Enum.Font.GothamBold
-	tagLabel.TextScaled = true
-	tagLabel.Text = state.executor or "Unknown"
-	tagLabel.Parent = tag
+	local tagFrame = Instance.new("Frame")
+	tagFrame.Size = UDim2.new(1, 0, 1, 0)
+	tagFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	tagFrame.BackgroundTransparency = 0.45
+	tagFrame.BorderSizePixel = 0
+	tagFrame.Parent = tag
+	local tagLayout = Instance.new("UIListLayout")
+	tagLayout.FillDirection = Enum.FillDirection.Vertical
+	tagLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	tagLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	tagLayout.Parent = tagFrame
+	local function tagLine(font, color)
+		local l = Instance.new("TextLabel")
+		l.Size = UDim2.new(1, 0, 0.33, 0)
+		l.BackgroundTransparency = 1
+		l.TextColor3 = color
+		l.Font = font
+		l.TextScaled = true
+		l.Text = ""
+		l.Parent = tagFrame
+		return l
+	end
 	rig.tag = tag
-	rig.tagLabel = tagLabel
+	rig.tagLabel = tagLine(Enum.Font.GothamBold, Color3.fromRGB(255, 255, 255))
+	rig.tagBio = tagLine(Enum.Font.Gotham, Color3.fromRGB(220, 235, 255))
+	rig.tagMeta = tagLine(Enum.Font.Gotham, Color3.fromRGB(170, 170, 170))
+	rig.tagLabel.Text = state.executor or "Unknown"
+
+	-- Peer music: a 3D sound on the wing root part (which follows the peer's
+	-- HumanoidRootPart every frame), so it naturally fades with distance.
+	local musicSound = Instance.new("Sound")
+	musicSound.Name = "PeerMusic"
+	musicSound.RollOffMode = Enum.RollOffMode.InverseTapered
+	musicSound.RollOffMinDistance = 6
+	musicSound.RollOffMaxDistance = 45
+	musicSound.Looped = false
+	musicSound.Parent = wingPart
+	rig.musicSound = musicSound
+	rig.musicTrack = nil
 
 	return rig
 end
@@ -3735,6 +3689,12 @@ local function removePeerRig(userId)
 		return
 	end
 	peerState.rigs[userId] = nil
+	if rig.musicSound then
+		pcall(function()
+			rig.musicSound:Stop()
+		end)
+	end
+	rig.musicTrack = nil
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -3748,14 +3708,98 @@ local function removePeerRig(userId)
 	end
 end
 
+local REPO_TRACK_URLS = {}
+for _, track in ipairs(FALLBACK_TRACKS) do
+	REPO_TRACK_URLS[track.name] = track.url
+end
+
+local function stopPeerMusic(rig)
+	if rig.musicSound then
+		pcall(function()
+			rig.musicSound:Stop()
+		end)
+	end
+	rig.musicTrack = nil
+end
+
+-- Play the track a peer is playing. The audio itself cannot be streamed, so
+-- this only works when the same file exists locally (the turtlemusic folder),
+-- or when it is one of the repo fallback tracks, which is downloaded on
+-- demand. Anything else stays silent for that peer.
+local function startPeerMusic(rig, trackName, startPos, vol)
+	rig.musicTrack = trackName
+	task.spawn(function()
+		local base = trackName:match("[^/\\]+$") or trackName
+		local path = "turtlemusic/" .. base
+		local have = false
+		pcall(function()
+			have = (isfile and isfile(path)) and true or false
+		end)
+		if not have and REPO_TRACK_URLS[base] and writefile then
+			local ok, data = pcall(function()
+				return game:HttpGet(REPO_TRACK_URLS[base])
+			end)
+			if ok and data and data ~= "" then
+				pcall(function()
+					if makefolder and isfolder and not isfolder("turtlemusic") then
+						makefolder("turtlemusic")
+					end
+					writefile(path, data)
+					have = true
+				end)
+			end
+		end
+		if not have or rig.musicTrack ~= trackName or not rig.musicSound then
+			return
+		end
+		local asset = getSafeAsset(path)
+		if not asset then
+			return
+		end
+		rig.musicSound.SoundId = asset
+		rig.musicSound.Volume = vol
+		pcall(function()
+			rig.musicSound:Play()
+			rig.musicSound.TimePosition = math.max(0, startPos)
+		end)
+	end)
+end
+
 local function applyPeerFx(rig, player, state)
 	rig.fx = state.fx or {}
 	if rig.tagLabel and state.executor then
 		rig.tagLabel.Text = state.executor
 	end
+	if rig.tagBio then
+		rig.tagBio.Text = state.bio or ""
+		rig.tagBio.Visible = (state.bio or "") ~= ""
+	end
+	if rig.tagMeta then
+		rig.tagMeta.Text = (state.country or "??") .. " · " .. (state.device or "")
+	end
 	local char = player.Character
 	if char then
 		peerForceField(rig, char, rig.fx.forcefield == true)
+	end
+	-- Music: mirror what the peer is playing, position-synced approximately
+	-- (their reported position plus the report's age), in 3D at their body.
+	local m = state.music
+	local myVol = (op("PeerMusicVolume") or 80) / 100
+	if tg("PeerMusicToggle") and m and m.playing and m.track and m.track ~= "" then
+		local expected = (m.pos or 0) + math.max(0, (os.time() * 1000 - (state.ts or 0)) / 1000)
+		local vol = math.clamp((m.vol or 0.5) * myVol, 0, 1)
+		if rig.musicTrack ~= m.track then
+			startPeerMusic(rig, m.track, expected, vol)
+		elseif rig.musicSound and rig.musicSound.IsPlaying then
+			rig.musicSound.Volume = vol
+			if rig.musicSound.TimeLength > 0 and math.abs(rig.musicSound.TimePosition - expected) > 3.5 then
+				pcall(function()
+					rig.musicSound.TimePosition = math.min(expected, rig.musicSound.TimeLength - 0.25)
+				end)
+			end
+		end
+	else
+		stopPeerMusic(rig)
 	end
 end
 
@@ -3829,6 +3873,78 @@ local function reconcilePeers(states)
 	end
 end
 
+local function refreshChatLabel()
+	if not peerState.chatLabel then
+		return
+	end
+	local lines = peerState.chatLines
+	if #lines == 0 then
+		peerState.chatLabel:SetText(t("No messages yet."))
+		return
+	end
+	local shown = {}
+	for i = math.max(1, #lines - 9), #lines do
+		table.insert(shown, lines[i])
+	end
+	peerState.chatLabel:SetText(table.concat(shown, "\n"))
+end
+
+local function addChatLine(name, text)
+	table.insert(peerState.chatLines, name .. ": " .. text)
+	while #peerState.chatLines > 40 do
+		table.remove(peerState.chatLines, 1)
+	end
+	refreshChatLabel()
+end
+
+local function pollChat()
+	local res = peerCall("GET", "/chat?jobId=" .. HttpService:UrlEncode(game.JobId) .. "&since=" .. peerState.chatLastTs)
+	if not res or not res.messages then
+		return
+	end
+	for _, msg in ipairs(res.messages) do
+		local key = tostring(msg.ts) .. ":" .. tostring(msg.userId)
+		if msg.ts > peerState.chatLastTs then
+			peerState.chatLastTs = msg.ts
+		end
+		if not peerState.chatSeen[key] then
+			peerState.chatSeen[key] = true
+			local mine = false
+			if msg.userId == LocalPlayer.UserId then
+				for _, sent in ipairs(peerState.sentLog) do
+					if sent.text == msg.text and math.abs(msg.ts / 1000 - sent.at) < 25 then
+						mine = true
+						break
+					end
+				end
+			end
+			if not mine then
+				addChatLine(msg.name or "?", msg.text or "")
+			end
+		end
+	end
+end
+
+local function sendChat()
+	local text = op("PeerChatInput")
+	if not text or text == "" then
+		return
+	end
+	if Options.PeerChatInput then
+		Options.PeerChatInput:SetValue("")
+	end
+	table.insert(peerState.sentLog, { text = text, at = os.time() })
+	addChatLine(LocalPlayer.Name, text)
+	task.spawn(function()
+		peerCall("POST", "/chat", {
+			userId = LocalPlayer.UserId,
+			jobId = game.JobId,
+			name = LocalPlayer.Name,
+			text = text,
+		})
+	end)
+end
+
 local function startPeerSync()
 	if peerState.enabled then
 		return
@@ -3856,6 +3972,7 @@ local function startPeerSync()
 			if res and res.peers then
 				reconcilePeers(res.peers)
 			end
+			pollChat()
 			task.wait(8)
 		end
 	end)
@@ -4260,67 +4377,6 @@ SkyBox:AddDropdown("SkyboxPreset", {
 	end,
 })
 
-local AvatarBox = Tabs.Visuals:AddRightGroupbox(t("Avatar Sync"), "users")
-
-local function avatarPlayerNames()
-	local names = {}
-	for _, player in ipairs(AVPlayers:GetPlayers()) do
-		table.insert(names, player.Name)
-	end
-	table.sort(names)
-	return names
-end
-
-AvatarBox:AddDropdown("AvatarSyncTarget", {
-	Values = avatarPlayerNames(),
-	Default = AVLocalPlayer.Name,
-	Text = t("Sync Target"),
-})
-
-AvatarBox:AddButton({
-	Text = t("Refresh Players"),
-	Func = function()
-		if Options.AvatarSyncTarget then
-			Options.AvatarSyncTarget:SetValues(avatarPlayerNames())
-		end
-	end,
-})
-
-AvatarBox:AddToggle("AvatarSyncToggle", {
-	Text = t("Enable Avatar Sync"),
-	Default = false,
-	Tooltip = t("On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."),
-	Callback = function(Value)
-		if Value then
-			startAvatarSync()
-		else
-			stopAvatarSync()
-		end
-	end,
-})
-
-AvatarBox:AddToggle("AvatarSyncOthers", {
-	Text = t("Include Others"),
-	Default = true,
-	Tooltip = t("Also change other players' avatars on your screen."),
-	Callback = function()
-		if avatarSync.enabled then
-			restoreAvatars()
-			applyAvatarSyncAll()
-		end
-	end,
-})
-
-AvatarBox:AddButton({
-	Text = t("Restore Avatars"),
-	Func = function()
-		if Toggles.AvatarSyncToggle then
-			Toggles.AvatarSyncToggle:SetValue(false)
-		end
-		restoreAvatars()
-	end,
-})
-
 local PeerBox = Tabs.Visuals:AddRightGroupbox(t("Peer Sync"), "network")
 
 PeerBox:AddToggle("PeerSyncToggle", {
@@ -4337,6 +4393,47 @@ PeerBox:AddToggle("PeerSyncToggle", {
 })
 
 peerState.statusLabel = PeerBox:AddLabel(t("Not connected"))
+
+PeerBox:AddInput("PeerBio", {
+	Text = t("Profile Message"),
+	Placeholder = t("Write a short bio"),
+	Finished = true,
+})
+
+PeerBox:AddToggle("PeerMusicToggle", {
+	Text = t("Peer Music"),
+	Default = true,
+})
+
+PeerBox:AddSlider("PeerMusicVolume", {
+	Text = t("Peer Music Volume"),
+	Default = 80,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Suffix = "%",
+})
+
+local ChatBox = Tabs.Visuals:AddRightGroupbox(t("Peer Chat"), "message-circle")
+
+peerState.chatLabel = ChatBox:AddLabel({
+	Text = t("No messages yet."),
+	DoesWrap = true,
+	Size = 13,
+})
+
+ChatBox:AddInput("PeerChatInput", {
+	Text = t("Message"),
+	Placeholder = t("Message"),
+	Finished = false,
+})
+
+ChatBox:AddButton({
+	Text = t("Send"),
+	Func = function()
+		sendChat()
+	end,
+})
 
 local MusicBox = Tabs.Visuals:AddRightGroupbox("turtlemusic", "music")
 
@@ -4469,7 +4566,6 @@ function VisualsAPI.Cleanup()
 	removeShader()
 	destroyRainSound()
 	removeSkybox()
-	stopAvatarSync()
 	stopPeerSync()
 	stopMusic()
 	if startupSong then
