@@ -1300,7 +1300,11 @@ SaveManager:SetSubFolder("specific-place")
 SaveManager:BuildConfigSection(Tabs["UI Settings"])
 ThemeManager:ApplyToTab(Tabs["UI Settings"])
 
-SaveManager:LoadAutoloadConfig()
+-- NOTE: SaveManager:LoadAutoloadConfig() is called at the very end of main()
+-- instead of here. Its parsers look each saved index up in
+-- Library.Toggles/Options at load time and silently skip anything that does
+-- not exist yet, so loading here (before any tab UI is built) dropped every
+-- feature setting and autoload appeared broken.
 
 ----------------------------------------------------------------
 -- Home tab: player info, Discord server stats, rejoin / server hop
@@ -4777,9 +4781,14 @@ ChatBox:AddButton({
 	end,
 })
 
+-- Autoload runs only now, after every toggle/option in every tab exists
+-- (see the note next to BuildConfigSection above).
+SaveManager:LoadAutoloadConfig()
+
 -- Peer Sync is on from the start (the user's request). startPeerSync guards
 -- itself and turns the toggle back off when the executor cannot make HTTP
--- requests or the place has no JobId.
+-- requests or the place has no JobId. It runs after autoload so a saved
+-- config with Peer Sync off is respected.
 if tg("PeerSyncToggle") then
 	startPeerSync()
 end
