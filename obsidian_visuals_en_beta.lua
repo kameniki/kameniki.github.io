@@ -237,6 +237,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
 		["Target not found."] = "同期先が見つかりません。",
+		["Skybox Source"] = "スカイボックスの参照元",
 		["Profile Message"] = "プロフィールメッセージ",
 		["Write a short bio"] = "自己紹介を書く",
 		["Peer Music"] = "ピア音楽",
@@ -404,6 +405,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
+		["Skybox Source"] = "스카이박스 소스",
 		["Profile Message"] = "프로필 메시지",
 		["Write a short bio"] = "자기소개를 입력",
 		["Peer Music"] = "피어 음악",
@@ -571,6 +573,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
 		["Target not found."] = "找不到同步目标。",
+		["Skybox Source"] = "天空盒来源",
 		["Profile Message"] = "个人简介",
 		["Write a short bio"] = "写一句自我介绍",
 		["Peer Music"] = "同伴音乐",
@@ -738,6 +741,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Objetivo no encontrado.",
+		["Skybox Source"] = "Origen del skybox",
 		["Profile Message"] = "Mensaje de perfil",
 		["Write a short bio"] = "Escribe una breve bio",
 		["Peer Music"] = "Música de pares",
@@ -905,6 +909,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Alvo não encontrado.",
+		["Skybox Source"] = "Origem do skybox",
 		["Profile Message"] = "Mensagem de perfil",
 		["Write a short bio"] = "Escreva uma bio curta",
 		["Peer Music"] = "Música de pares",
@@ -1072,6 +1077,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
 		["Target not found."] = "Цель не найдена.",
+		["Skybox Source"] = "Источник скайбокса",
 		["Profile Message"] = "Сообщение профиля",
 		["Write a short bio"] = "Напишите коротко о себе",
 		["Peer Music"] = "Музыка игроков",
@@ -3285,16 +3291,26 @@ local function removeSkybox()
 		skyState.parked = nil
 	end
 	skyState.appliedName = nil
+	skyState.appliedFrom = nil
 end
 
-local function applySkybox()
-	local setName = op("SkyboxPreset") or "owner"
+-- With no override this applies the player's own preset (and requires their
+-- Skybox toggle). With a set name + fromTag it applies that set on behalf of
+-- a peer (Skybox Source in the Peer Sync box); the spawned completion then
+-- checks skyState.desiredName/desiredFrom instead of the toggle, so a stale
+-- load never lands after the desired sky changed.
+local function applySkybox(setNameOverride, fromTag)
+	local setName = setNameOverride or op("SkyboxPreset") or "owner"
 	local set = SKYBOX_SETS[setName]
-	if not tg("SkyboxToggle") or not set then
+	if not set then
 		removeSkybox()
 		return
 	end
-	if skyState.applying or skyState.appliedName == setName then
+	if not setNameOverride and not tg("SkyboxToggle") then
+		removeSkybox()
+		return
+	end
+	if skyState.applying or (skyState.appliedName == setName and skyState.appliedFrom == fromTag) then
 		return
 	end
 	skyState.applying = true
@@ -3305,7 +3321,11 @@ local function applySkybox()
 			Library:Notify({ Title = t("Skybox"), Description = t("Failed to load the skybox images."), Time = 4 })
 			return
 		end
-		if not tg("SkyboxToggle") then
+		if fromTag then
+			if skyState.desiredFrom ~= fromTag or skyState.desiredName ~= setName then
+				return
+			end
+		elseif not tg("SkyboxToggle") then
 			return
 		end
 		removeSkybox()
@@ -3322,6 +3342,7 @@ local function applySkybox()
 		sky.Parent = Lighting
 		skyState.sky = sky
 		skyState.appliedName = setName
+		skyState.appliedFrom = fromTag
 	end)
 end
 
@@ -3348,6 +3369,11 @@ local peerState = {
 	connections = {},
 	statusLabel = nil,
 	profile = nil,
+	lastStates = {},
+	skySourceUserId = nil,
+	skyDropdown = nil,
+	skyValuesKey = nil,
+	chatPrimed = false,
 	chatLines = {},
 	chatSeen = {},
 	chatLastTs = 0,
@@ -3479,6 +3505,12 @@ local function myPeerState()
 			trail = tg("TrailToggle"),
 			forcefield = tg("ForceFieldToggle"),
 			rainbow = tg("RainbowToggle"),
+			headless = tg("HeadlessToggle"),
+			hornId = currentHornsId(),
+		},
+		skybox = {
+			on = tg("SkyboxToggle"),
+			preset = op("SkyboxPreset") or "owner",
 		},
 		music = musicState,
 	}
@@ -3683,6 +3715,86 @@ local function peerForceField(rig, character, on)
 	end
 end
 
+-- Mirror of the player's own headless + horns (see equipHorns/removeHorns),
+-- applied to a peer's character on this client only.
+local function peerEquipHorns(rig, character, hornId)
+	task.spawn(function()
+		local head = character:WaitForChild("Head", 10)
+		if not head or rig.fx.headless ~= true then
+			return
+		end
+		head.Transparency = 1
+		head.LocalTransparencyModifier = 1
+		for _, obj in ipairs(head:GetDescendants()) do
+			if obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = 1
+			end
+		end
+		rig.headHidden = true
+		local old = character:FindFirstChild("OVPeerHorns")
+		if old then
+			old:Destroy()
+		end
+		local success, objects = pcall(function()
+			return game:GetObjects("rbxassetid://" .. hornId)
+		end)
+		if not success or not objects or not objects[1] then
+			return
+		end
+		local asset = objects[1]
+		local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
+		if not accessory then
+			asset:Destroy()
+			return
+		end
+		local handle = accessory:FindFirstChild("Handle")
+		if not handle or not handle:IsA("BasePart") then
+			asset:Destroy()
+			return
+		end
+		accessory.Name = "OVPeerHorns"
+		accessory.Parent = character
+		for _, obj in ipairs(handle:GetChildren()) do
+			if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
+				obj:Destroy()
+			end
+		end
+		handle.Anchored = false
+		handle.CanCollide = false
+		handle.Massless = true
+		handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = head
+		weld.Part1 = handle
+		weld.Parent = handle
+		rig.hornId = hornId
+	end)
+end
+
+local function peerRemoveHorns(rig, character)
+	if not character then
+		return
+	end
+	local old = character:FindFirstChild("OVPeerHorns")
+	if old then
+		old:Destroy()
+	end
+	if rig.headHidden then
+		local head = character:FindFirstChild("Head")
+		if head then
+			head.Transparency = 0
+			head.LocalTransparencyModifier = 0
+			for _, obj in ipairs(head:GetDescendants()) do
+				if obj:IsA("Decal") or obj:IsA("Texture") then
+					obj.Transparency = 0
+				end
+			end
+		end
+		rig.headHidden = false
+	end
+	rig.hornId = nil
+end
+
 local function removePeerRig(userId)
 	local rig = peerState.rigs[userId]
 	if not rig then
@@ -3695,6 +3807,10 @@ local function removePeerRig(userId)
 		end)
 	end
 	rig.musicTrack = nil
+	local rigPlayer = AVPlayers:GetPlayerByUserId(userId)
+	if rigPlayer and rigPlayer.Character then
+		peerRemoveHorns(rig, rigPlayer.Character)
+	end
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -3706,6 +3822,23 @@ local function removePeerRig(userId)
 	if rig.tag then
 		rig.tag:Destroy()
 	end
+end
+
+-- "JP" -> the JP flag (regional indicator pair) plus a trailing space, or ""
+-- for anything that is not a two-letter code. (Some clients render the flag
+-- as boxes; the code itself is printed right after it either way.)
+local function countryFlag(code)
+	if not code or #code ~= 2 then
+		return ""
+	end
+	local a, b = code:upper():byte(1, 2)
+	if not a or not b or a < 65 or a > 90 or b < 65 or b > 90 then
+		return ""
+	end
+	local ok, flag = pcall(function()
+		return utf8.char(0x1F1E6 + (a - 65), 0x1F1E6 + (b - 65))
+	end)
+	return ok and (flag .. " ") or ""
 end
 
 local REPO_TRACK_URLS = {}
@@ -3775,11 +3908,21 @@ local function applyPeerFx(rig, player, state)
 		rig.tagBio.Visible = (state.bio or "") ~= ""
 	end
 	if rig.tagMeta then
-		rig.tagMeta.Text = (state.country or "??") .. " · " .. (state.device or "")
+		local code = state.country or "??"
+		rig.tagMeta.Text = countryFlag(code) .. code .. " · " .. (state.device or "")
 	end
 	local char = player.Character
 	if char then
 		peerForceField(rig, char, rig.fx.forcefield == true)
+	end
+	-- Headless + horns: equip when the peer has them on (or the horn choice
+	-- changed), restore their head when they turn it off.
+	if state.fx.headless then
+		if char and rig.hornId ~= (state.fx.hornId or 74891470) then
+			peerEquipHorns(rig, char, state.fx.hornId or 74891470)
+		end
+	elseif char then
+		peerRemoveHorns(rig, char)
 	end
 	-- Music: mirror what the peer is playing, position-synced approximately
 	-- (their reported position plus the report's age), in 3D at their body.
@@ -3837,8 +3980,64 @@ local function peerFrameLoop()
 				if rig.fx.forcefield then
 					peerForceField(rig, char, true)
 				end
+				if rig.fx.headless then
+					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
+				end
 			end
 		end
+	end
+end
+
+-- The sky this client should show: a selected peer's skybox wins over the
+-- player's own; with no peer sky desired, the player's own toggle/preset
+-- rules apply; otherwise no custom sky. No-ops when nothing changed.
+local function updateDesiredSkybox()
+	local desiredName, desiredFrom = nil, nil
+	local srcId = peerState.skySourceUserId
+	if srcId then
+		local st = peerState.lastStates[srcId]
+		if st and st.skybox and st.skybox.on and st.skybox.preset and SKYBOX_SETS[st.skybox.preset] then
+			desiredName = st.skybox.preset
+			desiredFrom = "peer:" .. srcId
+		end
+	end
+	if not desiredName and tg("SkyboxToggle") then
+		desiredName = op("SkyboxPreset") or "owner"
+	end
+	skyState.desiredName = desiredName
+	skyState.desiredFrom = desiredFrom
+	if not desiredName then
+		if skyState.appliedName then
+			removeSkybox()
+		end
+	elseif skyState.appliedName ~= desiredName or skyState.appliedFrom ~= desiredFrom then
+		if desiredFrom then
+			applySkybox(desiredName, desiredFrom)
+		else
+			applySkybox()
+		end
+	end
+end
+
+local function refreshSkySourceDropdown()
+	if not peerState.skyDropdown then
+		return
+	end
+	local names = {}
+	for userId, st in pairs(peerState.lastStates) do
+		if st.skybox and st.skybox.on then
+			local p = AVPlayers:GetPlayerByUserId(userId)
+			if p then
+				table.insert(names, p.Name)
+			end
+		end
+	end
+	table.sort(names)
+	table.insert(names, 1, "None")
+	local key = table.concat(names, "|")
+	if peerState.skyValuesKey ~= key then
+		peerState.skyValuesKey = key
+		peerState.skyDropdown:SetValues(names)
 	end
 end
 
@@ -3850,6 +4049,7 @@ local function reconcilePeers(states)
 			local player = AVPlayers:GetPlayerByUserId(st.userId)
 			if player then
 				seen[st.userId] = true
+				peerState.lastStates[st.userId] = st
 				local rig = peerState.rigs[st.userId]
 				if not rig then
 					rig = buildPeerRig(player, st)
@@ -3864,6 +4064,13 @@ local function reconcilePeers(states)
 			removePeerRig(userId)
 		end
 	end
+	for userId in pairs(peerState.lastStates) do
+		if not seen[userId] then
+			peerState.lastStates[userId] = nil
+		end
+	end
+	refreshSkySourceDropdown()
+	updateDesiredSkybox()
 	if peerState.statusLabel then
 		local n = 0
 		for _ in pairs(peerState.rigs) do
@@ -3920,9 +4127,13 @@ local function pollChat()
 			end
 			if not mine then
 				addChatLine(msg.name or "?", msg.text or "")
+				if peerState.chatPrimed then
+					Library:Notify({ Title = t("Peer Chat"), Description = (msg.name or "?") .. ": " .. (msg.text or ""), Time = 4 })
+				end
 			end
 		end
 	end
+	peerState.chatPrimed = true
 end
 
 local function sendChat()
@@ -3964,6 +4175,7 @@ local function startPeerSync()
 		return
 	end
 	peerState.enabled = true
+	peerState.chatPrimed = false
 	table.insert(peerState.connections, RunService.RenderStepped:Connect(peerFrameLoop))
 	task.spawn(function()
 		while peerState.enabled and not Library.Unloaded do
@@ -3995,6 +4207,8 @@ local function stopPeerSync()
 	for userId in pairs(peerState.rigs) do
 		removePeerRig(userId)
 	end
+	peerState.lastStates = {}
+	updateDesiredSkybox()
 	if peerState.statusLabel then
 		peerState.statusLabel:SetText(t("Not connected"))
 	end
@@ -4353,12 +4567,8 @@ SkyBox:AddToggle("SkyboxToggle", {
 	Text = t("Custom Skybox"),
 	Default = false,
 	Tooltip = t("Replaces the game's sky with the preset below. Turning it off restores the original sky."),
-	Callback = function(Value)
-		if Value then
-			applySkybox()
-		else
-			removeSkybox()
-		end
+	Callback = function()
+		updateDesiredSkybox()
 	end,
 })
 
@@ -4373,7 +4583,7 @@ SkyBox:AddDropdown("SkyboxPreset", {
 	Default = "owner",
 	Text = t("Skybox Preset"),
 	Callback = function()
-		applySkybox()
+		updateDesiredSkybox()
 	end,
 })
 
@@ -4381,7 +4591,7 @@ local PeerBox = Tabs.Visuals:AddRightGroupbox(t("Peer Sync"), "network")
 
 PeerBox:AddToggle("PeerSyncToggle", {
 	Text = t("Enable Peer Sync"),
-	Default = false,
+	Default = true,
 	Tooltip = t("Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."),
 	Callback = function(Value)
 		if Value then
@@ -4414,6 +4624,25 @@ PeerBox:AddSlider("PeerMusicVolume", {
 	Suffix = "%",
 })
 
+peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
+	Values = { "None" },
+	Default = "None",
+	Text = t("Skybox Source"),
+	Callback = function(Value)
+		peerState.skySourceUserId = nil
+		if Value and Value ~= "None" then
+			for userId, st in pairs(peerState.lastStates) do
+				local p = AVPlayers:GetPlayerByUserId(userId)
+				if p and p.Name == Value then
+					peerState.skySourceUserId = userId
+					break
+				end
+			end
+		end
+		updateDesiredSkybox()
+	end,
+})
+
 local ChatBox = Tabs.Visuals:AddRightGroupbox(t("Peer Chat"), "message-circle")
 
 peerState.chatLabel = ChatBox:AddLabel({
@@ -4434,6 +4663,13 @@ ChatBox:AddButton({
 		sendChat()
 	end,
 })
+
+-- Peer Sync is on from the start (the user's request). startPeerSync guards
+-- itself and turns the toggle back off when the executor cannot make HTTP
+-- requests or the place has no JobId.
+if tg("PeerSyncToggle") then
+	startPeerSync()
+end
 
 local MusicBox = Tabs.Visuals:AddRightGroupbox("turtlemusic", "music")
 
