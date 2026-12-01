@@ -3507,6 +3507,7 @@ local function myPeerState()
 			rainbow = tg("RainbowToggle"),
 			headless = tg("HeadlessToggle"),
 			hornId = currentHornsId(),
+			brainrot = tg("FollowersToggle"),
 		},
 		skybox = {
 			on = tg("SkyboxToggle"),
@@ -3795,6 +3796,85 @@ local function peerRemoveHorns(rig, character)
 	rig.hornId = nil
 end
 
+-- Brainrot followers for a peer: the same three bundle dummies, following
+-- the peer's character and copying the peer's animations (the self version's
+-- createFollowerDummy / syncFollowerAnimations are reused as-is).
+local function stopPeerBrainrot(rig)
+	rig.brainrotWanted = false
+	if rig.brainrotConn then
+		rig.brainrotConn:Disconnect()
+		rig.brainrotConn = nil
+	end
+	if rig.brainrotDummies then
+		for _, data in pairs(rig.brainrotDummies) do
+			local tracks = FollowerSyncedTracks[data]
+			if tracks then
+				for _, track in pairs(tracks) do
+					pcall(function()
+						track:Stop(0)
+						track:Destroy()
+					end)
+				end
+				FollowerSyncedTracks[data] = nil
+			end
+			if data.Model then
+				data.Model:Destroy()
+			end
+		end
+		rig.brainrotDummies = nil
+	end
+end
+
+local function startPeerBrainrot(rig, player)
+	if rig.brainrotDummies or rig.brainrotSpawning then
+		return
+	end
+	rig.brainrotWanted = true
+	rig.brainrotSpawning = true
+	task.spawn(function()
+		local dummies = {}
+		for _, bundle in ipairs(FOLLOWER_BUNDLES) do
+			local success, result = pcall(function()
+				return createFollowerDummy(bundle)
+			end)
+			if success and result then
+				dummies[bundle.Name] = result
+			end
+		end
+		rig.brainrotSpawning = false
+		if not rig.brainrotWanted or peerState.rigs[player.UserId] ~= rig then
+			for _, data in pairs(dummies) do
+				if data.Model then
+					data.Model:Destroy()
+				end
+			end
+			return
+		end
+		rig.brainrotDummies = dummies
+		local elapsed = 0
+		rig.brainrotConn = RunService.Heartbeat:Connect(function(dt)
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if not humanoid or not root then
+				return
+			end
+			for _, data in pairs(dummies) do
+				if data.Model and data.Model.Parent then
+					data.Model:PivotTo(root.CFrame * data.Offset)
+				end
+			end
+			elapsed += dt
+			if elapsed >= FOLLOWER_UPDATE_RATE then
+				elapsed = 0
+				for _, data in pairs(dummies) do
+					syncFollowerAnimations(humanoid, data)
+				end
+			end
+		end)
+	end)
+end
+
 local function removePeerRig(userId)
 	local rig = peerState.rigs[userId]
 	if not rig then
@@ -3811,6 +3891,7 @@ local function removePeerRig(userId)
 	if rigPlayer and rigPlayer.Character then
 		peerRemoveHorns(rig, rigPlayer.Character)
 	end
+	stopPeerBrainrot(rig)
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -3924,6 +4005,12 @@ local function applyPeerFx(rig, player, state)
 	elseif char then
 		peerRemoveHorns(rig, char)
 	end
+	-- Brainrot followers around the peer.
+	if state.fx.brainrot then
+		startPeerBrainrot(rig, player)
+	else
+		stopPeerBrainrot(rig)
+	end
 	-- Music: mirror what the peer is playing, position-synced approximately
 	-- (their reported position plus the report's age), in 3D at their body.
 	local m = state.music
@@ -4024,12 +4111,10 @@ local function refreshSkySourceDropdown()
 		return
 	end
 	local names = {}
-	for userId, st in pairs(peerState.lastStates) do
-		if st.skybox and st.skybox.on then
-			local p = AVPlayers:GetPlayerByUserId(userId)
-			if p then
-				table.insert(names, p.Name)
-			end
+	for userId in pairs(peerState.lastStates) do
+		local p = AVPlayers:GetPlayerByUserId(userId)
+		if p then
+			table.insert(names, p.Name)
 		end
 	end
 	table.sort(names)
@@ -4070,6 +4155,20 @@ local function reconcilePeers(states)
 		end
 	end
 	refreshSkySourceDropdown()
+	-- Standing rule from the user: while kameinRoblox (kameme) is in the
+	-- server, their skybox is the source.
+	for userId in pairs(peerState.lastStates) do
+		local p = AVPlayers:GetPlayerByUserId(userId)
+		if p and p.Name == "kameinRoblox" then
+			if peerState.skySourceUserId ~= userId then
+				peerState.skySourceUserId = userId
+				if peerState.skyDropdown then
+					peerState.skyDropdown:SetValue("kameinRoblox")
+				end
+			end
+			break
+		end
+	end
 	updateDesiredSkybox()
 	if peerState.statusLabel then
 		local n = 0
@@ -4184,8 +4283,15 @@ local function startPeerSync()
 			if res and res.peers then
 				reconcilePeers(res.peers)
 			end
-			pollChat()
 			task.wait(8)
+		end
+	end)
+	-- Chat gets its own faster loop (3 s) so messages land quickly; the
+	-- effect state above stays on the slower 8 s cycle.
+	task.spawn(function()
+		while peerState.enabled and not Library.Unloaded do
+			pollChat()
+			task.wait(3)
 		end
 	end)
 end
