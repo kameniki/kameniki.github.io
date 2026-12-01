@@ -64,9 +64,9 @@
       </div>
     </section>
 
-    <div class="status" id="status">Discordから情報を取得しています...</div>
+    <div class="status" id="status">-</div>
     <a class="join" href="https://discord.com/invite/984vjKPkAq" target="_blank" rel="noopener noreferrer">サーバーに参加する</a>
-    <div class="foot">人数はDiscordが返す概算値です · 30秒ごとに更新</div>
+    <div class="foot">-</div>
   </main>
 
   <script>
@@ -84,7 +84,7 @@
         if (!response.ok) throw new Error(`Discord API error: ${response.status}`);
 
         const data = await response.json();
-        if (!data.guild) throw new Error("サーバー情報を取得できませんでした。");
+        if (!data.guild) throw new Error("-");
 
         const guild = data.guild;
         $("serverName").textContent = guild.name || "Unknown Server";
@@ -105,11 +105,12 @@
           avatar.textContent = (guild.name || "D").slice(0, 1).toUpperCase();
         }
 
-        status.textContent = `最終更新: ${new Date().toLocaleTimeString("ja-JP")}`;
+        status.textContent = `最終更新: ${
+    new Date().toLocaleTimeString("ja-JP")}`;
         status.classList.remove("error");
       } catch (error) {
         console.error(error);
-        status.textContent = "情報を取得できませんでした。時間をおいて再読み込みしてください。";
+        status.textContent = "-";
         status.classList.add("error");
       }
     }
