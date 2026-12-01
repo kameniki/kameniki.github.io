@@ -65,6 +65,16 @@
     white-space: pre-wrap;
     word-break: break-all;
   }
+  .ipinfo-body { font-size: 14px; }
+  table.info { border-collapse: collapse; width: 100%; }
+  table.info th, table.info td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e3e4e6;
+    vertical-align: top;
+  }
+  table.info th { color: #666; font-weight: 600; white-space: nowrap; width: 110px; }
+  .more { margin-top: 10px; font-size: 13px; }
   details { margin-top: 16px; }
   summary { font-size: 13px; color: #666; cursor: pointer; }
   pre {
@@ -82,6 +92,8 @@
     p.desc, .label, summary { color: #a0a3a8; }
     input { background: #17181a; color: #e8e9ea; border-color: #4a4b4e; }
     pre { background: #17181a; }
+    table.info th, table.info td { border-color: #3a3b3e; }
+    table.info th { color: #a0a3a8; }
     .error { background: #3a2222; border-color: #6e3a3a; color: #f0b8b8; }
   }
 </style>
@@ -103,6 +115,11 @@
       </div>
     </div>
 
+    <div class="result" id="ipinfo">
+      <div class="label">IPの情報 (ipinfo.io)</div>
+      <div class="ipinfo-body" id="ipinfoBody">取得中...</div>
+    </div>
+
     <div class="error" id="error"></div>
 
     <details id="rawBox" style="display:none">
@@ -121,11 +138,49 @@
   const rawBox = document.getElementById('rawBox');
   const rawEl = document.getElementById('raw');
   const copyBtn = document.getElementById('copyBtn');
+  const ipinfoEl = document.getElementById('ipinfo');
+  const ipinfoBody = document.getElementById('ipinfoBody');
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  async function loadIpInfo(ip) {
+    ipinfoEl.style.display = 'block';
+    ipinfoBody.textContent = '取得中...';
+    try {
+      const info = await (await fetch(
+        `https://ipinfo.io/${encodeURIComponent(ip)}/json`
+      )).json();
+      const rows = [];
+      const add = (label, value) => {
+        if (value) rows.push(`<tr><th>${label}</th><td>${escapeHtml(value)}</td></tr>`);
+      };
+      add('国', info.country);
+      add('地域', info.region);
+      add('市区町村', info.city);
+      add('郵便番号', info.postal);
+      add('組織・ISP', info.org);
+      add('ホスト名', info.hostname);
+      add('タイムゾーン', info.timezone);
+      if (info.loc) {
+        rows.push(`<tr><th>座標</th><td><a href="https://www.google.com/maps?q=${encodeURIComponent(info.loc)}" target="_blank" rel="noopener">${escapeHtml(info.loc)}</a></td></tr>`);
+      }
+      ipinfoBody.innerHTML = rows.length
+        ? `<table class="info">${rows.join('')}</table><div class="more"><a href="https://ipinfo.io/${encodeURIComponent(ip)}" target="_blank" rel="noopener">ipinfo.io で詳しく見る</a></div>`
+        : '情報を取得できませんでした。';
+    } catch (e) {
+      ipinfoBody.textContent = 'ipinfo.io からの取得に失敗しました。';
+    }
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const url_code = codeInput.value.trim();
     resultEl.style.display = 'none';
+    ipinfoEl.style.display = 'none';
     errorEl.style.display = 'none';
     rawBox.style.display = 'none';
     if (!url_code) {
@@ -145,6 +200,7 @@
       if (ip) {
         ipEl.textContent = ip;
         resultEl.style.display = 'block';
+        loadIpInfo(ip);
       } else if (dat && dat.status === 'Error') {
         errorEl.textContent = `エラー: ${dat.details ?? '不明なエラー'} (type: ${dat.type ?? '?'})`;
         errorEl.style.display = 'block';
