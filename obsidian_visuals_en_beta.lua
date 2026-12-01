@@ -237,6 +237,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
 		["Target not found."] = "同期先が見つかりません。",
+		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
 		["Profile Message"] = "プロフィールメッセージ",
 		["Write a short bio"] = "自己紹介を書く",
@@ -405,6 +406,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
+		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
 		["Profile Message"] = "프로필 메시지",
 		["Write a short bio"] = "자기소개를 입력",
@@ -573,6 +575,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
 		["Target not found."] = "找不到同步目标。",
+		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
 		["Profile Message"] = "个人简介",
 		["Write a short bio"] = "写一句自我介绍",
@@ -741,6 +744,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Objetivo no encontrado.",
+		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
 		["Profile Message"] = "Mensaje de perfil",
 		["Write a short bio"] = "Escribe una breve bio",
@@ -909,6 +913,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
 		["Target not found."] = "Alvo não encontrado.",
+		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
 		["Profile Message"] = "Mensagem de perfil",
 		["Write a short bio"] = "Escreva uma bio curta",
@@ -1077,6 +1082,7 @@ local LOCALES = {
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
 		["Target not found."] = "Цель не найдена.",
+		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
 		["Profile Message"] = "Сообщение профиля",
 		["Write a short bio"] = "Напишите коротко о себе",
@@ -1183,6 +1189,7 @@ local Window = Library:CreateWindow({
 local Tabs = {
 	Home = Window:AddTab(t("Home"), "house"),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles"),
+	Peer = Window:AddTab(t("Peer"), "network"),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings"),
 }
 
@@ -4693,7 +4700,7 @@ SkyBox:AddDropdown("SkyboxPreset", {
 	end,
 })
 
-local PeerBox = Tabs.Visuals:AddRightGroupbox(t("Peer Sync"), "network")
+local PeerBox = Tabs.Peer:AddLeftGroupbox(t("Peer Sync"), "network")
 
 PeerBox:AddToggle("PeerSyncToggle", {
 	Text = t("Enable Peer Sync"),
@@ -4749,7 +4756,7 @@ peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	end,
 })
 
-local ChatBox = Tabs.Visuals:AddRightGroupbox(t("Peer Chat"), "message-circle")
+local ChatBox = Tabs.Peer:AddRightGroupbox(t("Peer Chat"), "message-circle")
 
 peerState.chatLabel = ChatBox:AddLabel({
 	Text = t("No messages yet."),
