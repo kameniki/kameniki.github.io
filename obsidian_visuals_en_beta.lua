@@ -350,6 +350,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "重みの検証に失敗しました",
 		["Generating..."] = "生成中...",
 		["Translating..."] = "翻訳中...",
+		["Story Language"] = "物語の言語",
+		["Translation failed. Showing Japanese."] = "翻訳に失敗しました。日本語で表示します",
 		["Done."] = "生成完了",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
@@ -635,6 +637,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "가중치 검증에 실패했습니다",
 		["Generating..."] = "생성 중...",
 		["Translating..."] = "번역 중...",
+		["Story Language"] = "이야기 언어",
+		["Translation failed. Showing Japanese."] = "번역에 실패했습니다. 일본어로 표시합니다",
 		["Done."] = "생성 완료",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
@@ -920,6 +924,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "权重验证失败",
 		["Generating..."] = "生成中...",
 		["Translating..."] = "翻译中...",
+		["Story Language"] = "故事语言",
+		["Translation failed. Showing Japanese."] = "翻译失败，显示日语原文",
 		["Done."] = "生成完成",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
@@ -1205,6 +1211,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "Error de validación de pesos",
 		["Generating..."] = "Generando...",
 		["Translating..."] = "Traduciendo...",
+		["Story Language"] = "Idioma de la historia",
+		["Translation failed. Showing Japanese."] = "La traducción falló. Mostrando japonés",
 		["Done."] = "Listo",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
@@ -1490,6 +1498,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "Falha na validação dos pesos",
 		["Generating..."] = "Gerando...",
 		["Translating..."] = "Traduzindo...",
+		["Story Language"] = "Idioma da história",
+		["Translation failed. Showing Japanese."] = "A tradução falhou. Mostrando japonês",
 		["Done."] = "Concluído",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
@@ -1775,6 +1785,8 @@ local LOCALES = {
 		["AI weights validation failed."] = "Ошибка проверки весов",
 		["Generating..."] = "Генерация...",
 		["Translating..."] = "Перевод...",
+		["Story Language"] = "Язык истории",
+		["Translation failed. Showing Japanese."] = "Перевод не удался. Показан японский текст",
 		["Done."] = "Готово",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
@@ -8339,6 +8351,11 @@ end
 		Text = t("Story Prompt"),
 		Placeholder = "むかしむかし、",
 	})
+	AIBox:AddDropdown("AIStoryLanguage", {
+		Values = { "Auto", "English", "日本語", "한국어", "中文 (简体)", "Español", "Português", "Русский" },
+		Default = "Auto",
+		Text = t("Story Language"),
+	})
 	AIBox:AddButton({
 		Text = t("Generate Story"),
 		Func = function()
@@ -8377,15 +8394,34 @@ end
 					end
 				end)
 				print("[TinyJA] " .. text)
-				if LANG ~= "ja" then
-					setStatus("Translating...")
-					local translated = translateText(text, LANG)
-					if TJ.outputLabel then
-						TJ.outputLabel:SetText(translated)
+				local targetLang = LANG
+				local langChoice = op("AIStoryLanguage")
+				if langChoice and langChoice ~= "Auto" then
+					for code, name in pairs(LANG_NAMES) do
+						if name == langChoice then
+							targetLang = code
+							break
+						end
 					end
-					print("[TinyJA translated] " .. translated)
 				end
-				setStatus("Done.")
+				local translationFailed = false
+				if targetLang ~= "ja" then
+					setStatus("Translating...")
+					local translated = translateText(text, targetLang)
+					if translated == text then
+						translationFailed = true
+					else
+						if TJ.outputLabel then
+							TJ.outputLabel:SetText(translated)
+						end
+						print("[TinyJA translated] " .. translated)
+					end
+				end
+				if translationFailed then
+					setStatus("Translation failed. Showing Japanese.")
+				else
+					setStatus("Done.")
+				end
 				TJ.busy = false
 			end)
 		end,
