@@ -349,6 +349,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "重みのダウンロードに失敗しました",
 		["AI weights validation failed."] = "重みの検証に失敗しました",
 		["Generating..."] = "生成中...",
+		["Translating..."] = "翻訳中...",
 		["Done."] = "生成完了",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
@@ -633,6 +634,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "가중치 다운로드에 실패했습니다",
 		["AI weights validation failed."] = "가중치 검증에 실패했습니다",
 		["Generating..."] = "생성 중...",
+		["Translating..."] = "번역 중...",
 		["Done."] = "생성 완료",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
@@ -917,6 +919,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "权重下载失败",
 		["AI weights validation failed."] = "权重验证失败",
 		["Generating..."] = "生成中...",
+		["Translating..."] = "翻译中...",
 		["Done."] = "生成完成",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
@@ -1201,6 +1204,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "Error al descargar los pesos",
 		["AI weights validation failed."] = "Error de validación de pesos",
 		["Generating..."] = "Generando...",
+		["Translating..."] = "Traduciendo...",
 		["Done."] = "Listo",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
@@ -1485,6 +1489,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "Falha ao baixar os pesos",
 		["AI weights validation failed."] = "Falha na validação dos pesos",
 		["Generating..."] = "Gerando...",
+		["Translating..."] = "Traduzindo...",
 		["Done."] = "Concluído",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
@@ -1769,6 +1774,7 @@ local LOCALES = {
 		["Failed to download AI weights."] = "Не удалось скачать веса",
 		["AI weights validation failed."] = "Ошибка проверки весов",
 		["Generating..."] = "Генерация...",
+		["Translating..."] = "Перевод...",
 		["Done."] = "Готово",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
@@ -8191,6 +8197,44 @@ local function generate(m, prompt, onText)
 end
 
 
+	local function translateText(text, targetLang)
+		if not text or text == "" or not targetLang then
+			return text
+		end
+		local ok, result = pcall(function()
+			local httpService = game:GetService("HttpService")
+			local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
+				.. targetLang .. "&dt=t&q=" .. httpService:UrlEncode(text)
+			local response = game:HttpGet(url)
+			local decoded = httpService:JSONDecode(response)
+			local parts = {}
+			if type(decoded) == "table" and type(decoded[1]) == "table" then
+				for _, seg in ipairs(decoded[1]) do
+					if type(seg) == "table" and type(seg[1]) == "string" then
+						table.insert(parts, seg[1])
+					end
+				end
+			end
+			if #parts > 0 then
+				return table.concat(parts)
+			end
+			return nil
+		end)
+		if ok and result then
+			return result
+		end
+		return text
+	end
+
+	local function promptNeedsTranslation(prompt)
+		for _, code in utf8.codes(prompt) do
+			if stoi[utf8.char(code)] == nil then
+				return true
+			end
+		end
+		return false
+	end
+
 	local AIBox = Tabs.Misc:AddRightGroupbox(t("AI Story (Beta)"), "sparkles")
 	AIBox:AddLabel(t("A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."), true)
 	AIBox:AddInput("AIStoryPrompt", {
@@ -8226,12 +8270,25 @@ end
 				if prompt == "" then
 					prompt = "むかしむかし、"
 				end
+				if promptNeedsTranslation(prompt) then
+					setStatus("Translating...")
+					prompt = translateText(prompt, "ja")
+				end
+				setStatus("Generating...")
 				local text = generate(TJ.model, prompt, function(partial)
 					if TJ.outputLabel then
 						TJ.outputLabel:SetText(partial)
 					end
 				end)
 				print("[TinyJA] " .. text)
+				if LANG ~= "ja" then
+					setStatus("Translating...")
+					local translated = translateText(text, LANG)
+					if TJ.outputLabel then
+						TJ.outputLabel:SetText(translated)
+					end
+					print("[TinyJA translated] " .. translated)
+				end
 				setStatus("Done.")
 				TJ.busy = false
 			end)
