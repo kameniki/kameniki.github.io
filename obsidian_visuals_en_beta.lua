@@ -1,67 +1,5 @@
--- Visuals (Obsidian UI) -- English version
--- Derived from hit_kill_sound_player_obsidian_v4_en.lua at the user's request:
---   - Removed the library watermark (the FPS / Ping overlay from SetupWatermark, and its UI Settings group).
---   - Removed the hit / kill sound player entirely (Sounds tab, the 126 presets, and the .son auto-merge).
---   - Added a ForceField Material toggle (Visuals tab, Screen & Appearance): sets every BasePart of
---     your character to Enum.Material.ForceField and hooks DescendantAdded / CharacterAdded, following
---     the snippet shared by the user. Turning it off restores each part's original material.
--- Kept as-is: the Visuals features from upload.txt (Halo / Angel Wings / Trail / Turtle_Sense on-screen
--- text / Rotating Crosshair / Arcade Font / Headless + Horns / Gloss) and turtlemusic playback.
--- The horns are selectable in a dropdown: Frozen Horns (74891470), Poisoned Horns of the
--- Toxic Wasteland (1744060292), Fiery Horns of the Netherworld (215718515).
--- Added a Home tab (first tab): the executing player's avatar headshot, display name and
--- username, live Discord server member / online counts (invite code 984vjKPkAq, fetched
--- from Discord's public invite API), buttons to copy the site URL
--- (kameniki.github.io/invite) and the invite link, plus
--- Rejoin and Server Hop buttons (double-click to confirm).
--- Home tab additions (2026-12-01): Discord server icon (downloaded and shown via
--- getcustomasset) and the game's icon, live server Players / Ping / FPS labels, and an
--- Executor label using identifyexecutor().
--- Home tab additions (2026-12-01): the Server box also shows the map (place) name,
--- the Place ID and the Job ID, with Copy buttons for the two IDs.
--- Also added (2026-12-01): an Emote Player in the Visuals tab, ported from the user's
--- emote script (loops an emote animation on your own character, ID and speed
--- adjustable, default off).
--- Also added (2026-12-01): a "Shaders & Weather" box in the Visuals tab — post-processing
--- shader presets (own ColorCorrection / Bloom / SunRays effects in Lighting, the game's
--- own effects untouched) and particle Rain / Snow that follow the camera.
--- Also added (2026-12-01): a looping rain ambience sound (fixed sound ID, adjustable volume), and
--- an emote catalog search in the Emote Player box: the EmoteSniper.json catalog
--- (tens of thousands of emotes) is fetched in the background and searched by name.
--- Also added (2026-12-01): multilingual UI — English, Japanese, Korean, Simplified
--- Chinese, Spanish, Portuguese and Russian. UI strings go through t() and the LOCALES
--- tables; the language is picked in UI Settings > Menu > Language, saved to
--- ObsidianVisuals/language.txt; changing it unloads and relaunches the script automatically. (Free translation APIs
--- were unreachable from the build environment, so translations are baked in.)
--- Also added (2026-12-02): a Peer Sync box in the Visuals tab — script users in
--- the same server share their effect state (wings / halo / trail / ForceField /
--- rainbow), executor name, bio, country and device through the user's
--- Cloudflare Worker (ovsync.yk8c8kpv49.workers.dev, KV-backed, 90 s TTL), and
--- each client mirrors the others' effects locally and shows a 3-line tag above
--- their heads. Also via the same worker: proximity peer music (the peer's
--- turtlemusic track played in 3D at their position when the same file is
--- available locally) and a Peer Chat box (per-server messages, 10 min TTL).
--- The earlier Avatar Sync box was removed on 2026-12-02 at the user's request.
--- Also added (2026-12-01): a Skybox box in the Visuals tab — custom Sky presets.
--- The "owner" set downloads its six faces from the user's GitHub repo and applies
--- them via getcustomasset; the game's own Sky is parked and restored on disable.
--- Contains no cheat features; everything here is a local visual effect.
--- Usage: Run as a LocalScript. The Obsidian menu opens/closes with RightShift.
--- Note: Not tested inside Roblox. Structure checked only.
--- The sound-player versions remain as hit_kill_sound_player_obsidian_v4.lua / hit_kill_sound_player_obsidian_v4_en.lua.
--- Lucide icon fix (2026-12-01): the library loads its Lucide icons from the GitHub repo
--- mstudio45/lucide-roblox-direct, which has been deleted, so the fetch 404s and every Lucide
--- icon (tabs, search, checkboxes, ...) silently disappears. (A first attempt repointed the
--- library to the Wayback Machine copy of the module, but the in-game fetch from
--- web.archive.org failed.) The loader below instead repoints the library's icon-module
--- URL to a self-hosted copy of the same module in the user's own GitHub repo
--- (kameniki/kameniki.github.io/lucide-source.lua). That copy is adjusted to always use
--- the module's built-in Roblox-hosted spritesheets (rbxassetid 122605056588923 /
--- 87013611700945) instead of downloading PNG spritesheets, so it needs no other files.
-
--- The whole script lives in main() so the Language setting can reload it:
--- changing the language unloads the UI and calls main() again, which does
--- exactly what re-running the script by hand would do.
+-- ===== Beijing visuals =====
+-- loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()
 local main
 main = function()
 local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/heads/main/"
@@ -72,10 +10,6 @@ local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/he
 local LUCIDE_DEAD_URL = "https://raw.githubusercontent.com/mstudio45/lucide-roblox-direct/refs/heads/main/source.lua"
 local LUCIDE_MIRROR_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/lucide-source.lua"
 
--- No spritesheet pre-seeding is needed: the self-hosted module always uses its
--- built-in rbxassetid spritesheets and never downloads PNG files.
-
--- Load Library.lua with the dead Lucide URL replaced by the self-hosted copy.
 local function loadLibrary()
 	local source = game:HttpGet(repo .. "Library.lua")
 	local startPos, endPos = source:find(LUCIDE_DEAD_URL, 1, true)
@@ -95,12 +29,7 @@ local Options = Library.Options
 local Toggles = Library.Toggles
 
 ----------------------------------------------------------------
--- Language (i18n)
--- Every UI string goes through t(), which looks the English text up in
--- LOCALES for the active language (English returns the text itself).
--- The active language is read from ObsidianVisuals/language.txt at
--- startup and can be changed in UI Settings > Menu > Language
--- (saved there; changing it reloads the script automatically).
+
 ----------------------------------------------------------------
 local LANG_NAMES = {
 	en = "English",
@@ -236,7 +165,80 @@ local LOCALES = {
 		["Include Others"] = "他のプレイヤーも変える",
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
-		["Target not found."] = "同期先が見つかりません。",
+				["Sounds"] = "サウンド",
+		["Misc"] = "その他",
+		["Landing Effect"] = "着地エフェクト",
+		["Shows a shockwave ring where you land after jumping or falling."] = "ジャンプや落下の着地点に衝撃波のリングを表示します。",
+		["Rainbow Landing"] = "虹色の着地エフェクト",
+		["Landing Color (when rainbow is off)"] = "着地エフェクトの色（虹色オフ時）",
+		["Landing Color"] = "着地エフェクトの色",
+		["Car Mode"] = "カーモード",
+		["Hides your body and puts a car that follows you. Local visual only."] = "自分の体を透明にして、追従する車を表示します。ローカル表示のみです。",
+		["Rainbow Car"] = "虹色の車",
+		["Car Color (when rainbow is off)"] = "車の色（虹色オフ時）",
+		["Car Color"] = "車の色",
+		["Self Box (see your body)"] = "自分用ボックス（体の位置表示）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "透明でも自分の位置が分かるように、自分の体の周りに箱を表示します。",
+		["Pick a Sound"] = "サウンドを選ぶ",
+		["Preview & Copy"] = "プレビューとコピー",
+		["Sound (searchable)"] = "サウンド（検索可）",
+		["%d sounds to choose from. Type to filter."] = "全%d件。入力すると絞り込めます。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "選んだサウンドは右のプレビューで再生、コピーでIDをコピーできます。名前のないサウンドは、Marketplaceで名前が分かり次第、出力に表示されます。",
+		["Volume"] = "音量",
+		["Loop"] = "ループ",
+		["When on, the previewed sound repeats."] = "オンにするとプレビューが繰り返し再生されます。",
+		["↻ Reload .son (GitHub)"] = "↻ .sonを再読み込み (GitHub)",
+		[".son Reload"] = ".son 再読み込み",
+		["%d new sounds added (total %d)"] = "新しいサウンドを%d件追加しました（合計%d件）",
+		["No new sounds found (total %d)"] = "新しいサウンドはありませんでした（合計%d件）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHubから hit_kill_sounds.son を読み直し、新しいIDをリストに追加します。",
+		["▶ Preview (press again to stop)"] = "▶ プレビュー（もう一度押すと停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "選んだサウンドを再生します。再生中にもう一度押すと止まります。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "プレビューを止めます。",
+		["Copy ID only (no rbxassetid://)"] = "IDだけコピー（rbxassetid://なし）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "オンだと数字のIDだけ、オフだと rbxassetid://ID の形でコピーします。",
+		["Copy: rbxassetid://ID"] = "コピー: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "選んだサウンドを rbxassetid://ID の形でコピーします。",
+		["Custom ID (try sounds not in the list)"] = "カスタムID（リストにないサウンド用）",
+		["▶ Preview Custom ID"] = "▶ カスタムIDをプレビュー",
+		["Plays the sound for the ID entered above."] = "上に入力したIDのサウンドを再生します。",
+		["Copy: Custom ID"] = "コピー: カスタムID",
+		["Copies the ID entered above with rbxassetid://."] = "上に入力したIDを rbxassetid:// 付きでコピーします。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "名前のないサウンドについて: リスト上の表示名はIDそのものです。Marketplaceで名前が見つかると、「ID = 名前」の形で出力に表示されます。",
+		["No sound selected"] = "サウンド未選択",
+		["Pick one from the dropdown, or enter a custom ID."] = "ドロップダウンから選ぶか、カスタムIDを入力してください。",
+		["Stopped"] = "停止しました",
+		["Playing"] = "再生中",
+		["Cannot copy"] = "コピーできません",
+		["Select a sound first."] = "先にサウンドを選んでください。",
+		["Copied"] = "コピーしました",
+		["Copy failed"] = "コピーに失敗",
+		["setclipboard is not available here"] = "この環境ではsetclipboardが使えません",
+		["Printed the ID to the output:"] = "IDを出力に表示しました:",
+				["Vehicle"] = "車両",
+		["Rainbow Box"] = "虹色ボックス",
+		["Box Color (when rainbow is off)"] = "ボックスの色（虹色オフ時）",
+		["Box Color"] = "ボックスの色",
+		["Failed to load the vehicle model."] = "車両モデルの読み込みに失敗しました。",
+				["Effect Type"] = "エフェクトの種類",
+				["Show Joints"] = "関節を表示",
+		["Rainbow Joints"] = "関節を虹色に",
+		["Joint Color"] = "関節の色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "透明な間も自分の位置が分かるよう、関節をスケルトン表示します",
+		["Joint Color (when rainbow is off)"] = "関節の色（虹色オフ時）",
+				["Intro Music"] = "イントロ音楽",
+		["Intro Song"] = "イントロ曲",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "ハブ起動時に1回だけ再生されます。曲ファイルはGitHubのScript-Assetリポジトリからダウンロードされます",
+		["▶ Preview"] = "▶ プレビュー",
+		["Proximity Environment"] = "近くの人の環境を反映",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "近くに別のスクリプトユーザーがいると、その人の雨・雪・スカイボックス・シェーダーが自分にも適用されます",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "名前のないサウンドについて：IDのまま表示されているサウンドは、名前を自動で取得してリストに反映します",
+				["Headless"] = "ヘッドレス",
+		["Makes your head invisible. Local visual only."] = "頭を透明にします。自分だけの見た目変更です。",
+		["Shows the horns picked below. Local visual only."] = "下で選んだ角を表示します。自分だけの見た目変更です。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "装備する角の種類。ホーンがオンのときに変更すると、すぐに角が切り替わります。",
+["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
 		["Profile Message"] = "プロフィールメッセージ",
@@ -306,6 +308,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "この環境では setclipboard が使えません。",
 		["turtlemusic - Now Playing"] = "turtlemusic - 再生中",
 		["unknown"] = "不明",
+		["Teleport"] = "テレポート",
+		["Auto Reload on Teleport"] = "テレポート時に自動再実行",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "別の場所やサーバーへテレポートした後にこのスクリプトを再実行します。OFFにすると今後のキュー追加は止まりますが、既にキューに入っているコードは1回だけ実行されます。",
+		["Custom Queue Code"] = "カスタムキューコード",
+		["Auto Queue Custom Code"] = "カスタムコードを自動でキュー",
+		["Queue Now"] = "今すぐキューに入れる",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "キューに入れたコードはテレポート後に実行されます。自動キューがONなら、このスクリプトが読み込まれるたびに再度キューに入ります。",
+		["Teleport Queue"] = "テレポートキュー",
+		["Script queued. It will re-run after teleport."] = "スクリプトをキューに入れました。テレポート後に再実行されます。",
+		["Code queued for teleport."] = "コードをテレポート用キューに入れました。",
+		["queue_on_teleport is not supported by this executor."] = "このexecutorはqueue_on_teleportに対応していません。",
+		["Enter code first."] = "先にコードを入力してください。",
+		["Spawn as Character"] = "キャラクターとして生まれる",
+		["Character"] = "キャラクター",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "自分のキャラクターを透明にして、その位置にブレインロットのダミーを配置し、アニメーションを真似させます。このスクリプトを使っている相手からも見えます。",
+		["Your info, server info and Discord server."] = "自分の情報、サーバー情報、Discordサーバー。",
+		["Wings, halo, trail, shaders, skybox and more."] = "羽、ヘイロー、トレイル、シェーダー、スカイボックスなど。",
+		["Brainrot followers, spawn as a character and emotes."] = "ブレインロット フォロワー、キャラクターとして生まれる、エモート。",
+		["Hit/kill sounds and turtlemusic."] = "ヒット/キルサウンドとturtlemusic。",
+		["See other script users' effects and chat."] = "他のスクリプト使用者のエフェクト表示とチャット。",
+		["Menu, teleport queue and intro music."] = "メニュー、テレポートキュー、イントロ音楽。",
+		["Theme and config settings."] = "テーマと設定の保存。",
+		["Rotation Offset"] = "回転オフセット",
+		["Spin"] = "回転",
+		["Spin Speed"] = "回転速度",
+		["Accessories"] = "アクセサリー",
+		["Equip catalog accessories on your character. Local only."] = "キャラクターにカタログのアクセサリーを装着します。自分の画面のみ。",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "キャラクターにカタログのアクセサリーを装着します。このスクリプトを使っているピアにも見えます。",
+		["Korblox Legs"] = "コルブロックスの足",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeakerの足を装着します。このスクリプトを使っているピアにも見えます。",
+		["AI Story (Beta)"] = "AIものがたり (ベータ)",
+		["Story Prompt"] = "書き出し",
+		["Generate Story"] = "ものがたりを生成",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "ちいさい日本語AIが簡単な物語を生成します。重みは初回にGitHubからダウンロードされます",
+		["Press Generate to load the AI."] = "生成ボタンを押すとAIを読み込みます",
+		["Downloading AI weights from GitHub..."] = "GitHubから重みをダウンロード中...",
+		["AI weights loaded from cache."] = "キャッシュから重みを読み込みました",
+		["AI weights downloaded and saved."] = "重みをダウンロードして保存しました",
+		["Failed to download AI weights."] = "重みのダウンロードに失敗しました",
+		["AI weights validation failed."] = "重みの検証に失敗しました",
+		["Generating..."] = "生成中...",
+		["Done."] = "生成完了",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -405,7 +449,80 @@ local LOCALES = {
 		["Include Others"] = "다른 플레이어도 변경",
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
-		["Target not found."] = "대상을 찾을 수 없습니다.",
+				["Sounds"] = "사운드",
+		["Misc"] = "기타",
+		["Landing Effect"] = "착지 이펙트",
+		["Shows a shockwave ring where you land after jumping or falling."] = "점프나 낙하 후 착지한 곳에 충격파 링을 표시합니다.",
+		["Rainbow Landing"] = "무지개 착지 이펙트",
+		["Landing Color (when rainbow is off)"] = "착지 이펙트 색상 (무지개 꺼짐 시)",
+		["Landing Color"] = "착지 이펙트 색상",
+		["Car Mode"] = "카 모드",
+		["Hides your body and puts a car that follows you. Local visual only."] = "자신의 몸을 투명하게 하고 따라다니는 자동차를 표시합니다. 로컬 표시 전용입니다.",
+		["Rainbow Car"] = "무지개 자동차",
+		["Car Color (when rainbow is off)"] = "자동차 색상 (무지개 꺼짐 시)",
+		["Car Color"] = "자동차 색상",
+		["Self Box (see your body)"] = "내 박스 (몸 위치 표시)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "투명해도 내 위치를 알 수 있도록 내 몸 주위에 상자를 표시합니다.",
+		["Pick a Sound"] = "사운드 선택",
+		["Preview & Copy"] = "미리듣기와 복사",
+		["Sound (searchable)"] = "사운드 (검색 가능)",
+		["%d sounds to choose from. Type to filter."] = "총 %d개. 입력하면 필터링됩니다.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "선택한 사운드는 오른쪽 미리듣기로 재생하고, 복사로 ID를 복사할 수 있습니다. 이름이 없는 사운드는 Marketplace에서 이름을 찾으면 출력에 표시됩니다.",
+		["Volume"] = "볼륨",
+		["Loop"] = "반복 재생",
+		["When on, the previewed sound repeats."] = "켜면 미리듣기 사운드가 반복 재생됩니다.",
+		["↻ Reload .son (GitHub)"] = "↻ .son 다시 불러오기 (GitHub)",
+		[".son Reload"] = ".son 다시 불러오기",
+		["%d new sounds added (total %d)"] = "새 사운드 %d개가 추가되었습니다 (총 %d개)",
+		["No new sounds found (total %d)"] = "새 사운드가 없습니다 (총 %d개)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHub에서 hit_kill_sounds.son을 다시 읽어 새 ID를 목록에 추가합니다.",
+		["▶ Preview (press again to stop)"] = "▶ 미리듣기 (다시 누르면 정지)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "선택한 사운드를 재생합니다. 재생 중에 다시 누르면 정지합니다.",
+		["■ Stop"] = "■ 정지",
+		["Stops the preview."] = "미리듣기를 정지합니다.",
+		["Copy ID only (no rbxassetid://)"] = "ID만 복사 (rbxassetid:// 없음)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "켜면 숫자 ID만, 끄면 rbxassetid://ID 형식으로 복사합니다.",
+		["Copy: rbxassetid://ID"] = "복사: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "선택한 사운드를 rbxassetid://ID 형식으로 복사합니다.",
+		["Custom ID (try sounds not in the list)"] = "사용자 지정 ID (목록에 없는 사운드용)",
+		["▶ Preview Custom ID"] = "▶ 사용자 지정 ID 미리듣기",
+		["Plays the sound for the ID entered above."] = "위에 입력한 ID의 사운드를 재생합니다.",
+		["Copy: Custom ID"] = "복사: 사용자 지정 ID",
+		["Copies the ID entered above with rbxassetid://."] = "위에 입력한 ID를 rbxassetid://와 함께 복사합니다.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "이름 없는 사운드 정보: 목록의 표시 이름은 ID 자체입니다. Marketplace에서 이름을 찾으면 \"ID = 이름\" 형식으로 출력됩니다.",
+		["No sound selected"] = "선택된 사운드 없음",
+		["Pick one from the dropdown, or enter a custom ID."] = "드롭다운에서 선택하거나 사용자 지정 ID를 입력하세요.",
+		["Stopped"] = "정지됨",
+		["Playing"] = "재생 중",
+		["Cannot copy"] = "복사할 수 없음",
+		["Select a sound first."] = "먼저 사운드를 선택하세요.",
+		["Copied"] = "복사됨",
+		["Copy failed"] = "복사 실패",
+		["setclipboard is not available here"] = "이 환경에서는 setclipboard를 사용할 수 없습니다",
+		["Printed the ID to the output:"] = "ID를 출력에 표시했습니다:",
+				["Vehicle"] = "차량",
+		["Rainbow Box"] = "무지개 상자",
+		["Box Color (when rainbow is off)"] = "상자 색상 (무지개 꺼짐 시)",
+		["Box Color"] = "상자 색상",
+		["Failed to load the vehicle model."] = "차량 모델을 불러오지 못했습니다.",
+				["Effect Type"] = "이펙트 종류",
+				["Show Joints"] = "관절 표시",
+		["Rainbow Joints"] = "무지개 관절",
+		["Joint Color"] = "관절 색상",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "투명한 동안에도 위치를 알 수 있도록 관절을 스켈레톤으로 표시합니다",
+		["Joint Color (when rainbow is off)"] = "관절 색상 (무지개 꺼짐 시)",
+				["Intro Music"] = "인트로 음악",
+		["Intro Song"] = "인트로 곡",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "허브가 시작될 때 한 번 재생됩니다. 곡 파일은 GitHub의 Script-Asset 저장소에서 다운로드됩니다",
+		["▶ Preview"] = "▶ 미리듣기",
+		["Proximity Environment"] = "근처 사람의 환경 반영",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "근처에 다른 스크립트 사용자가 있으면 그 사람의 비, 눈, 스카이박스, 셰이더가 나에게도 적용됩니다",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "이름 없는 사운드 정보: ID로 표시된 사운드의 이름을 자동으로 가져와 목록에 반영합니다",
+				["Headless"] = "헤드리스",
+		["Makes your head invisible. Local visual only."] = "머리를 투명하게 합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Shows the horns picked below. Local visual only."] = "아래에서 선택한 뿔을 표시합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "장착할 뿔의 종류입니다. 뿔이 켜져 있을 때 변경하면 바로 교체됩니다.",
+["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
 		["Profile Message"] = "프로필 메시지",
@@ -475,6 +592,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "이 환경에서는 setclipboard를 사용할 수 없습니다.",
 		["turtlemusic - Now Playing"] = "turtlemusic - 재생 중",
 		["unknown"] = "알 수 없음",
+		["Teleport"] = "텔레포트",
+		["Auto Reload on Teleport"] = "텔레포트 시 자동 재실행",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "다른 장소나 서버로 텔레포트한 뒤 이 스크립트를 다시 실행합니다. 끄면 이후 큐 추가는 멈추지만, 이미 큐에 들어간 코드는 한 번 실행됩니다.",
+		["Custom Queue Code"] = "사용자 큐 코드",
+		["Auto Queue Custom Code"] = "사용자 코드 자동 큐",
+		["Queue Now"] = "지금 큐에 넣기",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "큐에 넣은 코드는 텔레포트 후 실행됩니다. 자동 큐가 켜져 있으면 이 스크립트가 로드될 때마다 다시 큐에 들어갑니다.",
+		["Teleport Queue"] = "텔레포트 큐",
+		["Script queued. It will re-run after teleport."] = "스크립트를 큐에 넣었습니다. 텔레포트 후 다시 실행됩니다.",
+		["Code queued for teleport."] = "코드를 텔레포트 큐에 넣었습니다。",
+		["queue_on_teleport is not supported by this executor."] = "이 익스큐터는 queue_on_teleport를 지원하지 않습니다.",
+		["Enter code first."] = "먼저 코드를 입력하세요.",
+		["Spawn as Character"] = "캐릭터로 스폰",
+		["Character"] = "캐릭터",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "자신의 캐릭터를 투명하게 만들고 그 위치에 브레인롯 더미를 배치해 애니메이션을 따라 합니다. 이 스크립트를 쓰는 상대에게도 보입니다.",
+		["Your info, server info and Discord server."] = "내 정보, 서버 정보, Discord 서버.",
+		["Wings, halo, trail, shaders, skybox and more."] = "날개, 헤일로, 트레일, 셰이더, 스카이박스 등.",
+		["Brainrot followers, spawn as a character and emotes."] = "브레인롯 팔로워, 캐릭터로 스폰, 이모트.",
+		["Hit/kill sounds and turtlemusic."] = "히트/킬 사운드와 turtlemusic.",
+		["See other script users' effects and chat."] = "다른 스크립트 사용자의 효과 표시와 채팅.",
+		["Menu, teleport queue and intro music."] = "메뉴, 텔레포트 큐, 인트로 음악.",
+		["Theme and config settings."] = "테마와 설정 저장.",
+		["Rotation Offset"] = "회전 오프셋",
+		["Spin"] = "회전",
+		["Spin Speed"] = "회전 속도",
+		["Accessories"] = "액세서리",
+		["Equip catalog accessories on your character. Local only."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 내 화면에만 보입니다.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
+		["Korblox Legs"] = "코르블록스 다리",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeaker 다리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
+		["AI Story (Beta)"] = "AI 이야기 (베타)",
+		["Story Prompt"] = "시작 문장",
+		["Generate Story"] = "이야기 생성",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "작은 일본어 AI가 간단한 이야기를 생성합니다. 가중치는 처음에 GitHub에서 다운로드됩니다",
+		["Press Generate to load the AI."] = "생성 버튼을 누르면 AI를 불러옵니다",
+		["Downloading AI weights from GitHub..."] = "GitHub에서 가중치 다운로드 중...",
+		["AI weights loaded from cache."] = "캐시에서 가중치를 불러왔습니다",
+		["AI weights downloaded and saved."] = "가중치를 다운로드하고 저장했습니다",
+		["Failed to download AI weights."] = "가중치 다운로드에 실패했습니다",
+		["AI weights validation failed."] = "가중치 검증에 실패했습니다",
+		["Generating..."] = "생성 중...",
+		["Done."] = "생성 완료",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -574,7 +733,80 @@ local LOCALES = {
 		["Include Others"] = "同时更改其他玩家",
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
-		["Target not found."] = "找不到同步目标。",
+				["Sounds"] = "声音",
+		["Misc"] = "其他",
+		["Landing Effect"] = "落地特效",
+		["Shows a shockwave ring where you land after jumping or falling."] = "在跳跃或下落的落地点显示冲击波圆环。",
+		["Rainbow Landing"] = "彩虹落地特效",
+		["Landing Color (when rainbow is off)"] = "落地特效颜色（关闭彩虹时）",
+		["Landing Color"] = "落地特效颜色",
+		["Car Mode"] = "汽车模式",
+		["Hides your body and puts a car that follows you. Local visual only."] = "将你的身体变为透明，并显示一辆跟随你的汽车。仅本地可见。",
+		["Rainbow Car"] = "彩虹汽车",
+		["Car Color (when rainbow is off)"] = "汽车颜色（关闭彩虹时）",
+		["Car Color"] = "汽车颜色",
+		["Self Box (see your body)"] = "自身方框（显示身体位置）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "在你的身体周围绘制一个方框，这样即使隐形也能看到自己的位置。",
+		["Pick a Sound"] = "选择声音",
+		["Preview & Copy"] = "预览与复制",
+		["Sound (searchable)"] = "声音（可搜索）",
+		["%d sounds to choose from. Type to filter."] = "共 %d 个。输入即可筛选。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "用右侧的预览播放所选声音，用复制按钮复制 ID。没有名字的声音在 Marketplace 查到名字后会打印到输出中。",
+		["Volume"] = "音量",
+		["Loop"] = "循环",
+		["When on, the previewed sound repeats."] = "开启后，预览声音会循环播放。",
+		["↻ Reload .son (GitHub)"] = "↻ 重新加载 .son (GitHub)",
+		[".son Reload"] = ".son 重新加载",
+		["%d new sounds added (total %d)"] = "已添加 %d 个新声音（共 %d 个）",
+		["No new sounds found (total %d)"] = "没有发现新声音（共 %d 个）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "从 GitHub 重新读取 hit_kill_sounds.son，并将新 ID 添加到列表中。",
+		["▶ Preview (press again to stop)"] = "▶ 预览（再按一次停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "播放所选声音。播放时再按一次即可停止。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "停止预览。",
+		["Copy ID only (no rbxassetid://)"] = "仅复制 ID（不带 rbxassetid://）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "开启时仅复制数字 ID，关闭时复制为 rbxassetid://ID 形式。",
+		["Copy: rbxassetid://ID"] = "复制: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "将所选声音复制为 rbxassetid://ID。",
+		["Custom ID (try sounds not in the list)"] = "自定义 ID（试试列表外的声音）",
+		["▶ Preview Custom ID"] = "▶ 预览自定义 ID",
+		["Plays the sound for the ID entered above."] = "播放上面输入的 ID 的声音。",
+		["Copy: Custom ID"] = "复制: 自定义 ID",
+		["Copies the ID entered above with rbxassetid://."] = "将上面输入的 ID 以 rbxassetid:// 形式复制。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "关于未命名的声音：列表中显示的名称就是 ID 本身。在 Marketplace 找到名字后，会以“ID = 名称”的形式打印到输出中。",
+		["No sound selected"] = "未选择声音",
+		["Pick one from the dropdown, or enter a custom ID."] = "请从下拉列表中选择，或输入自定义 ID。",
+		["Stopped"] = "已停止",
+		["Playing"] = "播放中",
+		["Cannot copy"] = "无法复制",
+		["Select a sound first."] = "请先选择一个声音。",
+		["Copied"] = "已复制",
+		["Copy failed"] = "复制失败",
+		["setclipboard is not available here"] = "此环境无法使用 setclipboard",
+		["Printed the ID to the output:"] = "已将 ID 打印到输出:",
+				["Vehicle"] = "载具",
+		["Rainbow Box"] = "彩虹方框",
+		["Box Color (when rainbow is off)"] = "方框颜色（关闭彩虹时）",
+		["Box Color"] = "方框颜色",
+		["Failed to load the vehicle model."] = "无法加载载具模型。",
+				["Effect Type"] = "特效类型",
+				["Show Joints"] = "显示关节",
+		["Rainbow Joints"] = "关节彩虹",
+		["Joint Color"] = "关节颜色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "在隐身时以骨骼形式显示关节，方便确认自己的位置",
+		["Joint Color (when rainbow is off)"] = "关节颜色（关闭彩虹时）",
+				["Intro Music"] = "开场音乐",
+		["Intro Song"] = "开场曲目",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "每次启动时播放一次。歌曲文件从 GitHub 的 Script-Asset 仓库下载",
+		["▶ Preview"] = "▶ 试听",
+		["Proximity Environment"] = "反映附近玩家的环境",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "当附近有其他脚本用户时，他们的雨、雪、天空盒和着色器会应用到你身上",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "关于未命名声音：以 ID 显示的声音会自动获取名称并反映到列表中",
+				["Headless"] = "无头",
+		["Makes your head invisible. Local visual only."] = "让头部不可见。仅本地视觉效果。",
+		["Shows the horns picked below. Local visual only."] = "显示下方选择的角。仅本地视觉效果。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "要装备的角。在角开启时更改会立即切换。",
+["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
 		["Profile Message"] = "个人简介",
@@ -644,6 +876,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "此环境中无法使用 setclipboard。",
 		["turtlemusic - Now Playing"] = "turtlemusic - 正在播放",
 		["unknown"] = "未知",
+		["Teleport"] = "传送",
+		["Auto Reload on Teleport"] = "传送时自动重新运行",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "传送到其他地点或服务器后重新运行此脚本。关闭后将停止继续加入队列，但已加入队列的代码仍会运行一次。",
+		["Custom Queue Code"] = "自定义队列代码",
+		["Auto Queue Custom Code"] = "自动加入自定义代码",
+		["Queue Now"] = "立即加入队列",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "加入队列的代码将在传送后运行。开启自动加入后，每次加载此脚本都会再次加入队列。",
+		["Teleport Queue"] = "传送队列",
+		["Script queued. It will re-run after teleport."] = "脚本已加入队列，传送后将重新运行。",
+		["Code queued for teleport."] = "代码已加入传送队列。",
+		["queue_on_teleport is not supported by this executor."] = "此执行器不支持 queue_on_teleport。",
+		["Enter code first."] = "请先输入代码。",
+		["Spawn as Character"] = "以角色身份生成",
+		["Character"] = "角色",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "将你的角色变透明，并在其位置放置 Brainrot 假人模仿你的动画。使用此脚本的其他玩家也能看到。",
+		["Your info, server info and Discord server."] = "你的信息、服务器信息和 Discord 服务器。",
+		["Wings, halo, trail, shaders, skybox and more."] = "翅膀、光环、拖尾、着色器、天空盒等。",
+		["Brainrot followers, spawn as a character and emotes."] = "Brainrot 跟随者、以角色身份生成和表情动作。",
+		["Hit/kill sounds and turtlemusic."] = "命中/击杀音效和 turtlemusic。",
+		["See other script users' effects and chat."] = "查看其他脚本用户的效果并聊天。",
+		["Menu, teleport queue and intro music."] = "菜单、传送队列和开场音乐。",
+		["Theme and config settings."] = "主题和配置设置。",
+		["Rotation Offset"] = "旋转偏移",
+		["Spin"] = "旋转",
+		["Spin Speed"] = "旋转速度",
+		["Accessories"] = "配饰",
+		["Equip catalog accessories on your character. Local only."] = "给角色佩戴目录配饰。仅自己可见。",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "给角色佩戴目录配饰。使用此脚本的同伴也能看到。",
+		["Korblox Legs"] = "Korblox 腿",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "佩戴 Korblox Deathspeaker 的腿。使用此脚本的同伴也能看到。",
+		["AI Story (Beta)"] = "AI故事 (测试版)",
+		["Story Prompt"] = "开头",
+		["Generate Story"] = "生成故事",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "小型日语AI生成简单故事。权重首次从GitHub下载",
+		["Press Generate to load the AI."] = "按生成按钮加载AI",
+		["Downloading AI weights from GitHub..."] = "正在从GitHub下载权重...",
+		["AI weights loaded from cache."] = "已从缓存加载权重",
+		["AI weights downloaded and saved."] = "权重已下载并保存",
+		["Failed to download AI weights."] = "权重下载失败",
+		["AI weights validation failed."] = "权重验证失败",
+		["Generating..."] = "生成中...",
+		["Done."] = "生成完成",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -743,7 +1017,80 @@ local LOCALES = {
 		["Include Others"] = "Incluir a otros jugadores",
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
-		["Target not found."] = "Objetivo no encontrado.",
+				["Sounds"] = "Sonidos",
+		["Misc"] = "Otros",
+		["Landing Effect"] = "Efecto de aterrizaje",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Muestra un anillo de onda expansiva donde aterrizas tras saltar o caer.",
+		["Rainbow Landing"] = "Aterrizaje arcoíris",
+		["Landing Color (when rainbow is off)"] = "Color de aterrizaje (sin arcoíris)",
+		["Landing Color"] = "Color de aterrizaje",
+		["Car Mode"] = "Modo coche",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta tu cuerpo y muestra un coche que te sigue. Solo visual local.",
+		["Rainbow Car"] = "Coche arcoíris",
+		["Car Color (when rainbow is off)"] = "Color del coche (sin arcoíris)",
+		["Car Color"] = "Color del coche",
+		["Self Box (see your body)"] = "Caja propia (ver tu cuerpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Dibuja una caja alrededor de tu cuerpo para que veas dónde estás aunque seas invisible.",
+		["Pick a Sound"] = "Elige un sonido",
+		["Preview & Copy"] = "Vista previa y copia",
+		["Sound (searchable)"] = "Sonido (con búsqueda)",
+		["%d sounds to choose from. Type to filter."] = "%d sonidos para elegir. Escribe para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Reproduce el sonido seleccionado con Vista previa a la derecha, o cópialo con Copiar. Los sonidos sin nombre se imprimen en la salida cuando se encuentra su nombre en el Marketplace.",
+		["Volume"] = "Volumen",
+		["Loop"] = "Bucle",
+		["When on, the previewed sound repeats."] = "Cuando está activado, el sonido de vista previa se repite.",
+		["↻ Reload .son (GitHub)"] = "↻ Recargar .son (GitHub)",
+		[".son Reload"] = "Recarga de .son",
+		["%d new sounds added (total %d)"] = "Se añadieron %d sonidos nuevos (total %d)",
+		["No new sounds found (total %d)"] = "No se encontraron sonidos nuevos (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Vuelve a leer hit_kill_sounds.son de GitHub y añade los ID nuevos a la lista.",
+		["▶ Preview (press again to stop)"] = "▶ Vista previa (pulsa de nuevo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Reproduce el sonido seleccionado. Pulsa de nuevo mientras suena para pararlo.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Detiene la vista previa.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar solo el ID (sin rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Activado: solo el ID numérico. Desactivado: en forma rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia el sonido seleccionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (prueba sonidos fuera de la lista)",
+		["▶ Preview Custom ID"] = "▶ Vista previa del ID personalizado",
+		["Plays the sound for the ID entered above."] = "Reproduce el sonido del ID introducido arriba.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia el ID introducido arriba con rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre los sonidos sin nombre: su nombre en la lista es el propio ID. Cuando se encuentra un nombre en el Marketplace, se imprime en la salida como \"ID = Nombre\".",
+		["No sound selected"] = "Ningún sonido seleccionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Elige uno de la lista o introduce un ID personalizado.",
+		["Stopped"] = "Detenido",
+		["Playing"] = "Reproduciendo",
+		["Cannot copy"] = "No se puede copiar",
+		["Select a sound first."] = "Primero selecciona un sonido.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Error al copiar",
+		["setclipboard is not available here"] = "setclipboard no está disponible aquí",
+		["Printed the ID to the output:"] = "ID impreso en la salida:",
+				["Vehicle"] = "Vehículo",
+		["Rainbow Box"] = "Caja arcoíris",
+		["Box Color (when rainbow is off)"] = "Color de la caja (sin arcoíris)",
+		["Box Color"] = "Color de la caja",
+		["Failed to load the vehicle model."] = "No se pudo cargar el modelo del vehículo.",
+				["Effect Type"] = "Tipo de efecto",
+				["Show Joints"] = "Mostrar articulaciones",
+		["Rainbow Joints"] = "Articulaciones arcoíris",
+		["Joint Color"] = "Color de las articulaciones",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Dibuja tus articulaciones como un esqueleto para que veas dónde estás mientras eres invisible",
+		["Joint Color (when rainbow is off)"] = "Color de las articulaciones (sin arcoíris)",
+				["Intro Music"] = "Música de intro",
+		["Intro Song"] = "Canción de intro",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Se reproduce una vez al iniciar el hub. Las canciones se descargan del repositorio Script-Asset en GitHub",
+		["▶ Preview"] = "▶ Escuchar",
+		["Proximity Environment"] = "Reflejar ambiente cercano",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Cuando otro usuario del script está cerca, su lluvia, nieve, skybox y shader se aplican a ti",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre los sonidos sin nombre: los sonidos que se muestran como ID obtienen su nombre automáticamente y se actualiza la lista",
+				["Headless"] = "Sin cabeza",
+		["Makes your head invisible. Local visual only."] = "Hace tu cabeza invisible. Solo visual local.",
+		["Shows the horns picked below. Local visual only."] = "Muestra los cuernos elegidos abajo. Solo visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Qué cuernos equipar. Cambiarlo con los cuernos activados los cambia al instante.",
+["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
 		["Profile Message"] = "Mensaje de perfil",
@@ -813,6 +1160,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard no está disponible en este entorno.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Reproduciendo",
 		["unknown"] = "desconocido",
+		["Teleport"] = "Teletransporte",
+		["Auto Reload on Teleport"] = "Recargar al teletransportarse",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Vuelve a ejecutar este script tras teletransportarte a otro lugar o servidor. Al desactivarlo se deja de añadir a la cola, pero el código ya encolado se ejecutará una vez.",
+		["Custom Queue Code"] = "Código personalizado en cola",
+		["Auto Queue Custom Code"] = "Encolar código automáticamente",
+		["Queue Now"] = "Añadir a la cola ahora",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "El código en cola se ejecuta tras el teletransporte. Con la cola automática activada, se vuelve a encolar cada vez que se carga este script.",
+		["Teleport Queue"] = "Cola de teletransporte",
+		["Script queued. It will re-run after teleport."] = "Script en cola. Se ejecutará tras el teletransporte.",
+		["Code queued for teleport."] = "Código en cola para el teletransporte.",
+		["queue_on_teleport is not supported by this executor."] = "Este executor no admite queue_on_teleport.",
+		["Enter code first."] = "Primero introduce el código.",
+		["Spawn as Character"] = "Aparecer como personaje",
+		["Character"] = "Personaje",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Oculta tu personaje y pone un maniquí Brainrot en su lugar, copiando tus animaciones. Quienes usen este script también lo verán.",
+		["Your info, server info and Discord server."] = "Tu información, el servidor y el servidor de Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Alas, halo, estela, shaders, skybox y más.",
+		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, aparecer como personaje y gestos.",
+		["Hit/kill sounds and turtlemusic."] = "Sonidos de impacto y turtlemusic.",
+		["See other script users' effects and chat."] = "Efectos de otros usuarios del script y chat.",
+		["Menu, teleport queue and intro music."] = "Menú, cola de teletransporte y música de intro.",
+		["Theme and config settings."] = "Tema y configuración.",
+		["Rotation Offset"] = "Desplazamiento de rotación",
+		["Spin"] = "Girar",
+		["Spin Speed"] = "Velocidad de giro",
+		["Accessories"] = "Accesorios",
+		["Equip catalog accessories on your character. Local only."] = "Equipa accesorios del catálogo en tu personaje. Solo local.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipa accesorios del catálogo en tu personaje. Los pares con este script también los ven.",
+		["Korblox Legs"] = "Piernas Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipa las piernas de Korblox Deathspeaker. Los pares con este script también las ven.",
+		["AI Story (Beta)"] = "Historia IA (beta)",
+		["Story Prompt"] = "Inicio",
+		["Generate Story"] = "Generar historia",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Una IA japonesa pequeña genera una historia simple. Los pesos se descargan de GitHub la primera vez",
+		["Press Generate to load the AI."] = "Pulsa Generar para cargar la IA",
+		["Downloading AI weights from GitHub..."] = "Descargando pesos de GitHub...",
+		["AI weights loaded from cache."] = "Pesos cargados desde la caché",
+		["AI weights downloaded and saved."] = "Pesos descargados y guardados",
+		["Failed to download AI weights."] = "Error al descargar los pesos",
+		["AI weights validation failed."] = "Error de validación de pesos",
+		["Generating..."] = "Generando...",
+		["Done."] = "Listo",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -912,7 +1301,80 @@ local LOCALES = {
 		["Include Others"] = "Incluir outros jogadores",
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
-		["Target not found."] = "Alvo não encontrado.",
+				["Sounds"] = "Sons",
+		["Misc"] = "Outros",
+		["Landing Effect"] = "Efeito de pouso",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Mostra um anel de onda de choque onde você pousa após pular ou cair.",
+		["Rainbow Landing"] = "Pouso arco-íris",
+		["Landing Color (when rainbow is off)"] = "Cor do pouso (sem arco-íris)",
+		["Landing Color"] = "Cor do pouso",
+		["Car Mode"] = "Modo carro",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta seu corpo e mostra um carro que te segue. Apenas visual local.",
+		["Rainbow Car"] = "Carro arco-íris",
+		["Car Color (when rainbow is off)"] = "Cor do carro (sem arco-íris)",
+		["Car Color"] = "Cor do carro",
+		["Self Box (see your body)"] = "Caixa própria (ver seu corpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Desenha uma caixa ao redor do seu corpo para você ver onde está mesmo invisível.",
+		["Pick a Sound"] = "Escolha um som",
+		["Preview & Copy"] = "Prévia e cópia",
+		["Sound (searchable)"] = "Som (pesquisável)",
+		["%d sounds to choose from. Type to filter."] = "%d sons para escolher. Digite para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Toque o som selecionado com Prévia à direita, ou copie com Copiar. Sons sem nome são impressos na saída quando o nome é encontrado no Marketplace.",
+		["Volume"] = "Volume",
+		["Loop"] = "Repetir",
+		["When on, the previewed sound repeats."] = "Quando ativado, o som da prévia se repete.",
+		["↻ Reload .son (GitHub)"] = "↻ Recarregar .son (GitHub)",
+		[".son Reload"] = "Recarga do .son",
+		["%d new sounds added (total %d)"] = "%d novos sons adicionados (total %d)",
+		["No new sounds found (total %d)"] = "Nenhum som novo encontrado (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Relê hit_kill_sounds.son do GitHub e adiciona novos IDs à lista.",
+		["▶ Preview (press again to stop)"] = "▶ Prévia (pressione de novo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Toca o som selecionado. Pressione de novo enquanto toca para parar.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Para a prévia.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar só o ID (sem rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Ativado: só o ID numérico. Desativado: no formato rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia o som selecionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (teste sons fora da lista)",
+		["▶ Preview Custom ID"] = "▶ Prévia do ID personalizado",
+		["Plays the sound for the ID entered above."] = "Toca o som do ID inserido acima.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia o ID inserido acima com rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre sons sem nome: o nome exibido na lista é o próprio ID. Quando um nome é encontrado no Marketplace, ele é impresso na saída como \"ID = Nome\".",
+		["No sound selected"] = "Nenhum som selecionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Escolha um da lista ou insira um ID personalizado.",
+		["Stopped"] = "Parado",
+		["Playing"] = "Tocando",
+		["Cannot copy"] = "Não é possível copiar",
+		["Select a sound first."] = "Selecione um som primeiro.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Falha ao copiar",
+		["setclipboard is not available here"] = "setclipboard não está disponível aqui",
+		["Printed the ID to the output:"] = "ID impresso na saída:",
+				["Vehicle"] = "Veículo",
+		["Rainbow Box"] = "Caixa arco-íris",
+		["Box Color (when rainbow is off)"] = "Cor da caixa (sem arco-íris)",
+		["Box Color"] = "Cor da caixa",
+		["Failed to load the vehicle model."] = "Falha ao carregar o modelo do veículo.",
+				["Effect Type"] = "Tipo de efeito",
+				["Show Joints"] = "Mostrar articulações",
+		["Rainbow Joints"] = "Articulações arco-íris",
+		["Joint Color"] = "Cor das articulações",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Desenha suas articulações como um esqueleto para você ver onde está enquanto invisível",
+		["Joint Color (when rainbow is off)"] = "Cor das articulações (sem arco-íris)",
+				["Intro Music"] = "Música de Introdução",
+		["Intro Song"] = "Música de introdução",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Toca uma vez ao iniciar o hub. As músicas são baixadas do repositório Script-Asset no GitHub",
+		["▶ Preview"] = "▶ Ouvir",
+		["Proximity Environment"] = "Refletir ambiente próximo",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Quando outro usuário do script está perto, a chuva, a neve, o skybox e o shader dele se aplicam a você",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre sons sem nome: sons exibidos como ID têm o nome buscado automaticamente e a lista é atualizada",
+				["Headless"] = "Sem cabeça",
+		["Makes your head invisible. Local visual only."] = "Torna sua cabeça invisível. Apenas visual local.",
+		["Shows the horns picked below. Local visual only."] = "Mostra os chifres escolhidos abaixo. Apenas visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Quais chifres equipar. Alterar com os chifres ativados troca na hora.",
+["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
 		["Profile Message"] = "Mensagem de perfil",
@@ -982,6 +1444,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard não está disponível neste ambiente.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Tocando agora",
 		["unknown"] = "desconhecido",
+		["Teleport"] = "Teletransporte",
+		["Auto Reload on Teleport"] = "Recarregar ao teletransportar",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Executa este script novamente após o teletransporte para outro lugar ou servidor. Desativar interrompe novas adições à fila, mas o código já na fila ainda será executado uma vez.",
+		["Custom Queue Code"] = "Código personalizado da fila",
+		["Auto Queue Custom Code"] = "Enfileirar código automaticamente",
+		["Queue Now"] = "Adicionar à fila agora",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "O código na fila é executado após o teletransporte. Com a fila automática ativada, ele volta à fila sempre que este script é carregado.",
+		["Teleport Queue"] = "Fila de teletransporte",
+		["Script queued. It will re-run after teleport."] = "Script na fila. Será executado após o teletransporte.",
+		["Code queued for teleport."] = "Código na fila para o teletransporte.",
+		["queue_on_teleport is not supported by this executor."] = "Este executor não suporta queue_on_teleport.",
+		["Enter code first."] = "Insira o código primeiro.",
+		["Spawn as Character"] = "Nascer como personagem",
+		["Character"] = "Personagem",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Esconde seu personagem e coloca um boneco Brainrot no lugar, copiando suas animações. Quem usa este script também vê.",
+		["Your info, server info and Discord server."] = "Suas informações, o servidor e o servidor do Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Asas, halo, rastro, shaders, skybox e mais.",
+		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, nascer como personagem e emotes.",
+		["Hit/kill sounds and turtlemusic."] = "Sons de hit/kill e turtlemusic.",
+		["See other script users' effects and chat."] = "Efeitos de outros usuários do script e chat.",
+		["Menu, teleport queue and intro music."] = "Menu, fila de teletransporte e música de introdução.",
+		["Theme and config settings."] = "Tema e configurações.",
+		["Rotation Offset"] = "Deslocamento de rotação",
+		["Spin"] = "Girar",
+		["Spin Speed"] = "Velocidade de giro",
+		["Accessories"] = "Acessórios",
+		["Equip catalog accessories on your character. Local only."] = "Equipe acessórios do catálogo no seu personagem. Apenas local.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipe acessórios do catálogo no seu personagem. Pares com este script também veem.",
+		["Korblox Legs"] = "Pernas Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipe as pernas do Korblox Deathspeaker. Pares com este script também veem.",
+		["AI Story (Beta)"] = "História IA (beta)",
+		["Story Prompt"] = "Início",
+		["Generate Story"] = "Gerar história",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Uma IA japonesa pequena gera uma história simples. Os pesos são baixados do GitHub na primeira vez",
+		["Press Generate to load the AI."] = "Pressione Gerar para carregar a IA",
+		["Downloading AI weights from GitHub..."] = "Baixando pesos do GitHub...",
+		["AI weights loaded from cache."] = "Pesos carregados do cache",
+		["AI weights downloaded and saved."] = "Pesos baixados e salvos",
+		["Failed to download AI weights."] = "Falha ao baixar os pesos",
+		["AI weights validation failed."] = "Falha na validação dos pesos",
+		["Generating..."] = "Gerando...",
+		["Done."] = "Concluído",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1081,7 +1585,80 @@ local LOCALES = {
 		["Include Others"] = "Менять и других игроков",
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
-		["Target not found."] = "Цель не найдена.",
+				["Sounds"] = "Звуки",
+		["Misc"] = "Прочее",
+		["Landing Effect"] = "Эффект приземления",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Показывает кольцо ударной волны в месте приземления после прыжка или падения.",
+		["Rainbow Landing"] = "Радужное приземление",
+		["Landing Color (when rainbow is off)"] = "Цвет приземления (когда радуга выкл.)",
+		["Landing Color"] = "Цвет приземления",
+		["Car Mode"] = "Режим машины",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Скрывает ваше тело и показывает следующую за вами машину. Только локальный эффект.",
+		["Rainbow Car"] = "Радужная машина",
+		["Car Color (when rainbow is off)"] = "Цвет машины (когда радуга выкл.)",
+		["Car Color"] = "Цвет машины",
+		["Self Box (see your body)"] = "Своя рамка (видеть своё тело)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Рисует рамку вокруг вашего тела, чтобы вы видели, где находитесь, даже будучи невидимым.",
+		["Pick a Sound"] = "Выбор звука",
+		["Preview & Copy"] = "Прослушивание и копирование",
+		["Sound (searchable)"] = "Звук (с поиском)",
+		["%d sounds to choose from. Type to filter."] = "Всего звуков: %d. Введите текст для фильтра.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Воспроизведите выбранный звук кнопкой прослушивания справа или скопируйте его. Звуки без названия выводятся в консоль, когда их название находится в Marketplace.",
+		["Volume"] = "Громкость",
+		["Loop"] = "Зацикливание",
+		["When on, the previewed sound repeats."] = "Когда включено, звук при прослушивании повторяется.",
+		["↻ Reload .son (GitHub)"] = "↻ Перезагрузить .son (GitHub)",
+		[".son Reload"] = "Перезагрузка .son",
+		["%d new sounds added (total %d)"] = "Добавлено новых звуков: %d (всего %d)",
+		["No new sounds found (total %d)"] = "Новых звуков не найдено (всего %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Перечитывает hit_kill_sounds.son с GitHub и добавляет новые ID в список.",
+		["▶ Preview (press again to stop)"] = "▶ Прослушать (ещё раз — стоп)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Воспроизводит выбранный звук. Нажмите ещё раз во время воспроизведения, чтобы остановить.",
+		["■ Stop"] = "■ Стоп",
+		["Stops the preview."] = "Останавливает прослушивание.",
+		["Copy ID only (no rbxassetid://)"] = "Копировать только ID (без rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Включено — только числовой ID. Выключено — в виде rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Копировать: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Копирует выбранный звук в виде rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "Свой ID (звуки не из списка)",
+		["▶ Preview Custom ID"] = "▶ Прослушать свой ID",
+		["Plays the sound for the ID entered above."] = "Воспроизводит звук по ID, введённому выше.",
+		["Copy: Custom ID"] = "Копировать: свой ID",
+		["Copies the ID entered above with rbxassetid://."] = "Копирует ID, введённый выше, с rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "О звуках без названия: в списке отображается сам ID. Когда название находится в Marketplace, оно выводится в консоль как «ID = Название».",
+		["No sound selected"] = "Звук не выбран",
+		["Pick one from the dropdown, or enter a custom ID."] = "Выберите из списка или введите свой ID.",
+		["Stopped"] = "Остановлено",
+		["Playing"] = "Воспроизведение",
+		["Cannot copy"] = "Нельзя скопировать",
+		["Select a sound first."] = "Сначала выберите звук.",
+		["Copied"] = "Скопировано",
+		["Copy failed"] = "Ошибка копирования",
+		["setclipboard is not available here"] = "setclipboard здесь недоступен",
+		["Printed the ID to the output:"] = "ID выведен в консоль:",
+				["Vehicle"] = "Транспорт",
+		["Rainbow Box"] = "Радужная рамка",
+		["Box Color (when rainbow is off)"] = "Цвет рамки (когда радуга выкл.)",
+		["Box Color"] = "Цвет рамки",
+		["Failed to load the vehicle model."] = "Не удалось загрузить модель транспорта.",
+				["Effect Type"] = "Тип эффекта",
+				["Show Joints"] = "Показывать суставы",
+		["Rainbow Joints"] = "Радужные суставы",
+		["Joint Color"] = "Цвет суставов",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Рисует ваши суставы в виде скелета, чтобы вы видели, где находитесь, пока невидимы",
+		["Joint Color (when rainbow is off)"] = "Цвет суставов (без радуги)",
+				["Intro Music"] = "Музыка интро",
+		["Intro Song"] = "Песня интро",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Воспроизводится один раз при запуске хаба. Файлы песен загружаются из репозитория Script-Asset на GitHub",
+		["▶ Preview"] = "▶ Слушать",
+		["Proximity Environment"] = "Отражать окружение рядом",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Когда другой пользователь скрипта рядом, его дождь, снег, скайбокс и шейдер применяются к вам",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "О звуках без названия: для звуков, отображаемых как ID, название получается автоматически и добавляется в список",
+				["Headless"] = "Без головы",
+		["Makes your head invisible. Local visual only."] = "Делает вашу голову невидимой. Только локальный визуальный эффект.",
+		["Shows the horns picked below. Local visual only."] = "Показывает рога, выбранные ниже. Только локальный визуальный эффект.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Какие рога надеть. Изменение при включённых рогах сразу меняет их.",
+["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
 		["Profile Message"] = "Сообщение профиля",
@@ -1151,6 +1728,48 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard недоступен в этой среде.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Сейчас играет",
 		["unknown"] = "неизвестно",
+		["Teleport"] = "Телепорт",
+		["Auto Reload on Teleport"] = "Перезапуск при телепортации",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Повторно запускает этот скрипт после телепортации в другое место или на сервер. Отключение останавливает добавление в очередь, но уже добавленный код всё равно выполнится один раз.",
+		["Custom Queue Code"] = "Свой код для очереди",
+		["Auto Queue Custom Code"] = "Автоматически добавлять свой код",
+		["Queue Now"] = "Добавить в очередь сейчас",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "Код из очереди выполняется после телепортации. При включённом автодобавлении он снова добавляется в очередь при каждой загрузке скрипта.",
+		["Teleport Queue"] = "Очередь телепортации",
+		["Script queued. It will re-run after teleport."] = "Скрипт добавлен в очередь и запустится после телепортации.",
+		["Code queued for teleport."] = "Код добавлен в очередь телепортации.",
+		["queue_on_teleport is not supported by this executor."] = "Этот экзекутор не поддерживает queue_on_teleport.",
+		["Enter code first."] = "Сначала введите код.",
+		["Spawn as Character"] = "Появиться персонажем",
+		["Character"] = "Персонаж",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Скрывает вашего персонажа и ставит на его место манекен Brainrot, повторяющий ваши анимации. Другие пользователи скрипта тоже это увидят.",
+		["Your info, server info and Discord server."] = "Ваша информация, сервер и сервер Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Крылья, нимб, след, шейдеры, скайбокс и другое.",
+		["Brainrot followers, spawn as a character and emotes."] = "Фолловеры Brainrot, появление персонажем и эмоции.",
+		["Hit/kill sounds and turtlemusic."] = "Звуки попаданий/убийств и turtlemusic.",
+		["See other script users' effects and chat."] = "Эффекты других пользователей скрипта и чат.",
+		["Menu, teleport queue and intro music."] = "Меню, очередь телепортации и интро-музыка.",
+		["Theme and config settings."] = "Тема и настройки конфига.",
+		["Rotation Offset"] = "Смещение поворота",
+		["Spin"] = "Вращение",
+		["Spin Speed"] = "Скорость вращения",
+		["Accessories"] = "Аксессуары",
+		["Equip catalog accessories on your character. Local only."] = "Надевает аксессуары из каталога на персонажа. Только локально.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Надевает аксессуары из каталога на персонажа. Пиры с этим скриптом тоже их видят.",
+		["Korblox Legs"] = "Ноги Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Надевает ноги Korblox Deathspeaker. Пиры с этим скриптом тоже их видят.",
+		["AI Story (Beta)"] = "ИИ-история (бета)",
+		["Story Prompt"] = "Начало",
+		["Generate Story"] = "Сгенерировать историю",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Маленький японский ИИ генерирует простую историю. Веса скачиваются с GitHub при первом использовании",
+		["Press Generate to load the AI."] = "Нажмите «Сгенерировать», чтобы загрузить ИИ",
+		["Downloading AI weights from GitHub..."] = "Скачивание весов с GitHub...",
+		["AI weights loaded from cache."] = "Веса загружены из кэша",
+		["AI weights downloaded and saved."] = "Веса скачаны и сохранены",
+		["Failed to download AI weights."] = "Не удалось скачать веса",
+		["AI weights validation failed."] = "Ошибка проверки весов",
+		["Generating..."] = "Генерация...",
+		["Done."] = "Готово",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1171,7 +1790,6 @@ local SoundService = game:GetService("SoundService")
 
 local LocalPlayer = Players.LocalPlayer
 
-
 local VisualsAPI = {}
 
 ----------------------------------------------------------------
@@ -1179,7 +1797,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = t("Visuals + ForceField Material"),
+	Footer = "Beijing visuals | V3.22.6 beta",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1187,12 +1805,14 @@ local Window = Library:CreateWindow({
 })
 
 local Tabs = {
-	Home = Window:AddTab(t("Home"), "house"),
-	Visuals = Window:AddTab(t("Visuals"), "sparkles"),
-	Peer = Window:AddTab(t("Peer"), "network"),
-	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings"),
+	Home = Window:AddTab(t("Home"), "house", t("Your info, server info and Discord server.")),
+	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
+	Character = Window:AddTab(t("Character"), "laugh", t("Brainrot followers, spawn as a character and emotes.")),
+	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
+	Peer = Window:AddTab(t("Peer"), "network", t("See other script users' effects and chat.")),
+	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
+	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
-
 
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
@@ -1202,9 +1822,9 @@ Library:OnUnload(function()
 end)
 
 ----------------------------------------------------------------
--- UI Settings (same layout as the sample)
+-- Misc tab: menu settings (moved out of UI Settings on 2026-12-03)
 ----------------------------------------------------------------
-local MenuGroup = Tabs["UI Settings"]:AddLeftGroupbox(t("Menu"), "wrench")
+local MenuGroup = Tabs.Misc:AddLeftGroupbox(t("Menu"), "wrench")
 
 MenuGroup:AddToggle("KeybindMenuOpen", {
 	Default = Library.KeybindFrame.Visible,
@@ -1291,7 +1911,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -1299,12 +1919,6 @@ SaveManager:SetSubFolder("specific-place")
 
 SaveManager:BuildConfigSection(Tabs["UI Settings"])
 ThemeManager:ApplyToTab(Tabs["UI Settings"])
-
--- NOTE: SaveManager:LoadAutoloadConfig() is called at the very end of main()
--- instead of here. Its parsers look each saved index up in
--- Library.Toggles/Options at load time and silently skip anything that does
--- not exist yet, so loading here (before any tab UI is built) dropped every
--- feature setting and autoload appeared broken.
 
 ----------------------------------------------------------------
 -- Home tab: player info, Discord server stats, rejoin / server hop
@@ -1579,7 +2193,6 @@ DiscordBox:AddButton({
 
 refreshDiscordStats()
 
--- Live server stats on the Home tab (players / ping / FPS), about once per second.
 local HomeRunService = game:GetService("RunService")
 local statsFrames = 0
 local statsFpsConnection = HomeRunService.RenderStepped:Connect(function()
@@ -1613,13 +2226,9 @@ Window:SetCornerRadius(14)
 
 print("[ObsidianVisuals] loaded")
 
--- Visuals are initialized after the whole UI has been built.
--- Wrapped in pcall so the UI itself survives even if this fails.
 local visualsOk, visualsErr = pcall(function()
 ----------------------------------------------------------------
--- Visuals / Music (features from upload.txt)
--- Halo, Angel Wings, Trail, Turtle_Sense text, Rotating Crosshair, Arcade Font,
--- Headless + Frozen Horns, Gloss, and turtlemusic playback. Everything is toggleable.
+
 ----------------------------------------------------------------
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
@@ -1649,6 +2258,8 @@ local vState = {
 	shaderCC = nil,
 	shaderBloom = nil,
 	shaderSun = nil,
+	shaderDOF = nil,
+	shaderBlur = nil,
 	emoteCatalog = nil,
 	emoteCatalogStatus = t("Emote catalog: loading..."),
 	emoteStatusLabel = nil,
@@ -1876,6 +2487,794 @@ trail.Transparency = NumberSequence.new({
 trail.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
 trail.Parent = trailRoot
 
+-- ===== Store Model Loader =====
+local noCollideGroupReady = false
+do
+	local PhysicsService = game:GetService("PhysicsService")
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup("OVNoCollide")
+	end)
+	noCollideGroupReady = pcall(function()
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "Default", false)
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "OVNoCollide", false)
+	end)
+end
+
+local function sanitizeLoadedModel(model)
+	local junk = {}
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BaseScript") or inst:IsA("ModuleScript") or inst:IsA("Sound") then
+			table.insert(junk, inst)
+		end
+	end
+	for _, inst in ipairs(junk) do
+		inst:Destroy()
+	end
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("Seat") or inst:IsA("VehicleSeat") then
+			inst.Disabled = true
+		elseif inst:IsA("BasePart") then
+			inst.Anchored = true
+			inst.CanCollide = false
+			inst.CanTouch = false
+			inst.CanQuery = false
+			inst.CastShadow = false
+			if noCollideGroupReady then
+				inst.CollisionGroup = "OVNoCollide"
+			end
+		end
+	end
+end
+
+local function loadStoreModel(id, targetLongest)
+	local ok, objects = pcall(function()
+		return game:GetObjects("rbxassetid://" .. id)
+	end)
+	if not ok or not objects or not objects[1] then
+		return nil
+	end
+	local root = objects[1]
+	if root:IsA("BaseScript") or root:IsA("ModuleScript") then
+		return nil
+	end
+	local model = Instance.new("Model")
+	root.Parent = model
+	if root:IsA("BasePart") then
+		root.Anchored = true
+		root.CanCollide = false
+		root.CanTouch = false
+		root.CanQuery = false
+		root.CastShadow = false
+	end
+	sanitizeLoadedModel(model)
+	if not model:FindFirstChildWhichIsA("BasePart", true) then
+		model:Destroy()
+		return nil
+	end
+	if targetLongest then
+		local _, size = model:GetBoundingBox()
+		local longest = math.max(size.X, size.Z)
+		if longest > 0.1 then
+			local scale = targetLongest / longest
+			if scale < 0.98 or scale > 1.02 then
+				model:ScaleTo(scale)
+			end
+		end
+	end
+	local cf, size = model:GetBoundingBox()
+	local pivot = model:GetPivot()
+	model.WorldPivot = CFrame.new(cf.Position.X, cf.Position.Y - size.Y / 2, cf.Position.Z) * pivot.Rotation
+	return model
+end
+
+-- ===== Landing Effect =====
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local landingFolder = Instance.new("Folder")
+landingFolder.Name = "OVLandingFx"
+landingFolder.Parent = workspace_
+
+local landingState = { conn = nil, airStart = nil }
+
+local LANDING_PRESETS = {
+	{ Name = "Shockwave", Decal = 1057939775, Size = 5.3 },
+	{ Name = "Ring Shockwave", Decal = 4500693223, Size = 4.7 },
+	{ Name = "Energy Smash", Decal = 88003034413469, Size = 4.7 },
+	{ Name = "Magic Circle", Decal = 127817122, Size = 5.3 },
+	{ Name = "Star of David", Decal = 70837857350611, Size = 4.7 },
+	{ Name = "Ground Slam", Decal = 122061993685886, Size = 6 },
+	{ Name = "Flipbook Explosion", Decal = 12682465981, Size = 4.7 },
+	{ Name = "Crystal Explosion", Decal = 121256302388543, Size = 5.3 },
+	{ Name = "Light Explosion", Decal = 252246910, Size = 4.7 },
+	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 4.7 },
+	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 5.3 },
+	{ Name = "Manji", CustomImage = "manji", Size = 5.3 },
+}
+local landingFxTemplates = {}
+
+task.spawn(function()
+local CUSTOM_LANDING_IMAGES = {
+	manji = "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAGgUlEQVR42u3Y0Q2EIABEQdfYf8trByb6QRBmOrg9Ay8cBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwL/FBHtrWyswzYGUOJNgkNMEACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAADA6mICGKdtrfBwICXOJN+j79ELAAAgAAAAAQAACAAAQAAAAAIAABAAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAABPsvoPbFt/MwCvL8hk6TvSCwAAbEgAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAIAABgN5cJ9pYkVhinba3gewQvAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAB8FhPAOG1rBaa5ABJ3gBcAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAACAATAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAACAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzqBoLCGyO0mEqEAAAAAElFTkSuQmCC",
+}
+local customLandingImageCache = {}
+local function decodeBase64(data)
+	local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	local lookup = {}
+	for i = 1, #chars do
+		lookup[chars:sub(i, i)] = i - 1
+	end
+	local out = {}
+	local buffer, bits = 0, 0
+	for i = 1, #data do
+		local v = lookup[data:sub(i, i)]
+		if v then
+			buffer = buffer * 64 + v
+			bits += 6
+			if bits >= 8 then
+				bits -= 8
+				table.insert(out, string.char(math.floor(buffer / 2 ^ bits) % 256))
+				buffer = buffer % 2 ^ bits
+			end
+		end
+	end
+	return table.concat(out)
+end
+local function customLandingImage(name)
+	if customLandingImageCache[name] then
+		return customLandingImageCache[name]
+	end
+	local b64 = CUSTOM_LANDING_IMAGES[name]
+	if not b64 or not (writefile and getcustomasset) then
+		return nil
+	end
+	local ok, asset = pcall(function()
+		if makefolder and isfolder and not isfolder("ObsidianVisuals") then
+			makefolder("ObsidianVisuals")
+		end
+		writefile("ObsidianVisuals/landing_" .. name .. ".png", decodeBase64(b64))
+		return getcustomasset("ObsidianVisuals/landing_" .. name .. ".png")
+	end)
+	if ok and asset then
+		customLandingImageCache[name] = asset
+		return asset
+	end
+	return nil
+end
+
+local function resolveDecalImage(decalId)
+	local ok, objs = pcall(function()
+		return game:GetObjects("rbxassetid://" .. decalId)
+	end)
+	if ok and objs and objs[1] then
+		local d = objs[1]:IsA("Decal") and objs[1] or objs[1]:FindFirstChildWhichIsA("Decal", true)
+		if d and d.Texture and d.Texture ~= "" then
+			local tex = d.Texture
+			for _, o in ipairs(objs) do
+				o:Destroy()
+			end
+			return tex
+		end
+	end
+	return "rbxassetid://" .. decalId
+end
+
+local function buildImageLandingTemplate(preset)
+	local size = preset.Size or 9
+	local model = Instance.new("Model")
+	local part = Instance.new("Part")
+	part.Name = "ImagePlane"
+	part.Size = Vector3.new(size, 0.1, size)
+	part.CFrame = CFrame.new(0, 0.05, 0)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Transparency = 1
+	part.Parent = model
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Top
+	gui.PixelsPerStud = 60
+	gui.Parent = part
+	local img = Instance.new("ImageLabel")
+	img.Size = UDim2.new(1, 0, 1, 0)
+	img.BackgroundTransparency = 1
+	img.ImageTransparency = 0.5
+	img.Image = preset.CustomImage and (customLandingImage(preset.CustomImage) or "") or resolveDecalImage(preset.Decal)
+	img.Parent = gui
+	model.WorldPivot = CFrame.new()
+	return model
+end
+
+	for _, preset in ipairs(LANDING_PRESETS) do
+		if preset.Decal or preset.CustomImage then
+			landingFxTemplates[preset.Name] = buildImageLandingTemplate(preset)
+		else
+			landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
+		end
+	end
+end)
+
+local function landingPresetNames()
+	local names = {}
+	for i, preset in ipairs(LANDING_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
+
+local function landingColor()
+	return Color3.new(1, 1, 1)
+end
+
+local function landingGroundPosition(hrp, humanoid)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { LocalPlayer.Character }
+	local hit = workspace_:Raycast(hrp.Position, Vector3.new(0, -16, 0), params)
+	if hit then
+		return hit.Position
+	end
+	local hip = humanoid and humanoid.HipHeight or 2
+	return hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
+end
+
+local function fadeOutAndDestroy(root, duration)
+	task.spawn(function()
+		if not root.Parent then
+			return
+		end
+		local parts = {}
+		local decals = {}
+		local emitters = {}
+		local lights = {}
+		local images = {}
+		for _, obj in ipairs(root:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				table.insert(parts, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("Decal") or obj:IsA("Texture") then
+				table.insert(decals, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("ParticleEmitter") then
+				obj.Enabled = false
+				table.insert(emitters, { obj = obj, seq = obj.Transparency })
+			elseif obj:IsA("Light") then
+				table.insert(lights, { obj = obj, b = obj.Brightness })
+			elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
+				table.insert(images, { obj = obj, t = obj.ImageTransparency })
+			end
+		end
+		if root:IsA("BasePart") then
+			table.insert(parts, { obj = root, t = root.Transparency })
+		end
+		local steps = math.max(1, math.floor(duration / 0.05 + 0.5))
+		for i = 1, steps do
+			if not root.Parent then
+				return
+			end
+			local f = i / steps
+			for _, d in ipairs(parts) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(decals) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(emitters) do
+				if d.obj.Parent then
+					local kps = {}
+					for j, kp in ipairs(d.seq.Keypoints) do
+						kps[j] = NumberSequenceKeypoint.new(kp.Time, kp.Value + (1 - kp.Value) * f, kp.Envelope)
+					end
+					d.obj.Transparency = NumberSequence.new(kps)
+				end
+			end
+			for _, d in ipairs(lights) do
+				if d.obj.Parent then
+					d.obj.Brightness = d.b * (1 - f)
+				end
+			end
+			for _, d in ipairs(images) do
+				if d.obj.Parent then
+					d.obj.ImageTransparency = d.t + (1 - d.t) * f
+				end
+			end
+			if i < steps then
+				task.wait(duration / steps)
+			end
+		end
+		root:Destroy()
+	end)
+end
+
+local function playStoreLandingEffect(position, presetName)
+	presetName = presetName or op("LandingPreset") or "Shockwave"
+	local template = landingFxTemplates[presetName]
+	if not template then
+		return false
+	end
+	local clone = template:Clone()
+	clone.Parent = landingFolder
+	clone:PivotTo(CFrame.new(position))
+	for _, preset in ipairs(LANDING_PRESETS) do
+		if preset.Name == presetName and preset.Rot then
+			local rot = CFrame.Angles(math.rad(preset.Rot[1]), math.rad(preset.Rot[2]), math.rad(preset.Rot[3]))
+			local bboxCf = clone:GetBoundingBox()
+			local centerCf = CFrame.new(bboxCf.Position)
+			clone:PivotTo(centerCf * rot * centerCf:Inverse() * clone:GetPivot())
+			local newCf, newSize = clone:GetBoundingBox()
+			local dy = position.Y - (newCf.Position.Y - newSize.Y / 2)
+			if math.abs(dy) > 0.001 then
+				clone:PivotTo(clone:GetPivot() + Vector3.new(0, dy, 0))
+			end
+			break
+		end
+	end
+	for _, inst in ipairs(clone:GetDescendants()) do
+		if inst:IsA("ParticleEmitter") then
+			inst:Emit(inst:GetAttribute("EmitCount") or 25)
+		end
+	end
+	task.spawn(function()
+		task.wait(1.7)
+		fadeOutAndDestroy(clone, 0.8)
+	end)
+	return true
+end
+
+local function spawnPrimitiveLandingEffect(position)
+	local color = landingColor()
+	local ring = Instance.new("Part")
+	ring.Name = "LandingRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.16, 1.2, 1.2)
+	ring.CFrame = CFrame.new(position + Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Color = color
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.25
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanTouch = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Parent = landingFolder
+	local tween = TweenService:Create(ring, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.16, 8, 8),
+		Transparency = 1,
+	})
+	tween:Play()
+	Debris:AddItem(ring, 0.6)
+
+	local burstPart = Instance.new("Part")
+	burstPart.Name = "LandingBurst"
+	burstPart.Size = Vector3.new(0.4, 0.4, 0.4)
+	burstPart.CFrame = CFrame.new(position + Vector3.new(0, 0.3, 0))
+	burstPart.Transparency = 1
+	burstPart.Anchored = true
+	burstPart.CanCollide = false
+	burstPart.CanTouch = false
+	burstPart.CanQuery = false
+	burstPart.CastShadow = false
+	burstPart.Parent = landingFolder
+	local burst = Instance.new("ParticleEmitter")
+	burst.Color = ColorSequence.new(color)
+	burst.LightEmission = 1
+	burst.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	burst.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	burst.Lifetime = NumberRange.new(0.35, 0.6)
+	burst.Speed = NumberRange.new(8, 14)
+	burst.SpreadAngle = Vector2.new(180, 180)
+	burst.Rate = 0
+	burst.Parent = burstPart
+	burst:Emit(26)
+	local flash = Instance.new("PointLight")
+	flash.Color = color
+	flash.Brightness = 3
+	flash.Range = 13
+	flash.Parent = burstPart
+	task.spawn(function()
+		task.wait(0.2)
+		fadeOutAndDestroy(burstPart, 0.8)
+	end)
+end
+
+local function spawnLandingEffect(position)
+	local ok, played = pcall(playStoreLandingEffect, position)
+	if not (ok and played) then
+		spawnPrimitiveLandingEffect(position)
+	end
+	local now = os.clock()
+	if now - (vState.peerLandAt or 0) >= 1.5 then
+		vState.peerLandAt = now
+		vState.peerLand = { p = op("LandingPreset") or "Shockwave", t = math.floor(os.time() * 1000) }
+		vState.peerLandDirty = true
+	end
+end
+
+local function bindLandingCharacter(character)
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	landingState.airStart = nil
+	local humanoid = character:WaitForChild("Humanoid", 5)
+	if not humanoid then
+		return
+	end
+	landingState.conn = humanoid.StateChanged:Connect(function(_, newState)
+		if newState == Enum.HumanoidStateType.Jumping or newState == Enum.HumanoidStateType.Freefall then
+			if not landingState.airStart then
+				landingState.airStart = os.clock()
+			end
+		elseif newState == Enum.HumanoidStateType.Landed then
+			local airTime = landingState.airStart and (os.clock() - landingState.airStart) or 0
+			landingState.airStart = nil
+			if airTime >= 0.25 and tg("LandingToggle") then
+				local hrp = character:FindFirstChild("HumanoidRootPart")
+				if hrp then
+					spawnLandingEffect(landingGroundPosition(hrp, humanoid))
+				end
+			end
+		end
+	end)
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(bindLandingCharacter))
+if LocalPlayer.Character then
+	task.spawn(bindLandingCharacter, LocalPlayer.Character)
+end
+
+-- ===== Car Mode =====
+local Car = {}
+do
+
+local CAR_PRESETS = {
+	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0, YawForce = 270 },
+	{ Name = "Sports Car", Id = 6433323089, Yaw = 0 },
+	{ Name = "Police Car", Id = 6418230807, Yaw = 0 },
+	{ Name = "Jeep", Id = 59524622, Yaw = 0 },
+	{ Name = "School Bus", Id = 1972763122, Yaw = 0 },
+	{ Name = "Pickup Truck", Id = 9562232802, Yaw = 0 },
+	{ Name = "Box Truck", Id = 7170735914, Yaw = 0, YawForce = 270 },
+	{ Name = "Race Car", Id = 1276294917, Yaw = 0 },
+	{ Name = "Limousine", Id = 4893597123, Yaw = 0 },
+	{ Name = "Monster Truck", Id = 6483099712, Yaw = 0 },
+}
+local CAR_PRESET_BY_NAME = {}
+for _, preset in ipairs(CAR_PRESETS) do
+	CAR_PRESET_BY_NAME[preset.Name] = preset
+end
+
+local function carPresetNames()
+	local names = {}
+	for i, preset in ipairs(CAR_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
+
+local carState = { model = nil, presetName = nil, loading = false, transTimer = 0, yaw = 0 }
+local carOriginals = setmetatable({}, { __mode = "k" })
+
+local skeletonGui = Instance.new("ScreenGui")
+skeletonGui.Name = "OVJointSkeleton"
+skeletonGui.ResetOnSpawn = false
+skeletonGui.DisplayOrder = 50
+skeletonGui.Enabled = false
+skeletonGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local jointDots = {}
+local jointLines = {}
+
+local function getSkeletonDot(i)
+	local dot = jointDots[i]
+	if not dot then
+		dot = Instance.new("Frame")
+		dot.AnchorPoint = Vector2.new(0.5, 0.5)
+		dot.Size = UDim2.fromOffset(7, 7)
+		dot.BorderSizePixel = 0
+		dot.ZIndex = 2
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = dot
+		dot.Parent = skeletonGui
+		jointDots[i] = dot
+	end
+	return dot
+end
+
+local function getSkeletonLine(i)
+	local line = jointLines[i]
+	if not line then
+		line = Instance.new("Frame")
+		line.AnchorPoint = Vector2.new(0.5, 0.5)
+		line.BorderSizePixel = 0
+		line.ZIndex = 1
+		line.Parent = skeletonGui
+		jointLines[i] = line
+	end
+	return line
+end
+
+local skeletonCache = { char = nil, joints = {}, edges = {} }
+
+local function collectSkeleton(character)
+	local joints, edges = {}, {}
+	local byPart = {}
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("Motor6D") and inst.Part0 and inst.Part1 then
+			local entry = { m = inst }
+			joints[#joints + 1] = entry
+			for _, p in ipairs({ inst.Part0, inst.Part1 }) do
+				byPart[p] = byPart[p] or {}
+				table.insert(byPart[p], entry)
+			end
+		end
+	end
+	local seen = {}
+	for _, list in pairs(byPart) do
+		for i = 1, #list - 1 do
+			for j = i + 1, #list do
+				local a, b = list[i], list[j]
+				local key = tostring(a) .. "|" .. tostring(b)
+				if not seen[key] then
+					seen[key] = true
+					edges[#edges + 1] = { a, b }
+				end
+			end
+		end
+	end
+	return joints, edges
+end
+
+local function boxColor()
+	if tg("RainbowToggle") and tg("CarRainbow") then
+		return Color3.fromHSV(vState.hue, 0.85, 1)
+	end
+	return op("CarColor") or Color3.fromRGB(235, 64, 64)
+end
+
+local function applyCarTransparency()
+	local character = LocalPlayer.Character
+	if not character then
+		return
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
+			if carOriginals[inst] == nil then
+				carOriginals[inst] = inst.Transparency
+			end
+			inst.Transparency = 1
+		end
+	end
+end
+
+local function restoreCarTransparency()
+	for inst, value in pairs(carOriginals) do
+		if inst and inst.Parent then
+			inst.Transparency = value
+		end
+	end
+end
+
+local function computeVehicleYaw(model)
+	local pivot = model:GetPivot()
+	local seat = model:FindFirstChildWhichIsA("VehicleSeat", true) or model:FindFirstChildWhichIsA("Seat", true)
+	if seat then
+		local d = pivot:ToObjectSpace(seat.CFrame).LookVector
+		d = Vector3.new(d.X, 0, d.Z)
+		if d.Magnitude > 0.01 then
+			d = d.Unit
+			return math.deg(math.atan2(d.Z, d.X)) + 90
+		end
+	end
+	local sum, count = Vector3.zero, 0
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BasePart") and inst.Name:lower():find("headlight", 1, true) then
+			sum = sum + inst.Position
+			count = count + 1
+		end
+	end
+	if count > 0 then
+		local d = (sum / count) - pivot.Position
+		local dLocal = pivot:VectorToObjectSpace(pivot.Position + d)
+		dLocal = Vector3.new(dLocal.X, 0, dLocal.Z)
+		if dLocal.Magnitude > 0.05 then
+			dLocal = dLocal.Unit
+			return math.deg(math.atan2(dLocal.Z, dLocal.X)) + 90
+		end
+	end
+	return nil
+end
+
+local function ensureVehicle()
+	local want = op("CarPreset") or "Sports Car"
+	if carState.presetName == want and carState.model then
+		return
+	end
+	if carState.loading then
+		return
+	end
+	local preset = CAR_PRESET_BY_NAME[want]
+	if not preset then
+		return
+	end
+	carState.loading = true
+	task.spawn(function()
+		local model = loadStoreModel(preset.Id, 15)
+		carState.loading = false
+		if not model then
+			Library:Notify({ Title = t("Car Mode"), Description = t("Failed to load the vehicle model."), Time = 4 })
+			return
+		end
+		if (op("CarPreset") or "Sports Car") ~= want then
+			model:Destroy()
+			ensureVehicle()
+			return
+		end
+		if carState.model then
+			carState.model:Destroy()
+		end
+		carState.model = model
+		carState.presetName = want
+		carState.yaw = preset.YawForce or computeVehicleYaw(model) or preset.Yaw or 0
+		model.Name = "OVVehicle"
+		model.Parent = tg("CarToggle") and workspace_ or nil
+	end)
+end
+
+local function updateSkeleton(character)
+	if skeletonCache.char ~= character then
+		skeletonCache.char = character
+		skeletonCache.joints, skeletonCache.edges = collectSkeleton(character)
+	end
+	local camera = workspace.CurrentCamera
+	if not camera then
+		skeletonGui.Enabled = false
+		return
+	end
+	skeletonGui.Enabled = true
+	local color = boxColor()
+	local joints = skeletonCache.joints
+	local screen = {}
+	for i, entry in ipairs(joints) do
+		local m = entry.m
+		local dot = getSkeletonDot(i)
+		if m.Part0 and m.Part1 and m.Part0.Parent and m.Part1.Parent then
+			local worldPos = (m.Part0.CFrame * m.C0).Position
+			local sp, onScreen = camera:WorldToViewportPoint(worldPos)
+			if onScreen then
+				screen[entry] = sp
+				dot.Position = UDim2.fromOffset(sp.X, sp.Y)
+				dot.BackgroundColor3 = color
+				dot.Visible = true
+			else
+				dot.Visible = false
+			end
+		else
+			dot.Visible = false
+		end
+	end
+	for i = #joints + 1, #jointDots do
+		jointDots[i].Visible = false
+	end
+	local edges = skeletonCache.edges
+	for i, edge in ipairs(edges) do
+		local line = getSkeletonLine(i)
+		local a, b = screen[edge[1]], screen[edge[2]]
+		local shown = false
+		if a and b then
+			local dx, dy = b.X - a.X, b.Y - a.Y
+			local len = math.sqrt(dx * dx + dy * dy)
+			if len > 1 then
+				line.Position = UDim2.fromOffset((a.X + b.X) / 2, (a.Y + b.Y) / 2)
+				line.Size = UDim2.fromOffset(len, 2)
+				line.Rotation = math.deg(math.atan2(dy, dx))
+				line.BackgroundColor3 = color
+				line.Visible = true
+				shown = true
+			end
+		end
+		if not shown then
+			line.Visible = false
+		end
+	end
+	for i = #edges + 1, #jointLines do
+		jointLines[i].Visible = false
+	end
+end
+
+local function setCarMode(on)
+	if on then
+		ensureVehicle()
+		if carState.model then
+			carState.model.Parent = workspace_
+		end
+		applyCarTransparency()
+	else
+		if carState.model then
+			carState.model.Parent = nil
+		end
+		restoreCarTransparency()
+		skeletonGui.Enabled = false
+	end
+end
+
+local function updateCarVisual(dt)
+	if not tg("CarToggle") then
+		return
+	end
+	local character, _, hrp = getCharParts()
+	if not (character and hrp) then
+		return
+	end
+	carState.transTimer = carState.transTimer + dt
+	if carState.transTimer > 0.4 then
+		carState.transTimer = 0
+		applyCarTransparency()
+		local currentModel = carState.model
+		if currentModel then
+			for _, inst in ipairs(currentModel:GetDescendants()) do
+				if inst:IsA("BasePart") then
+					inst.CanCollide = false
+					inst.CanTouch = false
+					inst.CanQuery = false
+					if noCollideGroupReady then
+						inst.CollisionGroup = "OVNoCollide"
+					end
+				end
+			end
+		end
+	end
+	local model = carState.model
+	if model and model.Parent then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local hip = humanoid and humanoid.HipHeight or 2
+		local feetY = hrp.Position.Y - (hip + hrp.Size.Y / 2)
+		local look = hrp.CFrame.LookVector
+		look = Vector3.new(look.X, 0, look.Z)
+		if look.Magnitude < 0.01 then
+			look = Vector3.new(0, 0, -1)
+		else
+			look = look.Unit
+		end
+		local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
+		local yaw = carState.yaw or 0
+		model:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(yaw), 0))
+	end
+	if tg("CarBoxToggle") then
+		updateSkeleton(character)
+	else
+		skeletonGui.Enabled = false
+	end
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(0.3)
+	if tg("CarToggle") then
+		applyCarTransparency()
+	end
+end))
+
+	Car.setMode = setCarMode
+	Car.ensure = ensureVehicle
+	Car.presetNames = carPresetNames
+	Car.update = updateCarVisual
+	Car.state = carState
+	Car.gui = skeletonGui
+	Car.presetsByName = CAR_PRESET_BY_NAME
+	Car.computeYaw = computeVehicleYaw
+end
+
 -- ===== Turtle_Sense Text =====
 local wmGui = Instance.new("ScreenGui")
 wmGui.Name = "HKVisualsWatermark"
@@ -1972,108 +3371,29 @@ local function applyArcadeFont(on)
 	end
 end
 
--- ===== Headless + Horns =====
-local HORNS = {
-	["Frozen Horns"] = 74891470,
-	["Poisoned Horns of the Toxic Wasteland"] = 1744060292,
-	["Fiery Horns of the Netherworld"] = 215718515,
-}
-local function currentHornsId()
-	local name = op("HornsDropdown")
-	return HORNS[name] or HORNS["Frozen Horns"]
-end
-local function equipHorns(character)
-	local head = character:WaitForChild("Head", 10)
-	if not head then return end
-
-	head.Transparency = 1
-	head.LocalTransparencyModifier = 1
-	for _, obj in ipairs(head:GetDescendants()) do
-		if obj:IsA("Decal") or obj:IsA("Texture") then
-			obj.Transparency = 1
-		end
-	end
-
-	local old = character:FindFirstChild("FrozenHorns_Local")
-	if old then old:Destroy() end
-
-	local success, objects = pcall(function()
-		return game:GetObjects("rbxassetid://" .. currentHornsId())
-	end)
-	if not success or not objects or not objects[1] then
-		warn("[ObsidianVisuals] Could not load the selected horns")
-		return
-	end
-
-	local asset = objects[1]
-	local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
-	if not accessory then
-		asset:Destroy()
-		return
-	end
-	local handle = accessory:FindFirstChild("Handle")
-	if not handle or not handle:IsA("BasePart") then
-		asset:Destroy()
-		return
-	end
-
-	accessory.Name = "FrozenHorns_Local"
-	accessory.Parent = character
-
-	for _, obj in ipairs(handle:GetChildren()) do
-		if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
-			obj:Destroy()
-		end
-	end
-
-	handle.Anchored = false
-	handle.CanCollide = false
-	handle.Massless = true
-	handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
-
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = head
-	weld.Part1 = handle
-	weld.Parent = handle
-end
-
-local function removeHorns(character)
+-- ===== Headless =====
+local function applyHeadFx(character, forceOff)
 	if not character then return end
-	local old = character:FindFirstChild("FrozenHorns_Local")
-	if old then old:Destroy() end
+	local headlessOn = (not forceOff) and tg("HeadlessToggle")
 	local head = character:FindFirstChild("Head")
 	if head then
-		head.Transparency = 0
-		head.LocalTransparencyModifier = 0
+		local target = headlessOn and 1 or 0
+		head.Transparency = target
+		head.LocalTransparencyModifier = target
 		for _, obj in ipairs(head:GetDescendants()) do
 			if obj:IsA("Decal") or obj:IsA("Texture") then
-				obj.Transparency = 0
+				obj.Transparency = target
 			end
 		end
 	end
 end
 
-local function setHeadless(on)
-	if on then
-		if LocalPlayer.Character then
-			task.spawn(equipHorns, LocalPlayer.Character)
-		end
-		if not vState.headlessConn then
-			vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
-				task.wait(0.5)
-				if tg("HeadlessToggle") then
-					equipHorns(character)
-				end
-			end)
-		end
-	else
-		if vState.headlessConn then
-			vState.headlessConn:Disconnect()
-			vState.headlessConn = nil
-		end
-		removeHorns(LocalPlayer.Character)
+vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	if tg("HeadlessToggle") then
+		applyHeadFx(character)
 	end
-end
+end)
 
 -- ===== Gloss (Reflectance) =====
 local function setGloss(on)
@@ -2237,7 +3557,39 @@ local function followerCleanup()
 	table.clear(FollowerSyncedTracks)
 end
 
--- Bundle -> HumanoidDescription
+local ASSET_TYPE_BY_NUMBER = {
+	[8] = "Hat",
+	[17] = "Head",
+	[18] = "Face",
+	[27] = "Torso",
+	[28] = "RightArm",
+	[29] = "LeftArm",
+	[30] = "LeftLeg",
+	[31] = "RightLeg",
+	[41] = "HairAccessory",
+	[42] = "FaceAccessory",
+	[43] = "NeckAccessory",
+	[44] = "ShoulderAccessory",
+	[45] = "FrontAccessory",
+	[46] = "BackAccessory",
+	[47] = "WaistAccessory",
+	[79] = "DynamicHead",
+}
+
+local function assetTypeName(raw)
+	if raw == nil then
+		return nil
+	end
+	if typeof(raw) == "EnumItem" then
+		return raw.Name
+	end
+	local asNumber = tonumber(raw)
+	if asNumber then
+		return ASSET_TYPE_BY_NUMBER[asNumber]
+	end
+	return tostring(raw)
+end
+
 local function getBundleDescription(bundleId)
 	local details = AssetService:GetBundleDetailsAsync(bundleId)
 	local desc = Instance.new("HumanoidDescription")
@@ -2266,7 +3618,7 @@ local function getBundleDescription(bundleId)
 
 	for _, item in ipairs(details.Items) do
 		if item.Type == "Asset" then
-			local assetType = item.AssetType
+			local assetType = assetTypeName(item.AssetType)
 			local assetId = tostring(item.Id)
 
 			if bodyParts[assetType] then
@@ -2285,16 +3637,79 @@ local function getBundleDescription(bundleId)
 	return desc
 end
 
--- Create R15 dummy
+function VisualsAPI.enforceNoCollide(model)
+	if not model then
+		return
+	end
+	for _, obj in ipairs(model:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			if obj.CanCollide then
+				obj.CanCollide = false
+			end
+			if obj.CanTouch then
+				obj.CanTouch = false
+			end
+			if obj.CanQuery then
+				obj.CanQuery = false
+			end
+			if not obj.Massless then
+				obj.Massless = true
+			end
+			if noCollideGroupReady and obj.CollisionGroup ~= "OVNoCollide" then
+				obj.CollisionGroup = "OVNoCollide"
+			end
+		end
+	end
+end
+
 local function createFollowerDummy(bundle)
 	local desc = getBundleDescription(bundle.Id)
 
-	local model = Players:CreateHumanoidModelFromDescriptionAsync(
-		desc,
-		Enum.HumanoidRigType.R15
-	)
+	local model = nil
+	local ok, created = pcall(function()
+		return Players:CreateHumanoidModelFromDescriptionAsync(
+			desc,
+			Enum.HumanoidRigType.R15
+		)
+	end)
+
+	if ok and created then
+		model = created
+	else
+		local char = LocalPlayer.Character
+		if char then
+			local clone = char:Clone()
+
+			for _, obj in ipairs(clone:GetDescendants()) do
+				if obj:IsA("Accessory")
+					or obj:IsA("Clothing")
+					or obj:IsA("ShirtGraphic")
+					or obj:IsA("BaseScript")
+					or obj:IsA("Tool")
+					or obj:IsA("Sound")
+				then
+					obj:Destroy()
+				end
+			end
+
+			clone.Parent = workspace
+
+			local hum = clone:FindFirstChildOfClass("Humanoid")
+			if hum then
+				pcall(function()
+					hum:ApplyDescription(desc)
+				end)
+			end
+
+			model = clone
+		end
+	end
 
 	desc:Destroy()
+
+	if not model then
+		error("Could not create a rig for bundle " .. tostring(bundle.Id))
+	end
 
 	model.Name = bundle.Name
 
@@ -2306,14 +3721,8 @@ local function createFollowerDummy(bundle)
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	humanoid.BreakJointsOnDeath = false
 
-	for _, obj in ipairs(model:GetDescendants()) do
-		if obj:IsA("BasePart") then
-			obj.CanCollide = false
-			obj.CanTouch = false
-			obj.CanQuery = false
-			obj.Massless = true
-		end
-	end
+	VisualsAPI.enforceNoCollide(model)
+	root.Anchored = true
 
 	model.Parent = workspace
 
@@ -2331,7 +3740,6 @@ local function createFollowerDummy(bundle)
 	}
 end
 
--- Synchronize animations
 local function syncFollowerAnimations(sourceHumanoid, data)
 	local sourceAnimator = sourceHumanoid:FindFirstChildOfClass("Animator")
 
@@ -2390,7 +3798,6 @@ local function syncFollowerAnimations(sourceHumanoid, data)
 		end
 	end
 
-	-- Stop animations that are no longer playing
 	for sourceTrack, targetTrack in pairs(tracks) do
 		if not active[sourceTrack] then
 			pcall(function()
@@ -2403,14 +3810,12 @@ local function syncFollowerAnimations(sourceHumanoid, data)
 	end
 end
 
--- Character initialization
 local function startFollowers(character)
 	followerCleanup()
 
 	local humanoid = character:WaitForChild("Humanoid")
 	local root = character:WaitForChild("HumanoidRootPart")
 
-	-- Create all three characters
 	for _, bundle in ipairs(FOLLOWER_BUNDLES) do
 		local success, result = pcall(function()
 			return createFollowerDummy(bundle)
@@ -2421,6 +3826,11 @@ local function startFollowers(character)
 			print("[Follower] Created:", bundle.Name)
 		else
 			warn("[Follower] Creation failed:", bundle.Name, result)
+			Library:Notify({
+				Title = t("Brainrot Followers (3 dummies)"),
+				Description = bundle.Name .. ": " .. tostring(result):sub(1, 120),
+				Time = 6,
+			})
 		end
 	end
 
@@ -2434,14 +3844,12 @@ local function startFollowers(character)
 				return
 			end
 
-			-- Follow player
 			for _, data in pairs(FollowerDummies) do
 				if data.Model and data.Model.Parent then
 					data.Model:PivotTo(root.CFrame * data.Offset)
 				end
 			end
 
-			-- Animation synchronization
 			elapsed += dt
 
 			if elapsed >= FOLLOWER_UPDATE_RATE then
@@ -2450,6 +3858,10 @@ local function startFollowers(character)
 				for _, data in pairs(FollowerDummies) do
 					syncFollowerAnimations(humanoid, data)
 				end
+			end
+
+			for _, data in pairs(FollowerDummies) do
+				VisualsAPI.enforceNoCollide(data.Model)
 			end
 		end)
 	)
@@ -2544,7 +3956,7 @@ local function getSafeAsset(path)
 	return nil
 end
 
-local playNextTrack -- forward declaration
+local playNextTrack
 
 local function stopMusic()
 	music.playing = false
@@ -2660,15 +4072,133 @@ local function startMusic()
 	task.spawn(playNextTrack)
 end
 
--- ===== Startup song (downloaded and played once when the script loads) =====
+-- ===== Startup song / intro music (song files live in the Script-Asset repo) =====
+local Intro = {}
+do
+
+local INTRO_REPO_RAW = "https://raw.githubusercontent.com/kameniki/Script-Asset/refs/heads/main/"
+local INTRO_LIST_API = "https://api.github.com/repos/kameniki/Script-Asset/contents/"
+local INTRO_DIR = "ObsidianVisuals/intro"
+local INTRO_CHOICE_FILE = "ObsidianVisuals/intro.txt"
+local INTRO_FALLBACK_FILES = {
+	"67.mp3",
+	"capcut-explosion-sound.mp3",
+	"dun-dun-dun-sound-effect-brass_8nFBccR.mp3",
+	"gay.mp3",
+	"huss-huss-huss_LEJDb5h.mp3",
+	"kids-saying-yay-sound-effect_3.mp3",
+	"metal-pipe-clang.mp3",
+	"yippee-meme-sound-effect.mp3",
+}
 local STARTUP_SONG_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/wassup-beijing.mp3"
 local STARTUP_SONG_FILE = "wassup-beijing.mp3"
 local startupSong = nil
+
+local function introUrlEncode(name)
+	return (name:gsub("[^%w%-%.%_%~]", function(c)
+		return string.format("%%%02X", c:byte())
+	end))
+end
+
+local function ensureIntroFolders()
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+			if not isfolder(INTRO_DIR) then
+				makefolder(INTRO_DIR)
+			end
+		end)
+	end
+end
+
+local function readIntroChoice()
+	if not (isfile and readfile) then
+		return nil
+	end
+	local ok, data = pcall(readfile, INTRO_CHOICE_FILE)
+	if ok and data then
+		local name = tostring(data):match("^%s*(.-)%s*$")
+		if name and name ~= "" then
+			return name
+		end
+	end
+	return nil
+end
+
+local function playIntroAsset(path)
+	if not getcustomasset then
+		return
+	end
+	local ok, asset = pcall(getcustomasset, path)
+	if not ok or not asset then
+		return
+	end
+	if startupSong then
+		startupSong:Destroy()
+		startupSong = nil
+	end
+	startupSong = Instance.new("Sound")
+	startupSong.Name = "StartupSong"
+	startupSong.SoundId = asset
+	startupSong.Volume = 1
+	startupSong.Parent = SoundService
+	startupSong:Play()
+end
+
+local function downloadIntroFile(name)
+	local path = INTRO_DIR .. "/" .. name
+	if isfile and isfile(path) then
+		return true
+	end
+	if not writefile then
+		return false
+	end
+	local ok, data = pcall(function()
+		return game:HttpGet(INTRO_REPO_RAW .. introUrlEncode(name))
+	end)
+	if not ok or not data or data == "" then
+		return false
+	end
+	ensureIntroFolders()
+	return pcall(writefile, path, data)
+end
+
+local function setIntroSong(name)
+	if (readIntroChoice() or "Default") == (name or "Default") then
+		return
+	end
+	ensureIntroFolders()
+	if not name or name == "Default" then
+		if delfile and isfile and isfile(INTRO_CHOICE_FILE) then
+			pcall(delfile, INTRO_CHOICE_FILE)
+		elseif writefile then
+			pcall(writefile, INTRO_CHOICE_FILE, "")
+		end
+		Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": Default", Time = 3 })
+		return
+	end
+	if writefile then
+		pcall(writefile, INTRO_CHOICE_FILE, name)
+	end
+	task.spawn(function()
+		downloadIntroFile(name)
+	end)
+	Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": " .. name, Time = 3 })
+end
 
 task.spawn(function()
 	if not (writefile and getcustomasset) then
 		print("[ObsidianVisuals] Startup song: writefile / getcustomasset is not available here")
 		return
+	end
+	local chosen = readIntroChoice()
+	if chosen then
+		if downloadIntroFile(chosen) then
+			playIntroAsset(INTRO_DIR .. "/" .. chosen)
+			return
+		end
 	end
 	local ok, data = pcall(function()
 		return game:HttpGet(STARTUP_SONG_URL)
@@ -2681,20 +4211,28 @@ task.spawn(function()
 		print("[ObsidianVisuals] Startup song: failed to write the mp3 file")
 		return
 	end
-	startupSong = Instance.new("Sound")
-	startupSong.Name = "StartupSong"
-	startupSong.SoundId = getcustomasset(STARTUP_SONG_FILE)
-	startupSong.Volume = 1
-	startupSong.Parent = SoundService
-	startupSong:Play()
+	playIntroAsset(STARTUP_SONG_FILE)
 end)
 
+	Intro.readChoice = readIntroChoice
+	Intro.setSong = setIntroSong
+	Intro.download = downloadIntroFile
+	Intro.playAsset = playIntroAsset
+	Intro.defaultFile = STARTUP_SONG_FILE
+	Intro.defaultUrl = STARTUP_SONG_URL
+	Intro.fallbackFiles = INTRO_FALLBACK_FILES
+	Intro.listApi = INTRO_LIST_API
+	Intro.dir = INTRO_DIR
+	Intro.stop = function()
+		if startupSong then
+			startupSong:Destroy()
+			startupSong = nil
+		end
+	end
+end
+
 -- ===== Emote Player (ported from the user's emote script) =====
--- Plays a looping emote animation on your own character: the animation is fetched
--- with GetObjects, loaded on the character's Animator at Action4 priority, and kept
--- playing by a Heartbeat check, the same approach as the original script. While the
--- emote is on, other animation tracks on your character are stopped (also as in the
--- original). Cosmetic only: it changes nothing but your character's animation.
+
 local function getEmoteAnimation(id)
 	if vState.emoteAnim and vState.emoteAnimId == id then
 		return vState.emoteAnim
@@ -2799,12 +4337,7 @@ table.insert(vState.connections, RunService.Heartbeat:Connect(function()
 end))
 
 -- ===== Emote catalog (EmoteSniper.json) =====
--- The catalog holds tens of thousands of emotes as
--- { data = { { id = ..., name = ... }, ... } } — far too many for a dropdown —
--- so it is fetched once in the background and searched by name instead: the
--- Search button in the Emote Player box fills the results dropdown (up to 20
--- matches), and picking a result writes its ID into the Emote Animation ID
--- input, which the player above then uses.
+
 local EMOTE_CATALOG_URL = "https://raw.githubusercontent.com/7yd7/sniper-Emote/refs/heads/test/EmoteSniper.json"
 local EMOTE_RESULT_LIMIT = 20
 
@@ -2851,40 +4384,79 @@ task.spawn(function()
 end)
 
 -- ===== Shaders (post-processing presets) =====
--- Owns three effects in Lighting (ColorCorrection / Bloom / SunRays) with fixed
--- names, so the game's own effects are never touched. A preset only changes our
--- effects' properties; turning the shader off disables them, and Cleanup
--- destroys them.
+
 local SHADER_PRESETS = {
 	Realistic = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.05, Contrast = 0.08, Brightness = 0.02,
-		BloomIntensity = 0.35, BloomSize = 24, BloomThreshold = 0.85,
-		SunIntensity = 0.08, SunSpread = 0.9,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.2, Contrast = 0.3, Brightness = 0.01,
+		BloomIntensity = 0.7, BloomSize = 38, BloomThreshold = 0.65,
+		SunIntensity = 0.14, SunSpread = 0.95,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 14, Brightness = 2.3, ExposureCompensation = 0.05 },
+		Atmo = { Density = 0.28, Haze = 1.2 },
 	},
 	Vibrant = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.35, Contrast = 0.12, Brightness = 0.03,
-		BloomIntensity = 0.5, BloomSize = 28, BloomThreshold = 0.8,
-		SunIntensity = 0.1, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.95, Contrast = 0.3, Brightness = 0.04,
+		BloomIntensity = 1.15, BloomSize = 48, BloomThreshold = 0.5,
+		SunIntensity = 0.2, SunSpread = 1,
+		DofFar = 0.3, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 12.5, Brightness = 2.6, ExposureCompensation = 0.1 },
+		Atmo = { Density = 0.25, Haze = 1, Glare = 0.2 },
 	},
 	Warm = {
-		Tint = Color3.fromRGB(255, 214, 170), Saturation = 0.15, Contrast = 0.05, Brightness = 0.03,
-		BloomIntensity = 0.4, BloomSize = 24, BloomThreshold = 0.85,
-		SunIntensity = 0.15, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 190, 128), Saturation = 0.38, Contrast = 0.18, Brightness = 0.03,
+		BloomIntensity = 0.85, BloomSize = 38, BloomThreshold = 0.6,
+		SunIntensity = 0.36, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 16.8, Brightness = 2.3, ExposureCompensation = 0.08, OutdoorAmbient = Color3.fromRGB(150, 118, 88) },
+		Atmo = { Density = 0.32, Haze = 2.2, Color = Color3.fromRGB(232, 196, 160), Decay = Color3.fromRGB(196, 140, 90) },
 	},
 	Cold = {
-		Tint = Color3.fromRGB(170, 205, 255), Saturation = 0.1, Contrast = 0.08, Brightness = 0,
-		BloomIntensity = 0.35, BloomSize = 24, BloomThreshold = 0.9,
-		SunIntensity = 0.05, SunSpread = 0.8,
+		Tint = Color3.fromRGB(148, 192, 255), Saturation = 0.24, Contrast = 0.26, Brightness = -0.01,
+		BloomIntensity = 0.75, BloomSize = 42, BloomThreshold = 0.55,
+		SunIntensity = 0.06, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 10, Brightness = 2.0, ExposureCompensation = 0, Ambient = Color3.fromRGB(82, 96, 122), OutdoorAmbient = Color3.fromRGB(108, 124, 150), FogColor = Color3.fromRGB(168, 194, 226), FogStart = 80, FogEnd = 700 },
+		Atmo = { Density = 0.38, Haze = 3, Color = Color3.fromRGB(192, 212, 242), Decay = Color3.fromRGB(140, 166, 204) },
 	},
 	Night = {
-		Tint = Color3.fromRGB(120, 140, 190), Saturation = -0.05, Contrast = 0.15, Brightness = -0.12,
-		BloomIntensity = 0.3, BloomSize = 20, BloomThreshold = 0.7,
+		Tint = Color3.fromRGB(140, 160, 220), Saturation = 0.12, Contrast = 0.25, Brightness = -0.08,
+		BloomIntensity = 1.1, BloomSize = 34, BloomThreshold = 0.35,
 		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.45, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 2, Brightness = 1.6, ExposureCompensation = 0.05, Ambient = Color3.fromRGB(52, 58, 86), OutdoorAmbient = Color3.fromRGB(70, 80, 118), EnvironmentDiffuseScale = 0.5, EnvironmentSpecularScale = 0.7, FogColor = Color3.fromRGB(22, 26, 48), FogStart = 60, FogEnd = 600 },
+		Atmo = { Density = 0.4, Haze = 2, Color = Color3.fromRGB(88, 100, 146), Decay = Color3.fromRGB(40, 46, 80), Glare = 0 },
 	},
 	Vintage = {
-		Tint = Color3.fromRGB(255, 226, 180), Saturation = -0.25, Contrast = 0.05, Brightness = 0.02,
-		BloomIntensity = 0.25, BloomSize = 20, BloomThreshold = 0.9,
-		SunIntensity = 0.06, SunSpread = 0.9,
+		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.55, Contrast = 0.24, Brightness = 0.02,
+		BloomIntensity = 0.55, BloomSize = 30, BloomThreshold = 0.7,
+		SunIntensity = 0.14, SunSpread = 1,
+		DofFar = 0.5, DofFocus = 35, DofRadius = 25, Blur = 1.5,
+		Lighting = { ClockTime = 15.5, Brightness = 2.1, ExposureCompensation = 0.05, FogColor = Color3.fromRGB(216, 192, 156), FogStart = 100, FogEnd = 650 },
+		Atmo = { Density = 0.36, Haze = 3, Color = Color3.fromRGB(224, 196, 152), Decay = Color3.fromRGB(182, 150, 108) },
+	},
+	Noir = {
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = -1, Contrast = 0.6, Brightness = -0.02,
+		BloomIntensity = 0.6, BloomSize = 28, BloomThreshold = 0.6,
+		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 23.5, Brightness = 1.5, ExposureCompensation = 0, Ambient = Color3.fromRGB(58, 58, 58), OutdoorAmbient = Color3.fromRGB(80, 80, 80), FogColor = Color3.fromRGB(18, 18, 18), FogStart = 60, FogEnd = 520 },
+		Atmo = { Density = 0.42, Haze = 2, Color = Color3.fromRGB(150, 150, 150), Decay = Color3.fromRGB(40, 40, 40) },
+	},
+	Sunset = {
+		Tint = Color3.fromRGB(255, 158, 88), Saturation = 0.55, Contrast = 0.22, Brightness = 0.02,
+		BloomIntensity = 1.25, BloomSize = 52, BloomThreshold = 0.45,
+		SunIntensity = 0.45, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 17.8, Brightness = 2.2, ExposureCompensation = 0.1, OutdoorAmbient = Color3.fromRGB(152, 106, 74), FogColor = Color3.fromRGB(242, 172, 120), FogStart = 120, FogEnd = 850 },
+		Atmo = { Density = 0.3, Haze = 2.6, Color = Color3.fromRGB(255, 182, 122), Decay = Color3.fromRGB(255, 118, 58), Glare = 0.7 },
+	},
+	Dream = {
+		Tint = Color3.fromRGB(255, 203, 236), Saturation = 0.45, Contrast = -0.08, Brightness = 0.1,
+		BloomIntensity = 1.5, BloomSize = 64, BloomThreshold = 0.35,
+		SunIntensity = 0.22, SunSpread = 1,
+		DofFar = 0.7, DofFocus = 30, DofRadius = 20, Blur = 2.5,
+		Lighting = { ClockTime = 18.2, Brightness = 2.4, ExposureCompensation = 0.12, FogColor = Color3.fromRGB(255, 202, 232), FogStart = 90, FogEnd = 560 },
+		Atmo = { Density = 0.36, Haze = 3.6, Color = Color3.fromRGB(255, 192, 222), Decay = Color3.fromRGB(255, 150, 202), Glare = 0.4 },
 	},
 }
 
@@ -2892,7 +4464,7 @@ local function ensureShaderEffects()
 	if vState.shaderCC and vState.shaderCC.Parent then
 		return
 	end
-	for _, name in ipairs({ "OVShaderCC", "OVShaderBloom", "OVShaderSun" }) do
+	for _, name in ipairs({ "OVShaderCC", "OVShaderBloom", "OVShaderSun", "OVShaderDOF", "OVShaderBlur" }) do
 		local old = Lighting:FindFirstChild(name)
 		if old then
 			old:Destroy()
@@ -2907,27 +4479,175 @@ local function ensureShaderEffects()
 	local sun = Instance.new("SunRaysEffect")
 	sun.Name = "OVShaderSun"
 	sun.Parent = Lighting
+	local dof = Instance.new("DepthOfFieldEffect")
+	dof.Name = "OVShaderDOF"
+	dof.Parent = Lighting
+	local blur = Instance.new("BlurEffect")
+	blur.Name = "OVShaderBlur"
+	blur.Parent = Lighting
 	vState.shaderCC = cc
 	vState.shaderBloom = bloom
 	vState.shaderSun = sun
+	vState.shaderDOF = dof
+	vState.shaderBlur = blur
 end
 
-local function applyShader()
-	local preset = SHADER_PRESETS[op("ShaderPreset") or "Realistic"]
-	if not tg("ShaderToggle") or not preset then
-		if vState.shaderCC then
-			vState.shaderCC.Enabled = false
-		end
-		if vState.shaderBloom then
-			vState.shaderBloom.Enabled = false
-		end
-		if vState.shaderSun then
-			vState.shaderSun.Enabled = false
-		end
+local shaderSnapshot = nil
+local shaderOwnAtmo = nil
+
+local SHADER_LIGHTING_PROPS = {
+	"ClockTime", "Brightness", "ExposureCompensation", "Ambient", "OutdoorAmbient",
+	"EnvironmentDiffuseScale", "EnvironmentSpecularScale", "FogColor", "FogStart", "FogEnd",
+}
+local SHADER_EFFECT_PROPS = {
+	ColorCorrectionEffect = { "TintColor", "Saturation", "Contrast", "Brightness", "Enabled" },
+	BloomEffect = { "Intensity", "Size", "Threshold", "Enabled" },
+	SunRaysEffect = { "Intensity", "Spread", "Enabled" },
+	DepthOfFieldEffect = { "FarIntensity", "NearIntensity", "FocusDistance", "InFocusRadius", "Enabled" },
+	BlurEffect = { "Size", "Enabled" },
+}
+local SHADER_EFFECT_NEUTRAL = {
+	ColorCorrectionEffect = { TintColor = Color3.fromRGB(255, 255, 255), Saturation = 0, Contrast = 0, Brightness = 0 },
+	BloomEffect = { Intensity = 0 },
+	SunRaysEffect = { Intensity = 0 },
+	DepthOfFieldEffect = { FarIntensity = 0, NearIntensity = 0 },
+	BlurEffect = { Size = 0 },
+}
+local SHADER_ATMO_PROPS = { "Density", "Haze", "Color", "Decay", "Glare", "Offset" }
+
+local function snapshotShaderEnvironment()
+	if shaderSnapshot then
 		return
 	end
+	local snap = { lighting = {}, effects = {}, atmoProps = nil }
+	for _, prop in ipairs(SHADER_LIGHTING_PROPS) do
+		snap.lighting[prop] = Lighting[prop]
+	end
+	for _, child in ipairs(Lighting:GetChildren()) do
+		local props = SHADER_EFFECT_PROPS[child.ClassName]
+		if props and child.Name:sub(1, 8) ~= "OVShader" then
+			local saved = {}
+			for _, prop in ipairs(props) do
+				saved[prop] = child[prop]
+			end
+			snap.effects[child] = saved
+		end
+	end
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		local saved = {}
+		for _, prop in ipairs(SHADER_ATMO_PROPS) do
+			saved[prop] = atmo[prop]
+		end
+		snap.atmoProps = saved
+	end
+	shaderSnapshot = snap
+end
+
+local function restoreShaderEnvironment(clearSnapshot)
+	if shaderSnapshot then
+		for prop, value in pairs(shaderSnapshot.lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+		for inst, saved in pairs(shaderSnapshot.effects) do
+			if inst and inst.Parent then
+				for prop, value in pairs(saved) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+		if shaderSnapshot.atmoProps then
+			local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+			if atmo and atmo.Name ~= "OVShaderAtmo" then
+				for prop, value in pairs(shaderSnapshot.atmoProps) do
+					pcall(function()
+						atmo[prop] = value
+					end)
+				end
+			end
+		end
+	end
+	if shaderOwnAtmo then
+		shaderOwnAtmo:Destroy()
+		shaderOwnAtmo = nil
+	end
+	if clearSnapshot then
+		shaderSnapshot = nil
+	end
+end
+
+local function neutralizeGameEffects()
+	if not shaderSnapshot then
+		return
+	end
+	for inst in pairs(shaderSnapshot.effects) do
+		if inst and inst.Parent then
+			local neutral = SHADER_EFFECT_NEUTRAL[inst.ClassName]
+			if neutral then
+				for prop, value in pairs(neutral) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+	end
+end
+
+local function getShaderAtmosphere()
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		return atmo
+	end
+	if shaderOwnAtmo and shaderOwnAtmo.Parent then
+		return shaderOwnAtmo
+	end
+	local created = Instance.new("Atmosphere")
+	created.Name = "OVShaderAtmo"
+	created.Parent = Lighting
+	shaderOwnAtmo = created
+	return created
+end
+
+local function applyPresetEnvironment(preset)
+	if preset.Lighting then
+		for prop, value in pairs(preset.Lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+	end
+	if preset.Atmo then
+		local atmo = getShaderAtmosphere()
+		for prop, value in pairs(preset.Atmo) do
+			pcall(function()
+				atmo[prop] = value
+			end)
+		end
+	end
+end
+
+local function applyShaderImpl(on, presetName)
+	local preset = SHADER_PRESETS[presetName or "Realistic"]
+	if not on or not preset then
+		for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
+			if vState[key] then
+				vState[key].Enabled = false
+			end
+		end
+		restoreShaderEnvironment(true)
+		return
+	end
+	snapshotShaderEnvironment()
+	restoreShaderEnvironment(false)
+	neutralizeGameEffects()
 	ensureShaderEffects()
 	local cc, bloom, sun = vState.shaderCC, vState.shaderBloom, vState.shaderSun
+	local dof, blur = vState.shaderDOF, vState.shaderBlur
 	cc.TintColor = preset.Tint
 	cc.Saturation = preset.Saturation
 	cc.Contrast = preset.Contrast
@@ -2940,10 +4660,26 @@ local function applyShader()
 	sun.Intensity = preset.SunIntensity
 	sun.Spread = preset.SunSpread
 	sun.Enabled = preset.SunIntensity > 0
+	local dofFar = preset.DofFar or 0
+	local dofNear = preset.DofNear or 0
+	dof.FarIntensity = dofFar
+	dof.NearIntensity = dofNear
+	dof.FocusDistance = preset.DofFocus or 45
+	dof.InFocusRadius = preset.DofRadius or 35
+	dof.Enabled = dofFar > 0 or dofNear > 0
+	local blurSize = preset.Blur or 0
+	blur.Size = blurSize
+	blur.Enabled = blurSize > 0
+	applyPresetEnvironment(preset)
+end
+
+local function applyShader()
+	applyShaderImpl(tg("ShaderToggle"), op("ShaderPreset") or "Realistic")
 end
 
 local function removeShader()
-	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun" }) do
+	restoreShaderEnvironment(true)
+	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
 		if vState[key] then
 			vState[key]:Destroy()
 			vState[key] = nil
@@ -2952,14 +4688,7 @@ local function removeShader()
 end
 
 -- ===== Weather (rain / snow) =====
--- Two ParticleEmitters on a wide invisible part that follows the camera about
--- 22 studs up (moved in the main loop), so the weather surrounds the player
--- wherever they go. The rain texture is the "rain_streak" image (97568157179715,
--- a thin horizontal streak) used with VelocityParallel orientation, so each drop
--- rotates to align with its fall direction and reads as vertical rain. Snow uses
--- no texture (the engine's default soft particle, which fills the whole particle)
--- on its own smaller part: a fine snowflake decal was tried, but slow flakes
--- spread over the wide rain area at a small size were effectively invisible.
+
 local RAIN_TEXTURE = "rbxassetid://97568157179715"
 local SNOW_TEXTURE = ""
 
@@ -2980,7 +4709,7 @@ weatherPart.Parent = weatherFolder
 
 local snowPart = Instance.new("Part")
 snowPart.Name = "SnowPart"
-snowPart.Size = Vector3.new(50, 1, 50)
+snowPart.Size = Vector3.new(500, 1, 500)
 snowPart.Anchored = true
 snowPart.CanCollide = false
 snowPart.CanTouch = false
@@ -3011,7 +4740,7 @@ if SNOW_TEXTURE ~= "" then
 	snowEmitter.Texture = SNOW_TEXTURE
 end
 snowEmitter.Rate = 400
-snowEmitter.Lifetime = NumberRange.new(4, 7)
+snowEmitter.Lifetime = NumberRange.new(3, 4.5)
 snowEmitter.Speed = NumberRange.new(3, 6)
 snowEmitter.Acceleration = Vector3.new(0, -1.5, 0)
 snowEmitter.EmissionDirection = Enum.NormalId.Bottom
@@ -3023,11 +4752,38 @@ snowEmitter.LightEmission = 0.4
 snowEmitter.Enabled = false
 snowEmitter.Parent = snowPart
 
+local snowCorePart = Instance.new("Part")
+snowCorePart.Name = "SnowCorePart"
+snowCorePart.Size = Vector3.new(50, 1, 50)
+snowCorePart.Anchored = true
+snowCorePart.CanCollide = false
+snowCorePart.CanTouch = false
+snowCorePart.CanQuery = false
+snowCorePart.CastShadow = false
+snowCorePart.Transparency = 1
+snowCorePart.Parent = weatherFolder
+
+local snowCoreEmitter = Instance.new("ParticleEmitter")
+snowCoreEmitter.Name = "SnowCore"
+if SNOW_TEXTURE ~= "" then
+	snowCoreEmitter.Texture = SNOW_TEXTURE
+end
+snowCoreEmitter.Rate = 400
+snowCoreEmitter.Lifetime = NumberRange.new(4, 7)
+snowCoreEmitter.Speed = NumberRange.new(3, 6)
+snowCoreEmitter.Acceleration = Vector3.new(0, -1.5, 0)
+snowCoreEmitter.EmissionDirection = Enum.NormalId.Bottom
+snowCoreEmitter.SpreadAngle = Vector2.new(15, 15)
+snowCoreEmitter.Size = NumberSequence.new(0.55)
+snowCoreEmitter.Transparency = NumberSequence.new(0.05)
+snowCoreEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+snowCoreEmitter.LightEmission = 0.4
+snowCoreEmitter.Enabled = false
+snowCoreEmitter.Parent = snowCorePart
+
 -- ===== Rain sound =====
--- A looping rain ambience in SoundService, played while Rain and Rain Sound
--- are both on (driven from the main loop). The sound itself is fixed on
--- purpose (no UI to change it); only the volume is adjustable.
-local RAIN_SOUND_ID = 9064263922 -- "Rain Sound Effect" by AisarRedux
+
+local RAIN_SOUND_ID = 9064263922
 local rainSound = nil
 
 local function setRainSound(on)
@@ -3061,14 +4817,7 @@ local function destroyRainSound()
 end
 
 -- ===== Skybox changer =====
--- Applies a custom Sky to Lighting. Sets come in two kinds:
---   "url": the six face images are downloaded once into
---          ObsidianVisuals/skybox/<set>/ and applied through getcustomasset
---          (the "owner" set is the user's own images from their GitHub repo).
---   "id":  the faces are rbxassetid textures used directly.
--- While a custom sky is active, the game's own Sky (if any) is parked
--- (Parent = nil) and restored when the feature is turned off or the script
--- unloads, so nothing about the game's sky is lost.
+
 local SKYBOX_BASE = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/"
 local SKYBOX_SETS = {
 	owner = {
@@ -3082,11 +4831,7 @@ local SKYBOX_SETS = {
 			Dn = SKYBOX_BASE .. "down.png",
 		},
 	},
-	-- The two sets below use the face IDs exactly as listed in the community
-	-- document "Roblox Skybox Asset IDs List" (scribd.com/document/629953265);
-	-- one face of each was checked on the Creator Store (a purple nebula for
-	-- Space, a night sky for Night). The list's face assignment may not match
-	-- each image's original orientation, so a set can look rotated in game.
+
 	Space = {
 		kind = "id",
 		faces = {
@@ -3109,14 +4854,7 @@ local SKYBOX_SETS = {
 			Dn = 12064152,
 		},
 	},
-	-- The 15 sets below are face IDs as listed in public preset collections:
-	-- 14 from the skybox table in Lutosys/opensrc (PrisonlifeFullScript.lua)
-	-- and GoldenHiveSky from a GitHub Gist (andrejmasur-sketch/skybox.lua).
-	-- One face each of Purple Nebula, Clouds and Sunrise was checked on the
-	-- Creator Store and is a sky image. As with Space/Night, a list's face
-	-- assignment may not match an image's original orientation. Tattletail
-	-- reuses one ID for Up/Dn, Aesthetic Night for Ft/Lf/Rt, and GoldenHiveSky
-	-- uses a single texture on all six faces — all exactly as listed.
+
 	["Purple Nebula"] = {
 		kind = "id",
 		faces = { Bk = 159454299, Ft = 159454293, Lf = 159454286, Rt = 159454300, Up = 159454288, Dn = 159454296 },
@@ -3177,12 +4915,7 @@ local SKYBOX_SETS = {
 		kind = "id",
 		faces = { Bk = 94794171422863, Ft = 94794171422863, Lf = 94794171422863, Rt = 94794171422863, Up = 94794171422863, Dn = 94794171422863 },
 	},
-	-- The 12 sets below are face IDs as listed in DevForum posts (skybox help
-	-- and weather-script threads). Spot-checked on the Creator Store: Night
-	-- Sky's back face (a starry night sky), Red Sky's back face ("AlienRed4",
-	-- red/orange clouds), and both single-texture sets (Starry Night is a star
-	-- sky image; Storm is a dark storm-cloud decal). Black Ice and Evening Sky
-	-- reuse one texture for all four sides, as listed.
+
 	Planet = {
 		kind = "id",
 		faces = { Bk = 11844076072, Ft = 11844067209, Lf = 11844063543, Rt = 11844058446, Up = 11844053742, Dn = 11844069700 },
@@ -3305,11 +5038,6 @@ local function removeSkybox()
 	skyState.appliedFrom = nil
 end
 
--- With no override this applies the player's own preset (and requires their
--- Skybox toggle). With a set name + fromTag it applies that set on behalf of
--- a peer (Skybox Source in the Peer Sync box); the spawned completion then
--- checks skyState.desiredName/desiredFrom instead of the toggle, so a stale
--- load never lands after the desired sky changed.
 local function applySkybox(setNameOverride, fromTag)
 	local setName = setNameOverride or op("SkyboxPreset") or "owner"
 	local set = SKYBOX_SETS[setName]
@@ -3358,15 +5086,7 @@ local function applySkybox(setNameOverride, fromTag)
 end
 
 -- ===== Peer sync (via the user's Cloudflare Worker) =====
--- Roblox gives clients no way to talk to each other, so script users share
--- their state through a tiny external relay instead: every few seconds each
--- client POSTs {userId, jobId, executor, fx} to the worker and GETs the
--- states reported for the same JobId. Peers found that way get local mirror
--- rigs (wings / halo / trail built like the player's own, ForceField
--- material on their character) plus a BillboardGui above their head showing
--- their executor name. Everything is still local-only: nothing here changes
--- what non-users see. Worker: ~/workspace/cloudflare/ovsync-worker.js
--- (KV namespace OVSYNC, entries expire after 90 s without a heartbeat).
+
 local AVPlayers = game:GetService("Players")
 local AVLocalPlayer = AVPlayers.LocalPlayer
 
@@ -3380,6 +5100,8 @@ local peerState = {
 	connections = {},
 	statusLabel = nil,
 	profile = nil,
+	lastSig = nil,
+	lastReportAt = 0,
 	lastStates = {},
 	skySourceUserId = nil,
 	skyDropdown = nil,
@@ -3479,8 +5201,7 @@ local function myProfile()
 		end
 	end)
 	peerState.profile = { country = country, device = device }
-	-- Refine the country with the proper API in the background (it yields);
-	-- later reports pick up the refined value.
+
 	task.spawn(function()
 		local ok, code = pcall(function()
 			return game:GetService("LocalizationService"):GetCountryCodeForPlayerAsync(LocalPlayer)
@@ -3492,8 +5213,24 @@ local function myProfile()
 	return peerState.profile
 end
 
+local envOverride = {
+	active = false,
+	userId = nil,
+	sig = nil,
+	rain = false,
+	rainAmt = 600,
+	snow = false,
+	snowAmt = 400,
+}
+
 local function myPeerState()
 	local profile = myProfile()
+	local function colorArr(c)
+		if typeof(c) == "Color3" then
+			return { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) }
+		end
+		return { 133, 220, 255 }
+	end
 	local musicState = { playing = false, track = "", pos = 0, vol = music.volume or 0.5 }
 	if music.playing and music.sound then
 		local path = music.playlist[music.index]
@@ -3517,14 +5254,39 @@ local function myPeerState()
 			forcefield = tg("ForceFieldToggle"),
 			rainbow = tg("RainbowToggle"),
 			headless = tg("HeadlessToggle"),
-			hornId = currentHornsId(),
 			brainrot = tg("FollowersToggle"),
+			gloss = tg("GlossToggle"),
+			hc = colorArr(op("HaloColor")),
+			wc = colorArr(op("AngelColor")),
+			tc = colorArr(op("TrailColor")),
 		},
 		skybox = {
 			on = tg("SkyboxToggle"),
 			preset = op("SkyboxPreset") or "owner",
 		},
+		car = {
+			on = tg("CarToggle"),
+			preset = op("CarPreset") or "Sports Car",
+		},
+		spawn = {
+			on = tg("SpawnAsToggle"),
+			character = op("SpawnAsCharacter") or "Tung Tung Tung Sahur",
+			yaw = op("SpawnAsYaw") or 0,
+			spin = tg("SpawnAsSpin"),
+			spinSpeed = op("SpawnAsSpinSpeed") or 90,
+		},
+		accessories = VisualsAPI.Accessories and VisualsAPI.Accessories.selectedIds() or {},
+		korblox = VisualsAPI.KorbloxLegs and VisualsAPI.KorbloxLegs.choice or "None",
+		env = {
+			rain = tg("RainToggle"),
+			rainAmt = op("RainAmount") or 600,
+			snow = tg("SnowToggle"),
+			snowAmt = op("SnowAmount") or 400,
+			shaderOn = tg("ShaderToggle"),
+			shader = op("ShaderPreset") or "Realistic",
+		},
 		music = musicState,
+		land = vState.peerLand or { p = "", t = 0 },
 	}
 end
 
@@ -3562,6 +5324,7 @@ local function buildPeerRig(player, state)
 		userId = player.UserId,
 		fx = state.fx or {},
 		ffOriginals = setmetatable({}, { __mode = "k" }),
+		carOriginals = setmetatable({}, { __mode = "k" }),
 		charRef = nil,
 	}
 	local folder = Instance.new("Folder")
@@ -3657,7 +5420,6 @@ local function buildPeerRig(player, state)
 	rig.trailRoot = trailRoot
 	rig.trail = tr
 
-	-- Head tag: executor name, bio line, and country / device line.
 	local tag = Instance.new("BillboardGui")
 	tag.Name = "OVPeerTag"
 	tag.Size = UDim2.new(7, 0, 1.9, 0)
@@ -3692,8 +5454,6 @@ local function buildPeerRig(player, state)
 	rig.tagMeta = tagLine(Enum.Font.Gotham, Color3.fromRGB(170, 170, 170))
 	rig.tagLabel.Text = state.executor or "Unknown"
 
-	-- Peer music: a 3D sound on the wing root part (which follows the peer's
-	-- HumanoidRootPart every frame), so it naturally fades with distance.
 	local musicSound = Instance.new("Sound")
 	musicSound.Name = "PeerMusic"
 	musicSound.RollOffMode = Enum.RollOffMode.InverseTapered
@@ -3727,14 +5487,32 @@ local function peerForceField(rig, character, on)
 	end
 end
 
--- Mirror of the player's own headless + horns (see equipHorns/removeHorns),
--- applied to a peer's character on this client only.
-local function peerEquipHorns(rig, character, hornId)
-	task.spawn(function()
-		local head = character:WaitForChild("Head", 10)
-		if not head or rig.fx.headless ~= true then
-			return
+peerState.applyGloss = function(rig, character, on)
+	rig.glossOriginals = rig.glossOriginals or setmetatable({}, { __mode = "k" })
+	if on then
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				if rig.glossOriginals[obj] == nil then
+					rig.glossOriginals[obj] = obj.Reflectance
+				end
+				obj.Reflectance = 1
+			end
 		end
+	else
+		for part, val in pairs(rig.glossOriginals) do
+			if part and part.Parent then
+				part.Reflectance = val
+			end
+		end
+	end
+end
+
+peerState.setHeadHidden = function(rig, character, hidden)
+	local head = character and character:FindFirstChild("Head")
+	if not head then
+		return
+	end
+	if hidden then
 		head.Transparency = 1
 		head.LocalTransparencyModifier = 1
 		for _, obj in ipairs(head:GetDescendants()) do
@@ -3743,73 +5521,18 @@ local function peerEquipHorns(rig, character, hornId)
 			end
 		end
 		rig.headHidden = true
-		local old = character:FindFirstChild("OVPeerHorns")
-		if old then
-			old:Destroy()
-		end
-		local success, objects = pcall(function()
-			return game:GetObjects("rbxassetid://" .. hornId)
-		end)
-		if not success or not objects or not objects[1] then
-			return
-		end
-		local asset = objects[1]
-		local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
-		if not accessory then
-			asset:Destroy()
-			return
-		end
-		local handle = accessory:FindFirstChild("Handle")
-		if not handle or not handle:IsA("BasePart") then
-			asset:Destroy()
-			return
-		end
-		accessory.Name = "OVPeerHorns"
-		accessory.Parent = character
-		for _, obj in ipairs(handle:GetChildren()) do
-			if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
-				obj:Destroy()
-			end
-		end
-		handle.Anchored = false
-		handle.CanCollide = false
-		handle.Massless = true
-		handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = head
-		weld.Part1 = handle
-		weld.Parent = handle
-		rig.hornId = hornId
-	end)
-end
-
-local function peerRemoveHorns(rig, character)
-	if not character then
-		return
-	end
-	local old = character:FindFirstChild("OVPeerHorns")
-	if old then
-		old:Destroy()
-	end
-	if rig.headHidden then
-		local head = character:FindFirstChild("Head")
-		if head then
-			head.Transparency = 0
-			head.LocalTransparencyModifier = 0
-			for _, obj in ipairs(head:GetDescendants()) do
-				if obj:IsA("Decal") or obj:IsA("Texture") then
-					obj.Transparency = 0
-				end
+	elseif rig.headHidden then
+		head.Transparency = 0
+		head.LocalTransparencyModifier = 0
+		for _, obj in ipairs(head:GetDescendants()) do
+			if obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = 0
 			end
 		end
 		rig.headHidden = false
 	end
-	rig.hornId = nil
 end
 
--- Brainrot followers for a peer: the same three bundle dummies, following
--- the peer's character and copying the peer's animations (the self version's
--- createFollowerDummy / syncFollowerAnimations are reused as-is).
 local function stopPeerBrainrot(rig)
 	rig.brainrotWanted = false
 	if rig.brainrotConn then
@@ -3882,6 +5605,9 @@ local function startPeerBrainrot(rig, player)
 					syncFollowerAnimations(humanoid, data)
 				end
 			end
+			for _, data in pairs(dummies) do
+				VisualsAPI.enforceNoCollide(data.Model)
+			end
 		end)
 	end)
 end
@@ -3900,12 +5626,30 @@ local function removePeerRig(userId)
 	rig.musicTrack = nil
 	local rigPlayer = AVPlayers:GetPlayerByUserId(userId)
 	if rigPlayer and rigPlayer.Character then
-		peerRemoveHorns(rig, rigPlayer.Character)
+		peerState.setHeadHidden(rig, rigPlayer.Character, false)
 	end
 	stopPeerBrainrot(rig)
+	stopPeerCar(rig, rigPlayer)
+	peerState.stopPeerSpawn(rig, rigPlayer)
+	if rig.accCtx and VisualsAPI.Accessories then
+		VisualsAPI.Accessories.removeAll(rig.accCtx)
+		rig.accCtx = nil
+	end
+	if rig.korbloxState and VisualsAPI.KorbloxLegs and rigPlayer then
+		VisualsAPI.KorbloxLegs.stop(rig.korbloxState)
+		rig.korbloxState = nil
+		rig.korbloxChoice = nil
+	end
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
+		end
+	end
+	if rig.glossOriginals then
+		for part, val in pairs(rig.glossOriginals) do
+			if part and part.Parent then
+				part.Reflectance = val
+			end
 		end
 	end
 	if rig.folder then
@@ -3916,9 +5660,6 @@ local function removePeerRig(userId)
 	end
 end
 
--- "JP" -> the JP flag (regional indicator pair) plus a trailing space, or ""
--- for anything that is not a two-letter code. (Some clients render the flag
--- as boxes; the code itself is printed right after it either way.)
 local function countryFlag(code)
 	if not code or #code ~= 2 then
 		return ""
@@ -3947,10 +5688,6 @@ local function stopPeerMusic(rig)
 	rig.musicTrack = nil
 end
 
--- Play the track a peer is playing. The audio itself cannot be streamed, so
--- this only works when the same file exists locally (the turtlemusic folder),
--- or when it is one of the repo fallback tracks, which is downloaded on
--- demand. Anything else stays silent for that peer.
 local function startPeerMusic(rig, trackName, startPos, vol)
 	rig.musicTrack = trackName
 	task.spawn(function()
@@ -3990,6 +5727,238 @@ local function startPeerMusic(rig, trackName, startPos, vol)
 	end)
 end
 
+local function peerCarBody(rig, character, on)
+	if on then
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") or obj:IsA("Decal") then
+				if rig.carOriginals[obj] == nil then
+					rig.carOriginals[obj] = obj.Transparency
+				end
+				obj.Transparency = 1
+			end
+		end
+	else
+		for part, value in pairs(rig.carOriginals) do
+			if part and part.Parent then
+				part.Transparency = value
+			end
+		end
+		rig.carOriginals = setmetatable({}, { __mode = "k" })
+	end
+end
+
+local function stopPeerCar(rig, player)
+	rig.carPreset = nil
+	rig.carLoading = false
+	if rig.carModel then
+		rig.carModel:Destroy()
+		rig.carModel = nil
+	end
+	rig.carYaw = 0
+	if player and player.Character then
+		peerCarBody(rig, player.Character, false)
+	end
+end
+
+local function startPeerCar(rig, presetName)
+	if rig.carPreset == presetName and (rig.carModel or rig.carLoading) then
+		return
+	end
+	local preset = Car.presetsByName[presetName]
+	if not preset then
+		return
+	end
+	if rig.carModel then
+		rig.carModel:Destroy()
+		rig.carModel = nil
+	end
+	rig.carPreset = presetName
+	rig.carLoading = true
+	task.spawn(function()
+		local model = loadStoreModel(preset.Id, 15)
+		if peerState.rigs[rig.userId] ~= rig or rig.carPreset ~= presetName then
+			if model then
+				model:Destroy()
+			end
+			return
+		end
+		rig.carLoading = false
+		if not model then
+			rig.carPreset = nil
+			return
+		end
+		rig.carYaw = preset.YawForce or Car.computeYaw(model) or preset.Yaw or 0
+		model.Name = "OVPeerVehicle"
+		model.Parent = rig.folder
+		rig.carModel = model
+	end)
+end
+
+function peerState.peerSpawnBody(rig, character, on)
+	if on then
+		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
+		local accRoots = {}
+		for _, child in ipairs(character:GetChildren()) do
+			if child:IsA("Accessory") and child.Name:sub(1, 16) == "OVPeerAccessory_" then
+				accRoots[child] = true
+			end
+		end
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") or obj:IsA("Decal") then
+				local keepVisible = false
+				if not keepVisible then
+					local node = obj
+					while node and node ~= character do
+						if accRoots[node] then
+							keepVisible = true
+							break
+						end
+						node = node.Parent
+					end
+				end
+				if keepVisible then
+					if obj.Transparency ~= 0 then
+						obj.Transparency = 0
+					end
+				else
+					if rig.spawnOriginals[obj] == nil then
+						rig.spawnOriginals[obj] = obj.Transparency
+					end
+					obj.Transparency = 1
+				end
+			end
+		end
+	else
+		if rig.spawnOriginals then
+			for part, value in pairs(rig.spawnOriginals) do
+				if part and part.Parent then
+					part.Transparency = value
+				end
+			end
+			rig.spawnOriginals = setmetatable({}, { __mode = "k" })
+		end
+	end
+end
+
+function peerState.stopPeerSpawn(rig, player)
+	rig.spawnWanted = false
+	rig.spawnCharacter = nil
+	if rig.spawnConn then
+		rig.spawnConn:Disconnect()
+		rig.spawnConn = nil
+	end
+	if rig.spawnData then
+		local tracks = FollowerSyncedTracks[rig.spawnData]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[rig.spawnData] = nil
+		end
+		if rig.spawnData.Model then
+			rig.spawnData.Model:Destroy()
+		end
+		rig.spawnData = nil
+	end
+	if player and player.Character then
+		peerState.peerSpawnBody(rig, player.Character, false)
+	end
+	if rig.accCtx and VisualsAPI.Accessories then
+		VisualsAPI.Accessories.restore(rig.accCtx)
+	end
+end
+
+function peerState.startPeerSpawn(rig, player, characterName)
+	if rig.spawnCharacter == characterName and (rig.spawnData or rig.spawnSpawning) then
+		return
+	end
+	if rig.spawnConn then
+		rig.spawnConn:Disconnect()
+		rig.spawnConn = nil
+	end
+	if rig.spawnData then
+		local tracks = FollowerSyncedTracks[rig.spawnData]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[rig.spawnData] = nil
+		end
+		if rig.spawnData.Model then
+			rig.spawnData.Model:Destroy()
+		end
+		rig.spawnData = nil
+	end
+	rig.spawnWanted = true
+	rig.spawnCharacter = characterName
+	rig.spawnSpawning = true
+	task.spawn(function()
+		local bundleId = (VisualsAPI.SpawnAs and VisualsAPI.SpawnAs.bundles[characterName]) or 144713363604198
+		local success, result = pcall(function()
+			return createFollowerDummy({ Name = "OVPeerSpawnDummy", Id = bundleId, Offset = CFrame.new() })
+		end)
+		rig.spawnSpawning = false
+		if not rig.spawnWanted or rig.spawnCharacter ~= characterName or peerState.rigs[player.UserId] ~= rig then
+			if success and result and result.Model then
+				result.Model:Destroy()
+			end
+			return
+		end
+		if not success or not result then
+			rig.spawnCharacter = nil
+			return
+		end
+		local data = result
+		rig.spawnData = data
+		local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
+		local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+		local elapsed = 0
+		rig.spawnConn = RunService.Heartbeat:Connect(function(dt)
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if not humanoid or not root then
+				return
+			end
+			if data.Model and data.Model.Parent then
+				local yOffset = 0
+				if dummyHumanoid and dummyRoot then
+					yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2)
+						- (humanoid.HipHeight + root.Size.Y / 2)
+				end
+				if rig.spawnSpin then
+					rig.spawnSpinAngle = (rig.spawnSpinAngle or 0) + dt * (rig.spawnSpinSpeed or 90)
+				end
+				local totalYaw = (rig.spawnYaw or 0) + (rig.spawnSpinAngle or 0)
+				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position) * CFrame.Angles(0, math.rad(totalYaw), 0))
+				local dummyHead = data.Model:FindFirstChild("Head")
+				if dummyRoot then
+					rig.wingPart.CFrame = dummyRoot.CFrame
+					rig.trailRoot.CFrame = dummyRoot.CFrame
+				end
+				if dummyHead then
+					rig.haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
+				end
+				if rig.accCtx and VisualsAPI.Accessories then
+					VisualsAPI.Accessories.followDummy(rig.accCtx, data.Model)
+				end
+			end
+			VisualsAPI.enforceNoCollide(data.Model)
+			elapsed += dt
+			if elapsed >= FOLLOWER_UPDATE_RATE then
+				elapsed = 0
+				syncFollowerAnimations(humanoid, data)
+			end
+		end)
+	end)
+end
+
 local function applyPeerFx(rig, player, state)
 	rig.fx = state.fx or {}
 	if rig.tagLabel and state.executor then
@@ -4006,24 +5975,85 @@ local function applyPeerFx(rig, player, state)
 	local char = player.Character
 	if char then
 		peerForceField(rig, char, rig.fx.forcefield == true)
+		peerState.applyGloss(rig, char, rig.fx.gloss == true)
 	end
-	-- Headless + horns: equip when the peer has them on (or the horn choice
-	-- changed), restore their head when they turn it off.
-	if state.fx.headless then
-		if char and rig.hornId ~= (state.fx.hornId or 74891470) then
-			peerEquipHorns(rig, char, state.fx.hornId or 74891470)
+
+	if state.land and (state.land.t or 0) > (rig.landT or 0) then
+		rig.landT = state.land.t
+		if char and state.land.p and state.land.p ~= "" and os.time() * 1000 - state.land.t < 10000 then
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				local pos = landingGroundPosition(hrp, char:FindFirstChildOfClass("Humanoid"))
+				pcall(playStoreLandingEffect, pos, state.land.p)
+			end
 		end
-	elseif char then
-		peerRemoveHorns(rig, char)
 	end
-	-- Brainrot followers around the peer.
+
+	if char then
+		peerState.setHeadHidden(rig, char, state.fx.headless == true)
+	end
+
+	if VisualsAPI.KorbloxLegs then
+		local korbloxChoice = state.korblox or "None"
+		if rig.korbloxChoice ~= korbloxChoice then
+			rig.korbloxChoice = korbloxChoice
+			rig.korbloxState = rig.korbloxState or {}
+			VisualsAPI.KorbloxLegs.applyTo(player, korbloxChoice, rig.korbloxState, {
+				spawnRoot = function()
+					return rig.spawnData and rig.spawnData.Model and rig.spawnData.Model:FindFirstChild("HumanoidRootPart") or nil
+				end,
+				carOn = function()
+					return rig.carPreset ~= nil
+				end,
+			})
+		end
+	end
+
 	if state.fx.brainrot then
 		startPeerBrainrot(rig, player)
 	else
 		stopPeerBrainrot(rig)
 	end
-	-- Music: mirror what the peer is playing, position-synced approximately
-	-- (their reported position plus the report's age), in 3D at their body.
+
+	if state.car and state.car.on then
+		startPeerCar(rig, state.car.preset or "Sports Car")
+		if char then
+			peerCarBody(rig, char, true)
+		end
+	else
+		stopPeerCar(rig, player)
+	end
+
+	if VisualsAPI.Accessories then
+		if not rig.accCtx then
+			rig.accCtx = VisualsAPI.Accessories.newContext(player, "OVPeerAccessory_")
+			rig.accCtx.onEquipped = function()
+				if rig.accCtx and rig.accCtx.following and rig.spawnData and rig.spawnData.Model then
+					VisualsAPI.Accessories.followDummy(rig.accCtx, rig.spawnData.Model)
+				end
+			end
+		end
+		local wanted = {}
+		for _, id in ipairs(state.accessories or {}) do
+			local name = VisualsAPI.Accessories.byId[id]
+			if name then
+				wanted[name] = true
+			end
+		end
+		VisualsAPI.Accessories.setSelected(rig.accCtx, wanted)
+	end
+	if state.spawn and state.spawn.on and not (state.car and state.car.on) then
+		rig.spawnYaw = state.spawn.yaw or 0
+		rig.spawnSpin = state.spawn.spin == true
+		rig.spawnSpinSpeed = state.spawn.spinSpeed or 90
+		peerState.startPeerSpawn(rig, player, state.spawn.character or "Tung Tung Tung Sahur")
+		if char then
+			peerState.peerSpawnBody(rig, char, true)
+		end
+	else
+		peerState.stopPeerSpawn(rig, player)
+	end
+
 	local m = state.music
 	local myVol = (op("PeerMusicVolume") or 80) / 100
 	if tg("PeerMusicToggle") and m and m.playing and m.track and m.track ~= "" then
@@ -4044,7 +6074,64 @@ local function applyPeerFx(rig, player, state)
 	end
 end
 
+local function updateProximityEnv()
+	local sourceId, sourceState = nil, nil
+	if tg("ProximityEnvToggle") then
+		local myChar = LocalPlayer.Character
+		local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+		if myHrp then
+			local best = 50
+			for userId in pairs(peerState.rigs) do
+				local p = AVPlayers:GetPlayerByUserId(userId)
+				local pChar = p and p.Character
+				local pHrp = pChar and pChar:FindFirstChild("HumanoidRootPart")
+				if pHrp then
+					local d = (pHrp.Position - myHrp.Position).Magnitude
+					if d <= best then
+						best = d
+						sourceId = userId
+						sourceState = peerState.lastStates[userId]
+					end
+				end
+			end
+		end
+	end
+	if sourceId and sourceState and sourceState.env then
+		local e = sourceState.env
+		local sb = sourceState.skybox
+		local sig = table.concat({
+			tostring(sourceId),
+			tostring(e.rain), tostring(e.rainAmt),
+			tostring(e.snow), tostring(e.snowAmt),
+			tostring(e.shaderOn), e.shader or "",
+			tostring(sb and sb.on), sb and sb.preset or "",
+		}, "|")
+		if sig ~= envOverride.sig then
+			envOverride.sig = sig
+			envOverride.active = true
+			envOverride.userId = sourceId
+			envOverride.rain = e.rain == true
+			envOverride.rainAmt = e.rainAmt or 600
+			envOverride.snow = e.snow == true
+			envOverride.snowAmt = e.snowAmt or 400
+			applyShaderImpl(e.shaderOn == true, e.shader or "Realistic")
+			updateDesiredSkybox()
+		end
+	elseif envOverride.active then
+		envOverride.sig = nil
+		envOverride.active = false
+		envOverride.userId = nil
+		applyShader()
+		updateDesiredSkybox()
+	end
+end
+
 local function peerFrameLoop()
+	local now = os.clock()
+	if now - (peerState.envCheckAt or 0) >= 0.5 then
+		peerState.envCheckAt = now
+		updateProximityEnv()
+	end
 	for userId, rig in pairs(peerState.rigs) do
 		local player = AVPlayers:GetPlayerByUserId(userId)
 		local char = player and player.Character
@@ -4055,44 +6142,89 @@ local function peerFrameLoop()
 				rig.wingPart.CFrame = hrp.CFrame
 				rig.trailRoot.CFrame = hrp.CFrame
 			end
+			if rig.carModel and hrp then
+				local humanoid = char:FindFirstChildOfClass("Humanoid")
+				local hip = humanoid and humanoid.HipHeight or 0
+				local origin = hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
+				local look = hrp.CFrame.LookVector
+				look = Vector3.new(look.X, 0, look.Z)
+				if look.Magnitude > 0.01 then
+					look = look.Unit
+					rig.carModel:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(rig.carYaw or 0), 0))
+				end
+			end
 			if head then
 				rig.haloPart.CFrame = CFrame.new(head.Position.X, head.Position.Y + 1.5, head.Position.Z)
 				if rig.tag.Parent ~= head then
 					rig.tag.Parent = head
 				end
 			end
-			local color = rig.fx.rainbow and Color3.fromHSV(vState.hue, 0.85, 1) or Color3.fromRGB(133, 220, 255)
-			local seq = ColorSequence.new(color)
+			local function rigSeq(arr)
+				if rig.fx.rainbow then
+					return ColorSequence.new(Color3.fromHSV(vState.hue, 0.85, 1))
+				end
+				if arr then
+					return ColorSequence.new(Color3.fromRGB(arr[1] or 133, arr[2] or 220, arr[3] or 255))
+				end
+				return ColorSequence.new(Color3.fromRGB(133, 220, 255))
+			end
 			for _, pe in ipairs(rig.wingEmitters) do
 				pe.Enabled = rig.fx.wings == true
-				pe.Color = seq
+				pe.Color = rigSeq(rig.fx.wc)
 			end
 			for _, pe in ipairs(rig.haloEmitters) do
 				pe.Enabled = rig.fx.halo == true
-				pe.Color = seq
+				pe.Color = rigSeq(rig.fx.hc)
 			end
 			rig.trail.Enabled = rig.fx.trail == true
-			rig.trail.Color = seq
+			rig.trail.Color = rigSeq(rig.fx.tc)
 			if rig.charRef ~= char then
 				rig.charRef = char
 				if rig.fx.forcefield then
 					peerForceField(rig, char, true)
 				end
+				if rig.fx.gloss then
+					peerState.applyGloss(rig, char, true)
+				end
 				if rig.fx.headless then
-					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
+					peerState.setHeadHidden(rig, char, true)
+				end
+				if rig.carPreset then
+					peerCarBody(rig, char, true)
+				end
+				if rig.spawnCharacter then
+					peerState.peerSpawnBody(rig, char, true)
+				end
+				if rig.accCtx and VisualsAPI.Accessories then
+					VisualsAPI.Accessories.respawnReequip(rig.accCtx)
+				end
+				if rig.korbloxChoice and rig.korbloxChoice ~= "None" and VisualsAPI.KorbloxLegs then
+					rig.korbloxState = rig.korbloxState or {}
+					VisualsAPI.KorbloxLegs.applyTo(player, rig.korbloxChoice, rig.korbloxState, {
+						spawnRoot = function()
+							return rig.spawnData and rig.spawnData.Model and rig.spawnData.Model:FindFirstChild("HumanoidRootPart") or nil
+						end,
+						carOn = function()
+							return rig.carPreset ~= nil
+						end,
+					})
 				end
 			end
 		end
 	end
 end
 
--- The sky this client should show: a selected peer's skybox wins over the
--- player's own; with no peer sky desired, the player's own toggle/preset
--- rules apply; otherwise no custom sky. No-ops when nothing changed.
 local function updateDesiredSkybox()
 	local desiredName, desiredFrom = nil, nil
+	if envOverride.active and envOverride.userId then
+		local pst = peerState.lastStates[envOverride.userId]
+		if pst and pst.skybox and pst.skybox.on and pst.skybox.preset and SKYBOX_SETS[pst.skybox.preset] then
+			desiredName = pst.skybox.preset
+			desiredFrom = "prox:" .. envOverride.userId
+		end
+	end
 	local srcId = peerState.skySourceUserId
-	if srcId then
+	if not desiredName and srcId then
 		local st = peerState.lastStates[srcId]
 		if st and st.skybox and st.skybox.on and st.skybox.preset and SKYBOX_SETS[st.skybox.preset] then
 			desiredName = st.skybox.preset
@@ -4166,8 +6298,7 @@ local function reconcilePeers(states)
 		end
 	end
 	refreshSkySourceDropdown()
-	-- Standing rule from the user: while kameinRoblox (kameme) is in the
-	-- server, their skybox is the source.
+
 	for userId in pairs(peerState.lastStates) do
 		local p = AVPlayers:GetPlayerByUserId(userId)
 		if p and p.Name == "kameinRoblox" then
@@ -4266,6 +6397,70 @@ local function sendChat()
 	end)
 end
 
+local function stateSignature(s)
+	local fx = s.fx
+	return table.concat({
+		s.executor,
+		s.bio,
+		s.country,
+		s.device,
+		tostring(fx.wings),
+		tostring(fx.halo),
+		tostring(fx.trail),
+		tostring(fx.forcefield),
+		tostring(fx.rainbow),
+		tostring(fx.headless),
+		tostring(fx.brainrot),
+		tostring(fx.gloss),
+		fx.hc and table.concat(fx.hc, ",") or "",
+		fx.wc and table.concat(fx.wc, ",") or "",
+		fx.tc and table.concat(fx.tc, ",") or "",
+		tostring(s.skybox.on),
+		s.skybox.preset,
+		tostring(s.car and s.car.on),
+		s.car and s.car.preset or "",
+		tostring(s.spawn and s.spawn.on),
+		s.spawn and s.spawn.character or "",
+		tostring(s.spawn and s.spawn.yaw),
+		tostring(s.spawn and s.spawn.spin),
+		tostring(s.spawn and s.spawn.spinSpeed),
+		table.concat(s.accessories or {}, ","),
+		s.korblox or "None",
+		tostring(s.env and s.env.rain),
+		tostring(s.env and s.env.rainAmt),
+		tostring(s.env and s.env.snow),
+		tostring(s.env and s.env.snowAmt),
+		tostring(s.env and s.env.shaderOn),
+		s.env and s.env.shader or "",
+		tostring(s.music.playing),
+		s.music.track,
+		string.format("%.2f", s.music.vol),
+	}, "|")
+end
+
+local function syncPeers()
+	local state = myPeerState()
+	state.v = 2
+	local sig = stateSignature(state)
+	local now = os.time()
+	if sig ~= peerState.lastSig or now - peerState.lastReportAt >= 30 or vState.peerLandDirty then
+		local res = peerCall("POST", "/report", state)
+		if res then
+			peerState.lastSig = sig
+			peerState.lastReportAt = now
+			vState.peerLandDirty = false
+			if res.peers then
+				reconcilePeers(res.peers)
+				return
+			end
+		end
+	end
+	local res = peerCall("GET", "/peers?jobId=" .. HttpService:UrlEncode(game.JobId))
+	if res and res.peers then
+		reconcilePeers(res.peers)
+	end
+end
+
 local function startPeerSync()
 	if peerState.enabled then
 		return
@@ -4286,22 +6481,22 @@ local function startPeerSync()
 	end
 	peerState.enabled = true
 	peerState.chatPrimed = false
+	peerState.lastSig = nil
+	peerState.lastReportAt = 0
 	table.insert(peerState.connections, RunService.RenderStepped:Connect(peerFrameLoop))
 	task.spawn(function()
 		while peerState.enabled and not Library.Unloaded do
-			peerCall("POST", "/report", myPeerState())
-			local res = peerCall("GET", "/peers?jobId=" .. HttpService:UrlEncode(game.JobId))
-			if res and res.peers then
-				reconcilePeers(res.peers)
-			end
+			syncPeers()
 			task.wait(8)
 		end
 	end)
-	-- Chat gets its own faster loop (3 s) so messages land quickly; the
-	-- effect state above stays on the slower 8 s cycle.
+
 	task.spawn(function()
 		while peerState.enabled and not Library.Unloaded do
 			pollChat()
+			if vState.peerLandDirty then
+				syncPeers()
+			end
 			task.wait(3)
 		end
 	end)
@@ -4325,6 +6520,12 @@ local function stopPeerSync()
 		removePeerRig(userId)
 	end
 	peerState.lastStates = {}
+	if envOverride.active then
+		envOverride.active = false
+		envOverride.userId = nil
+		envOverride.sig = nil
+		applyShader()
+	end
 	updateDesiredSkybox()
 	if peerState.statusLabel then
 		peerState.statusLabel:SetText(t("Not connected"))
@@ -4334,6 +6535,510 @@ end
 ----------------------------------------------------------------
 -- Visuals tab UI
 ----------------------------------------------------------------
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local SND_PRESETS = {
+	{"AR2 Head", "2062016772"},
+	{"AR2 Body", "2062015952"},
+	{"AR2 Limb", "6659353525"},
+	{"BB HitM", "4645745735"},
+	{"BB Kill", "2636743632"},
+	{"PD Head", "4585351098"},
+	{"PD Body", "4585364605"},
+	{"Neverlose", "6607204501"},
+	{"Gamesense", "4817809188"},
+	{"Baimware", "3124331820"},
+	{"Steve", "4965083997"},
+	{"Body", "3213738472"},
+	{"Ding", "7149516994"},
+	{"Mario", "2815207981"},
+	{"Mario 2", "5709456554"},
+	{"Minecraft", "4018616850"},
+	{"Among Us", "5700183626"},
+	{"Button", "12221967"},
+	{"Oof", "4792539171"},
+	{"Sparkle", "132463144859699"},
+	{"Osu", "7149919358"},
+	{"Osu Combobreak", "3547118594"},
+	{"Bambi", "8437203821"},
+	{"Click", "8053704437"},
+	{"Snow", "6455527632"},
+	{"Stone", "3581383408"},
+	{"Rust", "5043539486"},
+	{"Splat", "12222152"},
+	{"Bell", "6534947240"},
+	{"Slime", "6916371803"},
+	{"Saber", "8415678813"},
+	{"Bat", "3333907347"},
+	{"Bubble", "6534947588"},
+	{"Pick", "1347140027"},
+	{"Pop", "18803667669"},
+	{"EmptyGun", "203691822"},
+	{"Bamboo", "3769434519"},
+	{"Stomp", "200632875"},
+	{"Bag", "364942410"},
+	{"Hitmarker", "1129547534"},
+	{"LaserSlash", "199145497"},
+	{"RailGunF", "199145534"},
+	{"Bruh", "4275842574"},
+	{"Crit", "296102734"},
+	{"Bonk", "3765689841"},
+	{"Clink", "711751971"},
+	{"CoD", "160432334"},
+	{"Lazer Beam", "130791043"},
+	{"Windows", "9066167010"},
+	{"HL Med Kit", "4720445506"},
+	{"HL Door", "4996094887"},
+	{"HL Crowbar", "546410481"},
+	{"HL Revolver", "1678424590"},
+	{"HL Elevator", "237877850"},
+	{"TF2 HitSound", "3455144981"},
+	{"TF2", "8255306220"},
+	{"TF2 Squasher", "3466981613"},
+	{"TF2 Retro", "3466984142"},
+	{"TF2 Space", "3466982899"},
+	{"TF2 Vortex", "3466980212"},
+	{"TF2 Beepo", "3466987025"},
+	{"TF2 Pow", "679798995"},
+	{"TF2 You Suck", "1058417264"},
+	{"Quake Hitsound", "4868633804"},
+	{"Fart", "131314452"},
+	{"Fart2", "6367774932"},
+	{"FortniteGuns", "3008769599"},
+	{"Crickets", "2101148"},
+	{"ScreamingKid", "5980352978"},
+	{"BitchBot Body", "3744371342"},
+	{"Minecraft Experience", "1053296915"},
+	{"BameWare", "7898991882"},
+	{"Fatality", "7347423703"},
+	{"Fatality MKX", "6721975770"},
+	{"Fatality Original", "158012252"},
+	{"Doublekill 1", "1950547222"},
+	{"Doublekill 2", "130819307"},
+	{"Killing Spree 1", "723054723"},
+	{"Killing Spree 2", "937898383"},
+	{"Sit Dog", "7349055654"},
+	{"Csgo", "5764885315"},
+	{"Bop", "8829676038"},
+	{"Grenade Hit", "5684745272"},
+	{"KillTrocity", "6818544945"},
+	{"Double Kill", "6818527307"},
+	{"Triple kill", "6818526855"},
+	{"Over Kill", "6818526995"},
+	{"Kill Tacular", "6818527070"},
+	{"Kill Imanjaro", "6818527258"},
+	{"Kill Tastrophe", "6818526916"},
+	{"Kill Pocalypse", "6818527144"},
+	{"Kill Ionaire", "6818527200"},
+	{"Killing Spree", "6822465178"},
+	{"Killing Frenzy", "6822465319"},
+	{"Carrier Kill", "7139067012"},
+	{"Clutch Kill", "7379106527"},
+	{"Taco Bell", "5689199277"},
+	{"Kombat", "8527433497"},
+	{"Headshot", "8418469749"},
+	{"Elevator", "8322227967"},
+	{"79347646107717", "79347646107717"},
+	{"130990339683290", "130990339683290"},
+	{"138750331387064", "138750331387064"},
+	{"133749572213659", "133749572213659"},
+	{"94970221280272", "94970221280272"},
+	{"114361503583259", "114361503583259"},
+	{"136585577123891", "136585577123891"},
+	{"140095282951107", "140095282951107"},
+	{"135478009117226", "135478009117226"},
+	{"124373733066783", "124373733066783"},
+	{"140084776912218", "140084776912218"},
+	{"3267691010", "3267691010"},
+	{"5176930264", "5176930264"},
+	{"1255040462", "1255040462"},
+	{"5633695679", "5633695679"},
+	{"3997129949", "3997129949"},
+	{"5143383166", "5143383166"},
+	{"6607204928", "6607204928"},
+	{"6534948092", "6534948092"},
+	{"マンボー", "72270862303024"},
+	{"弱いもん五条悟", "7147847068"},
+	{"サーターアンダギー", "135097031120155"},
+	{"4764109000", "4764109000"},
+	{"103966419660274", "103966419660274"},
+	{"90763320252335", "90763320252335"},
+	{"おまえ精神状態おかしいよ", "111995072401284"},
+}
+
+local SON_URL = "https://raw.githubusercontent.com/kameniki/Tomato/refs/heads/main/hit_kill_sounds.son"
+
+local function fetchSonIds()
+	local ok, body = pcall(function()
+		return game:HttpGet(SON_URL)
+	end)
+	if not ok or not body or body == "" then
+		print("[ObsidianVisuals] Failed to load! Could not load the .son file")
+		return nil
+	end
+	local ids = {}
+	for id in string.gmatch(body, "%d+") do
+		table.insert(ids, id)
+	end
+	return ids
+end
+
+local presetSeen = {}
+for _, p in ipairs(SND_PRESETS) do
+	presetSeen[p[2]] = true
+end
+
+local sndNames = { cacheFile = "ObsidianVisuals/sound_names.txt", cache = {} }
+if isfile and readfile then
+	local ok, data = pcall(readfile, sndNames.cacheFile)
+	if ok and data and data ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(data)
+		end)
+		if okDecode and type(decoded) == "table" then
+			sndNames.cache = decoded
+		end
+	end
+end
+for _, p in ipairs(SND_PRESETS) do
+	if p[1] == p[2] and sndNames.cache[p[2]] then
+		p[1] = sndNames.cache[p[2]]
+	end
+end
+
+sndNames.save = function()
+	if not writefile then
+		return
+	end
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+		end)
+	end
+	pcall(function()
+		writefile(sndNames.cacheFile, HttpService:JSONEncode(sndNames.cache))
+	end)
+end
+
+local function mergeSonIds()
+	local ids = fetchSonIds()
+	if not ids then
+		return 0
+	end
+	local added = 0
+	for _, id in ipairs(ids) do
+		if not presetSeen[id] then
+			presetSeen[id] = true
+			table.insert(SND_PRESETS, { id, id })
+			added = added + 1
+		end
+	end
+	return added
+end
+
+local function buildSoundDropdownValues()
+	local values = {}
+	for i, p in ipairs(SND_PRESETS) do
+		values[i] = string.format("%03d. %s [%s]", i, p[1], p[2])
+	end
+	return values
+end
+
+local nameLookedUp = {}
+sndNames.refresh = function()
+	if not Options.SoundDropdown then
+		return
+	end
+	local current = op("SoundDropdown")
+	local idx = current and tonumber(string.match(current, "^(%d+)%."))
+	Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+	if idx and SND_PRESETS[idx] then
+		Options.SoundDropdown:SetValue(string.format("%03d. %s [%s]", idx, SND_PRESETS[idx][1], SND_PRESETS[idx][2]))
+	end
+end
+
+local function lookupSoundNames()
+	local changed = false
+	for _, preset in ipairs(SND_PRESETS) do
+		local name, id = preset[1], preset[2]
+		if name == id and not nameLookedUp[id] then
+			nameLookedUp[id] = true
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
+			end)
+			if ok and info and info.Name and info.Name ~= "" then
+				preset[1] = info.Name
+				sndNames.cache[id] = info.Name
+				changed = true
+				print("[ObsidianVisuals] " .. id .. " = " .. info.Name)
+			else
+				print("[ObsidianVisuals] Failed to fetch song name for ID: " .. id)
+			end
+			task.wait(0.2)
+		end
+	end
+	if changed then
+		sndNames.save()
+		sndNames.refresh()
+	end
+end
+
+local function soundIdFromLabel(label)
+	return string.match(label, "%[(%d+)%]$")
+end
+
+local function soundNameFromLabel(label)
+	local name = string.match(label, "^%d+%. (.+) %[%d+%]$")
+	return name or label
+end
+
+local sndPreview = Instance.new("Sound")
+sndPreview.Name = "OVSoundPreview"
+sndPreview.Volume = 0.7
+sndPreview.Parent = SoundService
+
+local sndVolume = 0.7
+local sndNowPlayingId = nil
+
+local function stopSoundPreview()
+	sndPreview:Stop()
+	sndNowPlayingId = nil
+end
+
+local function playSoundPreview(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("No sound selected"), Description = t("Pick one from the dropdown, or enter a custom ID."), Time = 3 })
+		return
+	end
+	if sndNowPlayingId == id and sndPreview.IsPlaying then
+		stopSoundPreview()
+		Library:Notify({ Title = t("Stopped"), Description = (name or id), Time = 2 })
+		return
+	end
+	sndPreview.SoundId = "rbxassetid://" .. id
+	sndPreview.Volume = sndVolume
+	sndPreview:Play()
+	sndNowPlayingId = id
+	Library:Notify({ Title = t("Playing"), Description = (name or id) .. " (" .. id .. ")", Time = 3 })
+end
+
+local function copySoundId(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("Cannot copy"), Description = t("Select a sound first."), Time = 3 })
+		return
+	end
+	local text = tg("BareIdCopy") and tostring(id) or ("rbxassetid://" .. id)
+	if setclipboard then
+		local ok = pcall(setclipboard, text)
+		if ok then
+			Library:Notify({ Title = t("Copied"), Description = text, Time = 3 })
+		else
+			Library:Notify({ Title = t("Copy failed"), Description = text, Time = 3 })
+		end
+	else
+		print(text)
+		Library:Notify({ Title = t("setclipboard is not available here"), Description = t("Printed the ID to the output:") .. " " .. text, Time = 4 })
+	end
+end
+
+local function selectedSoundId()
+	local value = op("SoundDropdown")
+	if not value then
+		return nil, nil
+	end
+	return soundIdFromLabel(value), soundNameFromLabel(value)
+end
+
+local function cleanupSounds()
+	stopSoundPreview()
+	sndPreview:Destroy()
+end
+
+local PickBox = Tabs.Sounds:AddLeftGroupbox(t("Pick a Sound"), "boxes")
+
+PickBox:AddDropdown("SoundDropdown", {
+	Values = buildSoundDropdownValues(),
+	Default = 1,
+	Multi = false,
+	Text = t("Sound (searchable)"),
+	Tooltip = string.format(t("%d sounds to choose from. Type to filter."), #SND_PRESETS),
+	Searchable = true,
+	MaxVisibleDropdownItems = 12,
+	Callback = function(Value)
+		print("[ObsidianVisuals] Selected: " .. tostring(Value))
+	end,
+})
+
+PickBox:AddLabel(t("Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."), true)
+
+PickBox:AddSlider("SoundVolumeSlider", {
+	Text = t("Volume"),
+	Default = 70,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		sndVolume = Value / 100
+		sndPreview.Volume = sndVolume
+	end,
+})
+
+PickBox:AddToggle("SoundLoopToggle", {
+	Text = t("Loop"),
+	Default = false,
+	Tooltip = t("When on, the previewed sound repeats."),
+	Callback = function(Value)
+		sndPreview.Looped = Value
+	end,
+})
+
+PickBox:AddButton({
+	Text = t("↻ Reload .son (GitHub)"),
+	Func = function()
+		local added = mergeSonIds()
+		if added > 0 then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("%d new sounds added (total %d)"), added, #SND_PRESETS), Time = 4 })
+			task.spawn(lookupSoundNames)
+		else
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("No new sounds found (total %d)"), #SND_PRESETS), Time = 3 })
+		end
+	end,
+	Tooltip = t("Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."),
+})
+
+local PlayBox = Tabs.Sounds:AddRightGroupbox(t("Preview & Copy"), "play")
+
+local SoundPlayButton = PlayBox:AddButton({
+	Text = t("▶ Preview (press again to stop)"),
+	Func = function()
+		local id, name = selectedSoundId()
+		playSoundPreview(id, name)
+	end,
+	Tooltip = t("Plays the selected sound. Press again while it is playing to stop."),
+})
+
+SoundPlayButton:AddButton({
+	Text = t("■ Stop"),
+	Func = function()
+		stopSoundPreview()
+	end,
+	Tooltip = t("Stops the preview."),
+})
+
+PlayBox:AddToggle("BareIdCopy", {
+	Text = t("Copy ID only (no rbxassetid://)"),
+	Default = false,
+	Tooltip = t("When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: rbxassetid://ID"),
+	Func = function()
+		local id, name = selectedSoundId()
+		copySoundId(id, name)
+	end,
+	Tooltip = t("Copies the selected sound as rbxassetid://ID."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddInput("CustomSoundId", {
+	Default = "",
+	Numeric = true,
+	Finished = false,
+	Text = t("Custom ID (try sounds not in the list)"),
+	Placeholder = "e.g. 2062016772",
+	Callback = function(Value)
+		print("[ObsidianVisuals] Custom ID: " .. tostring(Value))
+	end,
+})
+
+PlayBox:AddButton({
+	Text = t("▶ Preview Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		playSoundPreview(id, id)
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		copySoundId(id, id)
+	end,
+	Tooltip = t("Copies the ID entered above with rbxassetid://."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddLabel(t("About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."), true)
+
+sndPreview.Ended:Connect(function()
+	sndNowPlayingId = nil
+end)
+
+task.spawn(function()
+	local added = mergeSonIds()
+	if added > 0 then
+		print("[ObsidianVisuals] .son: added " .. added .. " new sounds (total " .. #SND_PRESETS .. ")")
+		if Options.SoundDropdown then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+		end
+	end
+	lookupSoundNames()
+end)
+
+local MusicBox = Tabs.Sounds:AddRightGroupbox("turtlemusic", "music")
+
+MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
+
+MusicBox:AddToggle("MusicToggle", {
+	Text = t("Play Music"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			startMusic()
+		else
+			stopMusic()
+		end
+	end,
+})
+
+MusicBox:AddButton({
+	Text = t("⏭ Next Track"),
+	Func = function()
+		if music.playing then
+			playNextTrack()
+		end
+	end,
+	Tooltip = t("Skips to the next track if one is playing."),
+})
+
+MusicBox:AddSlider("MusicVolume", {
+	Text = t("Music Volume"),
+	Default = 100,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		music.volume = Value / 100
+		if music.sound then
+			music.sound.Volume = music.volume
+		end
+	end,
+})
+
+
 local FxBox = Tabs.Visuals:AddLeftGroupbox(t("Effects"), "sparkles")
 
 FxBox:AddToggle("RainbowToggle", {
@@ -4437,87 +7142,17 @@ FxBox:AddSlider("TrailLifetime", {
 	end,
 })
 
-FxBox:AddDivider()
-
-FxBox:AddToggle("FollowersToggle", {
-	Text = t("Brainrot Followers (3 dummies)"),
+FxBox:AddToggle("LandingToggle", {
+	Text = t("Landing Effect"),
 	Default = false,
-	Tooltip = t("Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."),
-	Callback = function(Value)
-		setFollowers(Value)
-	end,
+	Tooltip = t("Shows a shockwave ring where you land after jumping or falling."),
 })
 
-local EmoteBox = Tabs.Visuals:AddLeftGroupbox(t("Emote Player"), "smile")
-
-EmoteBox:AddToggle("EmoteToggle", {
-	Text = t("Play Emote"),
-	Default = false,
-	Tooltip = t("Loops the emote animation below on your character. Turning it off stops the emote."),
-	Callback = function(Value)
-		if not Value then
-			stopEmote()
-		end
-	end,
-})
-
-EmoteBox:AddInput("EmoteId", {
-	Default = "77642313770606",
-	Numeric = true,
-	Finished = true,
-	Text = t("Emote Animation ID"),
-	Placeholder = "77642313770606",
-})
-
-EmoteBox:AddSlider("EmoteSpeed", {
-	Text = t("Emote Speed"),
-	Default = 1,
-	Min = 0.1,
-	Max = 3,
-	Rounding = 1,
-})
-
-EmoteBox:AddDivider()
-
-local emoteStatusLabel = EmoteBox:AddLabel({
-	Text = vState.emoteCatalogStatus,
-	Size = 13,
-	DoesWrap = true,
-})
-vState.emoteStatusLabel = emoteStatusLabel
-
-EmoteBox:AddInput("EmoteSearch", {
-	Default = "",
-	Numeric = false,
-	Finished = false,
-	Text = t("Search Emotes by Name"),
-	Placeholder = t("e.g. Gangnam"),
-})
-
-EmoteBox:AddButton({
-	Text = t("Search Emotes"),
-	Func = function()
-		if not vState.emoteCatalog then
-			Library:Notify(t("Emote catalog is not loaded yet."), 3)
-			return
-		end
-		local results = searchEmoteCatalog(op("EmoteSearch"))
-		if #results == 0 then
-			Library:Notify(t("No emotes matched that name."), 3)
-		end
-		Options.EmoteResults:SetValues(results)
-	end,
-})
-
-EmoteBox:AddDropdown("EmoteResults", {
-	Values = {},
-	Text = t("Search Results (pick to set the ID)"),
-	Callback = function(Value)
-		local id = type(Value) == "string" and Value:match("%[(%d+)%]")
-		if id and Options.EmoteId then
-			Options.EmoteId:SetValue(id)
-		end
-	end,
+FxBox:AddDropdown("LandingPreset", {
+	Values = landingPresetNames(),
+	Default = "Shockwave",
+	Multi = false,
+	Text = t("Effect Type"),
 })
 
 local ScreenBox = Tabs.Visuals:AddRightGroupbox(t("Screen & Appearance"), "eye")
@@ -4554,24 +7189,294 @@ ScreenBox:AddToggle("ArcadeFontToggle", {
 	end,
 })
 
+----------------------------------------------------------------
+-- Korblox Deathspeaker legs (Right / Left / Both, peer-synced)
+-- ApplyDescription is server-only, so overlay a dummy wearing the
+-- Korblox legs (head/torso/arms transparent, same AnimationIds
+-- playing) and hide the real legs. Works for R15 and R6.
+----------------------------------------------------------------
+VisualsAPI.KorbloxLegs = {
+	rightId = 139607718,
+	leftId = 139607673,
+	choice = "None",
+	localState = { notify = true },
+}
+
+function VisualsAPI.KorbloxLegs.legPartNames(side)
+	return { side .. "UpperLeg", side .. "LowerLeg", side .. "Foot", side .. " Leg" }
+end
+
+function VisualsAPI.KorbloxLegs.selectedSides(choice)
+	return {
+		Right = choice == "Right" or choice == "Both",
+		Left = choice == "Left" or choice == "Both",
+	}
+end
+
+function VisualsAPI.KorbloxLegs.hideRealLegs(state, character, choice)
+	local sides = VisualsAPI.KorbloxLegs.selectedSides(choice)
+	state.originals = state.originals or setmetatable({}, { __mode = "k" })
+	for side, selected in pairs(sides) do
+		for _, partName in ipairs(VisualsAPI.KorbloxLegs.legPartNames(side)) do
+			local part = character:FindFirstChild(partName)
+			if part and part:IsA("BasePart") then
+				if selected then
+					if state.originals[part] == nil then
+						state.originals[part] = part.Transparency
+					end
+					if part.Transparency ~= 1 then
+						part.Transparency = 1
+					end
+					if part.LocalTransparencyModifier ~= 1 then
+						part.LocalTransparencyModifier = 1
+					end
+				elseif state.originals[part] ~= nil then
+					part.Transparency = state.originals[part]
+					part.LocalTransparencyModifier = 0
+					state.originals[part] = nil
+				end
+			end
+		end
+	end
+end
+
+function VisualsAPI.KorbloxLegs.restoreRealLegs(state)
+	if state.originals then
+		for part, value in pairs(state.originals) do
+			if part and part.Parent then
+				part.Transparency = value
+				part.LocalTransparencyModifier = 0
+			end
+		end
+	end
+	state.originals = setmetatable({}, { __mode = "k" })
+end
+
+function VisualsAPI.KorbloxLegs.stop(state)
+	if state.conn then
+		state.conn:Disconnect()
+		state.conn = nil
+	end
+	if state.data then
+		local tracks = FollowerSyncedTracks[state.data]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[state.data] = nil
+		end
+		if state.data.Model then
+			state.data.Model:Destroy()
+		end
+		state.data = nil
+	end
+	VisualsAPI.KorbloxLegs.restoreRealLegs(state)
+	state.choice = "None"
+end
+
+function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
+	if not player then
+		return
+	end
+	opts = opts or {}
+	state.generation = (state.generation or 0) + 1
+	local generation = state.generation
+	VisualsAPI.KorbloxLegs.stop(state)
+	state.choice = choice
+	if choice == "None" then
+		return
+	end
+	task.spawn(function()
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not humanoid or not root then
+			return
+		end
+		local sides = VisualsAPI.KorbloxLegs.selectedSides(choice)
+		local desc = Instance.new("HumanoidDescription")
+		desc.RightLeg = sides.Right and VisualsAPI.KorbloxLegs.rightId or 0
+		desc.LeftLeg = sides.Left and VisualsAPI.KorbloxLegs.leftId or 0
+		desc.RightLegColor = Color3.new(1, 1, 1)
+		desc.LeftLegColor = Color3.new(1, 1, 1)
+		local function scaleValue(name)
+			local v = humanoid:FindFirstChild(name)
+			return v and v.Value or 1
+		end
+		local isR15 = humanoid.RigType == Enum.HumanoidRigType.R15
+		local scaleFactor = 1
+		if isR15 then
+			local legLength = 0
+			for _, partName in ipairs({ "RightUpperLeg", "RightLowerLeg", "RightFoot" }) do
+				local part = character:FindFirstChild(partName)
+				if part then
+					legLength += part.Size.Y
+				end
+			end
+			if legLength <= 0 then
+				legLength = 2.6
+			end
+			scaleFactor = legLength / 1.55
+		end
+		desc.HeightScale = scaleValue("BodyHeightScale") * scaleFactor
+		desc.WidthScale = scaleValue("BodyWidthScale") * scaleFactor
+		desc.DepthScale = scaleValue("BodyDepthScale") * scaleFactor
+		desc.HeadScale = scaleValue("HeadScale")
+		local ok, model = pcall(function()
+			return Players:CreateHumanoidModelFromDescriptionAsync(desc, Enum.HumanoidRigType.R6)
+		end)
+		desc:Destroy()
+		if state.generation ~= generation or player.Character ~= character then
+			if ok and model then
+				model:Destroy()
+			end
+			return
+		end
+		if not ok or not model then
+			if state.notify then
+				Library:Notify({
+					Title = t("Korblox Legs"),
+					Description = tostring(model),
+					Time = 6,
+				})
+			end
+			return
+		end
+		local dummyHumanoid = model:FindFirstChildOfClass("Humanoid")
+		local dummyRoot = model:FindFirstChild("HumanoidRootPart")
+		if not dummyHumanoid or not dummyRoot then
+			model:Destroy()
+			return
+		end
+		model.Name = "OVKorbloxLegs"
+		dummyHumanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		dummyHumanoid.BreakJointsOnDeath = false
+		local keepParts = {}
+		local legPartBySide = {}
+		for side, selected in pairs(sides) do
+			if selected then
+				local part = model:FindFirstChild(side .. " Leg")
+				if part then
+					keepParts[part] = true
+					legPartBySide[side] = part
+				end
+			end
+		end
+		local legParts = {}
+		for _, obj in ipairs(model:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				if keepParts[obj] then
+					obj.Transparency = 0
+					table.insert(legParts, obj)
+				else
+					obj.Transparency = 1
+				end
+			elseif obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = 1
+			end
+		end
+		VisualsAPI.enforceNoCollide(model)
+		dummyRoot.Anchored = true
+		model.Parent = workspace
+		local animator = dummyHumanoid:FindFirstChildOfClass("Animator")
+		if not animator then
+			animator = Instance.new("Animator")
+			animator.Parent = dummyHumanoid
+		end
+		local data = { Model = model, Animator = animator }
+		state.data = data
+		VisualsAPI.KorbloxLegs.hideRealLegs(state, character, choice)
+		local yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2) - (humanoid.HipHeight + root.Size.Y / 2)
+		local animTimer = 0
+		state.conn = RunService.Heartbeat:Connect(function(dt)
+			if state.generation ~= generation or not model.Parent then
+				return
+			end
+			local char = player.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			local charRoot = char and char:FindFirstChild("HumanoidRootPart")
+			if not hum or not charRoot then
+				return
+			end
+			local targetRoot = (opts.spawnRoot and opts.spawnRoot()) or charRoot
+			model:PivotTo(CFrame.new(targetRoot.Position + Vector3.new(0, yOffset, 0)) * (targetRoot.CFrame - targetRoot.Position))
+			VisualsAPI.enforceNoCollide(model)
+			VisualsAPI.KorbloxLegs.hideRealLegs(state, char, choice)
+			local carOn = opts.carOn and opts.carOn()
+			for _, part in ipairs(legParts) do
+				local target = carOn and 1 or 0
+				if part.Transparency ~= target then
+					part.Transparency = target
+				end
+			end
+			for side, legPart in pairs(legPartBySide) do
+				if isR15 then
+					local thigh = char:FindFirstChild(side .. "UpperLeg")
+					if thigh then
+						local hipCFrame = thigh.CFrame * CFrame.new(0, thigh.Size.Y / 2, 0)
+						legPart.CFrame = hipCFrame * CFrame.new(0, -legPart.Size.Y / 2, 0)
+					end
+				else
+					local realLeg = char:FindFirstChild(side .. " Leg")
+					if realLeg then
+						legPart.CFrame = realLeg.CFrame * CFrame.new(0, 0.3, 0)
+					end
+				end
+			end
+		end)
+	end)
+end
+
+function VisualsAPI.KorbloxLegs.localOpts()
+	return {
+		spawnRoot = function()
+			local data = VisualsAPI.SpawnAs and VisualsAPI.SpawnAs.data
+			return data and data.Model and data.Model:FindFirstChild("HumanoidRootPart") or nil
+		end,
+		carOn = function()
+			return tg("CarToggle")
+		end,
+	}
+end
+
+function VisualsAPI.KorbloxLegs.setChoice(choice)
+	VisualsAPI.KorbloxLegs.choice = choice or "None"
+	VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.localOpts())
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	if VisualsAPI.KorbloxLegs.choice ~= "None" then
+		VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.localOpts())
+	end
+end))
+
 ScreenBox:AddToggle("HeadlessToggle", {
-	Text = t("Headless + Horns"),
+	Text = t("Headless"),
 	Default = false,
-	Tooltip = t("Makes your head invisible and adds the horns picked below. Local visual only."),
-	Callback = function(Value)
-		setHeadless(Value)
+	Tooltip = t("Makes your head invisible. Local visual only."),
+	Callback = function()
+		if LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
 	end,
 })
 
-ScreenBox:AddDropdown("HornsDropdown", {
-	Values = { "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
-	Default = "Frozen Horns",
-	Text = t("Horns"),
-	Tooltip = t("Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."),
-	Callback = function()
-		if tg("HeadlessToggle") and LocalPlayer.Character then
-			task.spawn(equipHorns, LocalPlayer.Character)
-		end
+ScreenBox:AddDropdown("KorbloxLegsDropdown", {
+	Values = { "None", "Right", "Left", "Both" },
+	Default = "None",
+	Text = t("Korblox Legs"),
+	Tooltip = t("Equip the Korblox Deathspeaker legs. Peers running this script see them too."),
+	ValueImages = {
+		["Right"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+		["Left"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+		["Both"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+	},
+	Callback = function(Value)
+		VisualsAPI.KorbloxLegs.setChoice(Value)
 	end,
 })
 
@@ -4611,6 +7516,48 @@ ScreenBox:AddSlider("ResStretchScale", {
 	Tooltip = t("Applied live while Resolution Stretch is on."),
 })
 
+local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
+
+CarBox:AddToggle("CarToggle", {
+	Text = t("Car Mode"),
+	Default = false,
+	Tooltip = t("Hides your body and puts a car that follows you. Local visual only."),
+	Callback = function(Value)
+		if Value and Toggles.SpawnAsToggle and tg("SpawnAsToggle") then
+			Toggles.SpawnAsToggle:SetValue(false)
+		end
+		Car.setMode(Value)
+	end,
+})
+
+CarBox:AddDropdown("CarPreset", {
+	Values = Car.presetNames(),
+	Default = "Sports Car",
+	Multi = false,
+	Text = t("Vehicle"),
+	Callback = function(Value)
+		if tg("CarToggle") then
+			Car.ensure()
+		end
+	end,
+})
+
+CarBox:AddToggle("CarRainbow", {
+	Text = t("Rainbow Joints"),
+	Default = true,
+})
+
+CarBox:AddLabel(t("Joint Color (when rainbow is off)")):AddColorPicker("CarColor", {
+	Default = Color3.fromRGB(235, 64, 64),
+	Title = t("Joint Color"),
+})
+
+CarBox:AddToggle("CarBoxToggle", {
+	Text = t("Show Joints"),
+	Default = true,
+	Tooltip = t("Draws your joints as a skeleton so you can see where you are while invisible."),
+})
+
 local ShaderBox = Tabs.Visuals:AddRightGroupbox(t("Shaders & Weather"), "cloud-rain")
 
 ShaderBox:AddToggle("ShaderToggle", {
@@ -4623,7 +7570,7 @@ ShaderBox:AddToggle("ShaderToggle", {
 })
 
 ShaderBox:AddDropdown("ShaderPreset", {
-	Values = { "Realistic", "Vibrant", "Warm", "Cold", "Night", "Vintage" },
+	Values = { "Realistic", "Vibrant", "Warm", "Cold", "Night", "Vintage", "Noir", "Sunset", "Dream" },
 	Default = "Realistic",
 	Text = t("Shader Preset"),
 	Callback = function()
@@ -4741,6 +7688,12 @@ PeerBox:AddSlider("PeerMusicVolume", {
 	Suffix = "%",
 })
 
+PeerBox:AddToggle("ProximityEnvToggle", {
+	Text = t("Proximity Environment"),
+	Default = true,
+	Tooltip = t("When another script user is near, their rain, snow, skybox and shader apply to you."),
+})
+
 peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	Values = { "None" },
 	Default = "None",
@@ -4781,57 +7734,1319 @@ ChatBox:AddButton({
 	end,
 })
 
--- Autoload runs only now, after every toggle/option in every tab exists
--- (see the note next to BuildConfigSection above).
+function Intro.preview(name)
+	name = name or "Default"
+	Intro.previewGen = (Intro.previewGen or 0) + 1
+	local gen = Intro.previewGen
+	task.spawn(function()
+		if name ~= "Default" then
+			if Intro.download(name) and gen == Intro.previewGen then
+				Intro.playAsset(Intro.dir .. "/" .. name)
+			end
+		else
+			if not (isfile and isfile(Intro.defaultFile)) then
+				local ok, data = pcall(function()
+					return game:HttpGet(Intro.defaultUrl)
+				end)
+				if ok and data and data ~= "" then
+					pcall(writefile, Intro.defaultFile, data)
+				end
+			end
+			if gen == Intro.previewGen then
+				Intro.playAsset(Intro.defaultFile)
+			end
+		end
+	end)
+end
+
+local IntroBox = Tabs.Misc:AddRightGroupbox(t("Intro Music"), "music")
+
+IntroBox:AddLabel(t("Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."), true)
+
+local introDropdown = IntroBox:AddDropdown("IntroSong", {
+	Values = { "Default" },
+	Default = Intro.readChoice() or "Default",
+	Multi = false,
+	Text = t("Intro Song"),
+	Callback = function(Value)
+		local changed = (Intro.readChoice() or "Default") ~= (Value or "Default")
+		Intro.setSong(Value)
+		if changed then
+			Intro.preview(Value)
+		end
+	end,
+})
+
+IntroBox:AddButton({
+	Text = t("▶ Preview"),
+	Func = function()
+		Intro.preview(op("IntroSong") or "Default")
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+task.spawn(function()
+	local names = {}
+	local seen = {}
+	local function addName(n)
+		if n and not seen[n] then
+			seen[n] = true
+			table.insert(names, n)
+		end
+	end
+	for _, n in ipairs(Intro.fallbackFiles) do
+		addName(n)
+	end
+	local ok, body = pcall(function()
+		return game:HttpGet(Intro.listApi)
+	end)
+	if ok and body and body ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(body)
+		end)
+		if okDecode and type(decoded) == "table" then
+			names = {}
+			seen = {}
+			for _, item in ipairs(decoded) do
+				if type(item) == "table" and item.type == "file" and type(item.name) == "string" then
+					local lower = item.name:lower()
+					if lower:match("%.mp3$") or lower:match("%.ogg$") or lower:match("%.wav$") or lower:match("%.flac$") or lower:match("%.m4a$") then
+						addName(item.name)
+					end
+				end
+			end
+		end
+	end
+	table.sort(names)
+	local values = { "Default" }
+	for _, n in ipairs(names) do
+		table.insert(values, n)
+	end
+	introDropdown:SetValues(values)
+	local saved = Intro.readChoice()
+	if saved and seen[saved] then
+		introDropdown:SetValue(saved)
+	end
+end)
+
+----------------------------------------------------------------
+-- AI Story (Beta): TinyJA tiny Japanese language model
+----------------------------------------------------------------
+VisualsAPI.TinyJA = { busy = false, model = nil }
+(function()
+
+
+-- ===== 語彙 =====
+local chars = {}
+local stoi = {}
+for _, code in utf8.codes(VOCAB) do
+	local ch = utf8.char(code)
+	table.insert(chars, ch)
+	stoi[ch] = #chars - 1 -- 0-based id
+end
+
+-- ===== base64デコード =====
+local B64 = {}
+do
+	local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	for i = 1, #alphabet do
+		B64[string.byte(alphabet, i)] = i - 1
+	end
+end
+
+local function base64Decode(text)
+	text = string.gsub(text, "%s", "")
+	local outLen = math.floor(#text * 3 / 4)
+	local buf = buffer.create(outLen)
+	local acc = 0
+	local accBits = 0
+	local pos = 0
+	for i = 1, #text do
+		local v = B64[string.byte(text, i)]
+		if v ~= nil then
+			acc = acc * 64 + v
+			accBits += 6
+			if accBits >= 8 then
+				accBits -= 8
+				local byte = math.floor(acc / 2 ^ accBits) % 256
+				if pos < outLen then
+					buffer.writeu8(buf, pos, byte)
+					pos += 1
+				end
+				acc = acc % 2 ^ accBits
+			end
+		end
+	end
+	return buffer.tostring(buf)
+end
+
+local function checksum(bin)
+	local sum = 0
+	for i = 1, #bin do
+		sum = (sum + string.byte(bin, i)) % 1000000007
+	end
+	return sum
+end
+
+local function validateBin(bin)
+	if not bin or #bin ~= EXPECTED_BIN_SIZE then
+		return false
+	end
+	if string.sub(bin, 1, 4) ~= "TJ01" then
+		return false
+	end
+	return checksum(bin) == EXPECTED_CHECKSUM
+end
+
+-- ===== 重みの取得 (キャッシュ優先) =====
+local function fetchWeights(statusFn)
+	-- キャッシュ確認
+	if typeof(isfile) == "function" and typeof(readfile) == "function" then
+		local ok, cached = pcall(function()
+			if isfile(CACHE_FILE) then
+				return readfile(CACHE_FILE)
+			end
+			return nil
+		end)
+		if ok and cached then
+			local bin = base64Decode(cached)
+			if validateBin(bin) then
+				statusFn("AI weights loaded from cache.")
+				return bin
+			end
+		end
+	end
+	-- ダウンロード
+	statusFn("Downloading AI weights from GitHub...")
+	local ok, text = pcall(function()
+		return game:HttpGet(WEIGHTS_URL)
+	end)
+	if not ok or not text then
+		statusFn("Failed to download AI weights.")
+		return nil
+	end
+	local bin = base64Decode(text)
+	if not validateBin(bin) then
+		statusFn("AI weights validation failed.")
+		return nil
+	end
+	-- キャッシュ保存
+	if typeof(writefile) == "function" then
+		pcall(function()
+			if typeof(makefolder) == "function" and typeof(isfolder) == "function" then
+				if not isfolder(CACHE_FOLDER) then
+					makefolder(CACHE_FOLDER)
+				end
+			end
+			writefile(CACHE_FILE, text)
+		end)
+	end
+	statusFn("AI weights downloaded and saved.")
+	return bin
+end
+
+-- ===== 重みのパース =====
+
+local function parseWeights(bin)
+	local buf = buffer.fromstring(bin)
+	local off = 4
+	local function readU32()
+		local v = buffer.readu32(buf, off)
+		off += 4
+		return v
+	end
+	local _version = readU32()
+	local vocab = readU32()
+	local d = readU32()
+	local nLayer = readU32()
+	local nHead = readU32()
+	local ctx = readU32()
+	local hidden = readU32()
+
+	local function readQuant(rows, cols)
+		local scales = table.create(rows)
+		for i = 1, rows do
+			scales[i] = buffer.readf32(buf, off)
+			off += 4
+		end
+		local dataOff = off
+		off += rows * cols
+		return { buf = buf, off = dataOff, rows = rows, cols = cols, scales = scales }
+	end
+	local function readFloat(n)
+		local t = table.create(n)
+		for i = 1, n do
+			t[i] = buffer.readf32(buf, off)
+			off += 4
+		end
+		return t
+	end
+
+	local m = {
+		vocab = vocab, d = d, nLayer = nLayer, nHead = nHead,
+		ctx = ctx, hidden = hidden,
+		emb = readQuant(vocab, d),
+		pos = readQuant(ctx, d),
+		layers = {},
+	}
+	for i = 1, nLayer do
+		m.layers[i] = {
+			ln1 = readFloat(d),
+			wqkv = readQuant(3 * d, d), bqkv = readFloat(3 * d),
+			wo = readQuant(d, d), bo = readFloat(d),
+			ln2 = readFloat(d),
+			w1 = readQuant(hidden, d), b1 = readFloat(hidden),
+			w2 = readQuant(d, hidden), b2 = readFloat(d),
+		}
+	end
+	m.lnf = readFloat(d)
+	return m
+end
+
+-- ===== 推論 =====
+local readI8 = buffer.readi8
+
+local function matvec(mat, x, out, bias)
+	local cols = mat.cols
+	local buf = mat.buf
+	local base = mat.off
+	for r = 1, mat.rows do
+		local rowOff = base + (r - 1) * cols
+		local sum = 0
+		for c = 1, cols do
+			sum += readI8(buf, rowOff + c - 1) * x[c]
+		end
+		out[r] = sum * mat.scales[r] + (bias and bias[r] or 0)
+	end
+end
+
+local function rmsnorm(x, g, out, d)
+	local sum = 0
+	for i = 1, d do
+		sum += x[i] * x[i]
+	end
+	local inv = 1 / math.sqrt(sum / d + 1e-5)
+	for i = 1, d do
+		out[i] = x[i] * inv * g[i]
+	end
+end
+
+local function newState(m)
+	local kcache, vcache = {}, {}
+	for i = 1, m.nLayer do
+		kcache[i] = table.create(m.ctx * m.d, 0)
+		vcache[i] = table.create(m.ctx * m.d, 0)
+	end
+	return { pos = 0, kcache = kcache, vcache = vcache }
+end
+
+local function step(m, state, token)
+	local d = m.d
+	local nh = m.nHead
+	local hd = math.floor(d / nh)
+	local t = state.pos -- 0-based
+	local x = table.create(d)
+	-- embedding + position
+	do
+		local emb, pos = m.emb, m.pos
+		local eOff = emb.off + token * d
+		local pOff = pos.off + t * d
+		local eScale = emb.scales[token + 1]
+		local pScale = pos.scales[t + 1]
+		for i = 1, d do
+			x[i] = readI8(emb.buf, eOff + i - 1) * eScale
+				+ readI8(pos.buf, pOff + i - 1) * pScale
+		end
+	end
+	local h = table.create(math.max(d, m.hidden))
+	local qkv = table.create(3 * d)
+	local attOut = table.create(d)
+	local tmp = table.create(d)
+	for li = 1, m.nLayer do
+		local layer = m.layers[li]
+		rmsnorm(x, layer.ln1, h, d)
+		matvec(layer.wqkv, h, qkv, layer.bqkv)
+		local kcache = state.kcache[li]
+		local vcache = state.vcache[li]
+		for i = 1, d do
+			kcache[t * d + i] = qkv[d + i]
+			vcache[t * d + i] = qkv[2 * d + i]
+		end
+		for head = 0, nh - 1 do
+			local hOff = head * hd
+			local scores = table.create(t + 1)
+			local maxScore = -math.huge
+			for s = 0, t do
+				local sum = 0
+				local kOff = s * d + hOff
+				for i = 1, hd do
+					sum += kcache[kOff + i] * qkv[hOff + i]
+				end
+				sum /= math.sqrt(hd)
+				scores[s + 1] = sum
+				if sum > maxScore then
+					maxScore = sum
+				end
+			end
+			local denom = 0
+			for s = 1, t + 1 do
+				scores[s] = math.exp(scores[s] - maxScore)
+				denom += scores[s]
+			end
+			for i = 1, hd do
+				local sum = 0
+				for s = 0, t do
+					sum += scores[s + 1] * vcache[s * d + hOff + i]
+				end
+				attOut[hOff + i] = sum / denom
+			end
+		end
+		matvec(layer.wo, attOut, tmp, layer.bo)
+		for i = 1, d do
+			x[i] += tmp[i]
+		end
+		rmsnorm(x, layer.ln2, h, d)
+		local hiddenVec = table.create(m.hidden)
+		matvec(layer.w1, h, hiddenVec, layer.b1)
+		for i = 1, m.hidden do
+			local v = hiddenVec[i]
+			hiddenVec[i] = v / (1 + math.exp(-v)) -- SiLU
+		end
+		matvec(layer.w2, hiddenVec, tmp, layer.b2)
+		for i = 1, d do
+			x[i] += tmp[i]
+		end
+	end
+	state.pos += 1
+	rmsnorm(x, m.lnf, h, d)
+	local logits = table.create(m.vocab)
+	matvec(m.emb, h, logits, nil) -- tied head
+	return logits
+end
+
+local function sample(logits, temp, topK)
+	local idx = table.create(#logits)
+	for i = 1, #logits do
+		idx[i] = i
+	end
+	table.sort(idx, function(a, b)
+		return logits[a] > logits[b]
+	end)
+	local maxLogit = logits[idx[1]] / temp
+	local probs = {}
+	local denom = 0
+	for i = 1, math.min(topK, #idx) do
+		local p = math.exp(logits[idx[i]] / temp - maxLogit)
+		probs[i] = p
+		denom += p
+	end
+	local r = math.random() * denom
+	for i = 1, #probs do
+		r -= probs[i]
+		if r <= 0 then
+			return idx[i] - 1 -- 0-based token id
+		end
+	end
+	return idx[1] - 1
+end
+
+local function generate(m, prompt, onText)
+	local state = newState(m)
+	local ids = { stoi["\n"] }
+	for _, code in utf8.codes(prompt) do
+		local id = stoi[utf8.char(code)]
+		if id ~= nil then
+			table.insert(ids, id)
+		end
+	end
+	local logits = nil
+	for _, id in ipairs(ids) do
+		if state.pos >= m.ctx then
+			break
+		end
+		logits = step(m, state, id)
+	end
+	local out = prompt
+	onText(out)
+	for _ = 1, 220 do
+		if state.pos >= m.ctx or not logits then
+			break
+		end
+		local nxt = sample(logits, 0.8, 20)
+		local ch = chars[nxt + 1]
+		if ch == "\n" and #out > 30 then
+			break
+		end
+		out ..= ch
+		onText(out)
+		logits = step(m, state, nxt)
+		task.wait() -- フリーズ防止に1文字ごとにyield
+	end
+	return out
+end
+
+
+	local AIBox = Tabs.Misc:AddRightGroupbox(t("AI Story (Beta)"), "sparkles")
+	AIBox:AddLabel(t("A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."), true)
+	AIBox:AddInput("AIStoryPrompt", {
+		Default = "むかしむかし、",
+		Finished = false,
+		Text = t("Story Prompt"),
+		Placeholder = "むかしむかし、",
+	})
+	AIBox:AddButton({
+		Text = t("Generate Story"),
+		Func = function()
+			local TJ = VisualsAPI.TinyJA
+			if TJ.busy then
+				return
+			end
+			TJ.busy = true
+			task.spawn(function()
+				local function setStatus(key)
+					if TJ.statusLabel then
+						TJ.statusLabel:SetText(t(key))
+					end
+				end
+				if not TJ.model then
+					local bin = fetchWeights(setStatus)
+					if not bin then
+						TJ.busy = false
+						return
+					end
+					TJ.model = parseWeights(bin)
+				end
+				setStatus("Generating...")
+				local prompt = op("AIStoryPrompt") or "むかしむかし、"
+				if prompt == "" then
+					prompt = "むかしむかし、"
+				end
+				local text = generate(TJ.model, prompt, function(partial)
+					if TJ.outputLabel then
+						TJ.outputLabel:SetText(partial)
+					end
+				end)
+				print("[TinyJA] " .. text)
+				setStatus("Done.")
+				TJ.busy = false
+			end)
+		end,
+	})
+	VisualsAPI.TinyJA.outputLabel = AIBox:AddLabel("", true)
+	VisualsAPI.TinyJA.statusLabel = AIBox:AddLabel(t("Press Generate to load the AI."), true)
+end)()
+
+----------------------------------------------------------------
+-- Character tab: Brainrot Followers + Spawn as Character
+----------------------------------------------------------------
+VisualsAPI.SpawnAs = {
+	bundles = {
+		["Tung Tung Tung Sahur"] = 144713363604198,
+		["Brr Brr Patapim"] = 108321067027541,
+		["67 Brainrot"] = 189020661701506,
+		["Brown Chicken"] = 105418763457273,
+		["Israel Triple T"] = 146411543941828,
+		["Chunky Tung Tung Tung Sahur"] = 7720256308433,
+		["Tung Sahur Sigma Buff"] = 157026183545898,
+		["BIG Verity"] = 33498031238003,
+		["CJ - GTA San Andreas"] = 127092532646205,
+		["Big Fat Man"] = 101372682812592,
+	},
+	data = nil,
+	conn = nil,
+	charConn = nil,
+	originals = setmetatable({}, { __mode = "k" }),
+	generation = 0,
+}
+
+function VisualsAPI.SpawnAs.applyTransparency()
+	local character = LocalPlayer.Character
+	if not character then
+		return
+	end
+	local accRoots = {}
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Accessory") and child.Name:sub(1, 12) == "OVAccessory_" then
+			accRoots[child] = true
+		end
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
+			local keepVisible = false
+			if not keepVisible then
+				local node = inst
+				while node and node ~= character do
+					if accRoots[node] then
+						keepVisible = true
+						break
+					end
+					node = node.Parent
+				end
+			end
+			if keepVisible then
+				if inst.Transparency ~= 0 then
+					inst.Transparency = 0
+				end
+			else
+				if VisualsAPI.SpawnAs.originals[inst] == nil then
+					VisualsAPI.SpawnAs.originals[inst] = inst.Transparency
+				end
+				inst.Transparency = 1
+			end
+		end
+	end
+end
+
+function VisualsAPI.SpawnAs.restoreTransparency()
+	for inst, value in pairs(VisualsAPI.SpawnAs.originals) do
+		if inst and inst.Parent then
+			inst.Transparency = value
+		end
+	end
+	table.clear(VisualsAPI.SpawnAs.originals)
+end
+
+function VisualsAPI.SpawnAs.cleanupDummy()
+	if VisualsAPI.SpawnAs.conn then
+		VisualsAPI.SpawnAs.conn:Disconnect()
+		VisualsAPI.SpawnAs.conn = nil
+	end
+	local data = VisualsAPI.SpawnAs.data
+	if data then
+		local tracks = FollowerSyncedTracks[data]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[data] = nil
+		end
+		if data.Model then
+			data.Model:Destroy()
+		end
+		VisualsAPI.SpawnAs.data = nil
+	end
+end
+
+function VisualsAPI.SpawnAs.start(character)
+	VisualsAPI.SpawnAs.generation += 1
+	local generation = VisualsAPI.SpawnAs.generation
+	VisualsAPI.SpawnAs.cleanupDummy()
+	VisualsAPI.SpawnAs.applyTransparency()
+
+	local humanoid = character:WaitForChild("Humanoid")
+	local root = character:WaitForChild("HumanoidRootPart")
+
+	local name = op("SpawnAsCharacter") or "Tung Tung Tung Sahur"
+	local bundleId = VisualsAPI.SpawnAs.bundles[name] or 144713363604198
+
+	local success, result = pcall(function()
+		return createFollowerDummy({ Name = "SpawnAsDummy", Id = bundleId, Offset = CFrame.new() })
+	end)
+
+	if generation ~= VisualsAPI.SpawnAs.generation or not tg("SpawnAsToggle") then
+		if success and result and result.Model then
+			result.Model:Destroy()
+		end
+		return
+	end
+
+	if not success then
+		warn("[SpawnAs] Creation failed:", name, result)
+		Library:Notify({
+			Title = t("Spawn as Character"),
+			Description = name .. ": " .. tostring(result):sub(1, 120),
+			Time = 6,
+		})
+		VisualsAPI.SpawnAs.restoreTransparency()
+		if VisualsAPI.Accessories then
+			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
+		end
+		return
+	end
+
+	local data = result
+	VisualsAPI.SpawnAs.data = data
+
+	-- Align feet: the dummy pivot sits at its HRP center, so offset by the
+	-- hip-height difference between the dummy and the character.
+	local yOffset = 0
+	local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
+	local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+	if dummyHumanoid and dummyRoot then
+		yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2)
+			- (humanoid.HipHeight + root.Size.Y / 2)
+	end
+
+	VisualsAPI.SpawnAs.applyTransparency()
+
+	local elapsed = 0
+	local transTimer = 0
+	VisualsAPI.SpawnAs.conn = RunService.Heartbeat:Connect(function(dt)
+		if not character.Parent or humanoid.Health <= 0 then
+			VisualsAPI.SpawnAs.cleanupDummy()
+			return
+		end
+		if data.Model and data.Model.Parent then
+			if tg("SpawnAsSpin") then
+				VisualsAPI.SpawnAs.spinAngle = (VisualsAPI.SpawnAs.spinAngle or 0) + dt * (op("SpawnAsSpinSpeed") or 90)
+			end
+			local totalYaw = (op("SpawnAsYaw") or 0) + (VisualsAPI.SpawnAs.spinAngle or 0)
+			data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position) * CFrame.Angles(0, math.rad(totalYaw), 0))
+			local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+			local dummyHead = data.Model:FindFirstChild("Head")
+			if dummyRoot then
+				angelPart.CFrame = dummyRoot.CFrame
+				trailRoot.CFrame = dummyRoot.CFrame
+			end
+			if dummyHead then
+				haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
+			end
+			if VisualsAPI.Accessories then
+				VisualsAPI.Accessories.followDummy(VisualsAPI.Accessories.ctx, data.Model)
+			end
+		end
+		VisualsAPI.enforceNoCollide(data.Model)
+		transTimer += dt
+		if transTimer > 0.4 then
+			transTimer = 0
+			VisualsAPI.SpawnAs.applyTransparency()
+		end
+		elapsed += dt
+		if elapsed >= FOLLOWER_UPDATE_RATE then
+			elapsed = 0
+			syncFollowerAnimations(humanoid, data)
+		end
+	end)
+end
+
+function VisualsAPI.SpawnAs.set(on)
+	if on then
+		if tg("CarToggle") and Toggles.CarToggle then
+			Toggles.CarToggle:SetValue(false)
+		end
+		if LocalPlayer.Character then
+			task.spawn(VisualsAPI.SpawnAs.start, LocalPlayer.Character)
+		end
+		if not VisualsAPI.SpawnAs.charConn then
+			VisualsAPI.SpawnAs.charConn = LocalPlayer.CharacterAdded:Connect(function(character)
+				task.wait(0.3)
+				if tg("SpawnAsToggle") then
+					VisualsAPI.SpawnAs.start(character)
+				end
+			end)
+		end
+	else
+		VisualsAPI.SpawnAs.generation += 1
+		if VisualsAPI.SpawnAs.charConn then
+			VisualsAPI.SpawnAs.charConn:Disconnect()
+			VisualsAPI.SpawnAs.charConn = nil
+		end
+		VisualsAPI.SpawnAs.cleanupDummy()
+		VisualsAPI.SpawnAs.restoreTransparency()
+		if VisualsAPI.Accessories then
+			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
+		end
+	end
+end
+
+VisualsAPI.SpawnAs.followersBox = Tabs.Character:AddLeftGroupbox(t("Brainrot Followers (3 dummies)"), "users")
+
+VisualsAPI.SpawnAs.followersBox:AddToggle("FollowersToggle", {
+	Text = t("Brainrot Followers (3 dummies)"),
+	Default = false,
+	Tooltip = t("Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."),
+	Callback = function(Value)
+		setFollowers(Value)
+	end,
+})
+
+VisualsAPI.EmoteBox = Tabs.Character:AddLeftGroupbox(t("Emote Player"), "smile")
+
+VisualsAPI.EmoteBox:AddToggle("EmoteToggle", {
+	Text = t("Play Emote"),
+	Default = false,
+	Tooltip = t("Loops the emote animation below on your character. Turning it off stops the emote."),
+	Callback = function(Value)
+		if not Value then
+			stopEmote()
+		end
+	end,
+})
+
+VisualsAPI.EmoteBox:AddInput("EmoteId", {
+	Default = "77642313770606",
+	Numeric = true,
+	Finished = true,
+	Text = t("Emote Animation ID"),
+	Placeholder = "77642313770606",
+})
+
+VisualsAPI.EmoteBox:AddSlider("EmoteSpeed", {
+	Text = t("Emote Speed"),
+	Default = 1,
+	Min = 0.1,
+	Max = 3,
+	Rounding = 1,
+})
+
+VisualsAPI.EmoteBox:AddDivider()
+
+vState.emoteStatusLabel = VisualsAPI.EmoteBox:AddLabel({
+	Text = vState.emoteCatalogStatus,
+	Size = 13,
+	DoesWrap = true,
+})
+
+VisualsAPI.EmoteBox:AddInput("EmoteSearch", {
+	Default = "",
+	Numeric = false,
+	Finished = false,
+	Text = t("Search Emotes by Name"),
+	Placeholder = t("e.g. Gangnam"),
+})
+
+VisualsAPI.EmoteBox:AddButton({
+	Text = t("Search Emotes"),
+	Func = function()
+		if not vState.emoteCatalog then
+			Library:Notify(t("Emote catalog is not loaded yet."), 3)
+			return
+		end
+		local results = searchEmoteCatalog(op("EmoteSearch"))
+		if #results == 0 then
+			Library:Notify(t("No emotes matched that name."), 3)
+		end
+		Options.EmoteResults:SetValues(results)
+	end,
+})
+
+VisualsAPI.EmoteBox:AddDropdown("EmoteResults", {
+	Values = {},
+	Text = t("Search Results (pick to set the ID)"),
+	Callback = function(Value)
+		local id = type(Value) == "string" and Value:match("%[(%d+)%]")
+		if id and Options.EmoteId then
+			Options.EmoteId:SetValue(id)
+		end
+	end,
+})
+
+VisualsAPI.SpawnAs.box = Tabs.Character:AddRightGroupbox(t("Spawn as Character"), "ghost")
+
+VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
+	Text = t("Spawn as Character"),
+	Default = false,
+	Tooltip = t("Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."),
+	Callback = function(Value)
+		VisualsAPI.SpawnAs.set(Value)
+	end,
+})
+
+VisualsAPI.SpawnAs.box:AddDropdown("SpawnAsCharacter", {
+	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot", "Brown Chicken", "Israel Triple T", "Chunky Tung Tung Tung Sahur", "Tung Sahur Sigma Buff", "BIG Verity", "CJ - GTA San Andreas", "Big Fat Man" },
+	Default = "Tung Tung Tung Sahur",
+	Multi = false,
+	Text = t("Character"),
+	Callback = function(Value)
+		if tg("SpawnAsToggle") and LocalPlayer.Character then
+			task.spawn(VisualsAPI.SpawnAs.start, LocalPlayer.Character)
+		end
+	end,
+})
+
+VisualsAPI.SpawnAs.box:AddSlider("SpawnAsYaw", {
+	Text = t("Rotation Offset"),
+	Default = 0,
+	Min = -180,
+	Max = 180,
+	Rounding = 0,
+})
+
+VisualsAPI.SpawnAs.box:AddToggle("SpawnAsSpin", {
+	Text = t("Spin"),
+	Default = false,
+})
+
+VisualsAPI.SpawnAs.box:AddSlider("SpawnAsSpinSpeed", {
+	Text = t("Spin Speed"),
+	Default = 90,
+	Min = 10,
+	Max = 1440,
+	Rounding = 0,
+})
+----------------------------------------------------------------
+-- Character tab: Accessories (catalog items, multi-select)
+----------------------------------------------------------------
+VisualsAPI.Accessories = {
+	items = {
+		["Wings of Duality"] = 493489765,
+		["Ice Valkyrie"] = 4390891467,
+		["Clockwork's Shades"] = 11748356,
+		["The Ice Crown"] = 1323384,
+		["Dominus Aureus"] = 138932314,
+		["Lord of the Federation"] = 88885069,
+		["8-Bit Royal Crown"] = 10159600649,
+		["Shaggy"] = 20573078,
+		["Gold Clockwork Headphones"] = 16477149823,
+		["Verdant Crown"] = 13241836994,
+		["Violet Valkyrie"] = 1402432199,
+		["Frozen Horns"] = 74891470,
+		["Poisoned Horns of the Toxic Wasteland"] = 1744060292,
+		["Fiery Horns of the Netherworld"] = 215718515,
+	},
+	byId = {},
+}
+
+for name, id in pairs(VisualsAPI.Accessories.items) do
+	VisualsAPI.Accessories.byId[id] = name
+end
+
+function VisualsAPI.Accessories.newContext(player, prefix)
+	return {
+		player = player,
+		prefix = prefix,
+		selected = {},
+		equipped = {},
+		loadTokens = {},
+		following = false,
+		notify = false,
+		onEquipped = nil,
+	}
+end
+
+function VisualsAPI.Accessories.selectedIds()
+	local ids = {}
+	for name in pairs(VisualsAPI.Accessories.ctx.selected) do
+		local id = VisualsAPI.Accessories.items[name]
+		if id then
+			table.insert(ids, id)
+		end
+	end
+	table.sort(ids)
+	return ids
+end
+
+function VisualsAPI.Accessories.findAttachment(model, name)
+	if not model or not name then
+		return nil
+	end
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("Attachment") and inst.Name == name then
+			local part = inst.Parent
+			if part and part:IsA("BasePart") and part.Parent == model then
+				return inst
+			end
+		end
+	end
+	return nil
+end
+
+function VisualsAPI.Accessories.stripOutsideWelds(entry)
+	local handle = entry.handle
+	for _, obj in ipairs(handle:GetChildren()) do
+		if obj:IsA("WeldConstraint") or obj:IsA("Weld") or obj:IsA("Motor6D") then
+			local other = obj.Part0 == handle and obj.Part1 or obj.Part0
+			if not other or not other:IsDescendantOf(entry.accessory) then
+				obj:Destroy()
+			end
+		end
+	end
+end
+
+function VisualsAPI.Accessories.weldToCharacter(ctx, entry)
+	local character = ctx.player and ctx.player.Character
+	local handle = entry.handle
+	if not character or not handle or not handle.Parent then
+		return
+	end
+	VisualsAPI.Accessories.stripOutsideWelds(entry)
+	local charAtt = VisualsAPI.Accessories.findAttachment(character, entry.attName)
+	local targetPart = charAtt and charAtt.Parent or character:FindFirstChild("Head")
+	if not targetPart then
+		return
+	end
+	handle.Anchored = false
+	if charAtt and entry.offset then
+		handle.CFrame = charAtt.WorldCFrame * entry.offset
+	else
+		handle.CFrame = targetPart.CFrame * CFrame.new(0, 1.2, 0)
+	end
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = targetPart
+	weld.Part1 = handle
+	weld.Parent = handle
+end
+
+function VisualsAPI.Accessories.equip(ctx, name)
+	local id = VisualsAPI.Accessories.items[name]
+	if not id then
+		return
+	end
+	local existing = ctx.equipped[name]
+	if existing then
+		local character = ctx.player and ctx.player.Character
+		if existing.loading or (existing.accessory and character and existing.accessory:IsDescendantOf(character)) then
+			return
+		end
+		if existing.accessory then
+			existing.accessory:Destroy()
+		end
+		ctx.equipped[name] = nil
+	end
+	ctx.equipped[name] = { loading = true }
+	ctx.loadTokens[name] = (ctx.loadTokens[name] or 0) + 1
+	local token = ctx.loadTokens[name]
+	task.spawn(function()
+		local success, objects = pcall(function()
+			return game:GetObjects("rbxassetid://" .. id)
+		end)
+		if ctx.loadTokens[name] ~= token or not ctx.selected[name] then
+			if success and objects then
+				for _, obj in ipairs(objects) do
+					obj:Destroy()
+				end
+			end
+			return
+		end
+		local character = ctx.player and ctx.player.Character
+		if character then
+			character:WaitForChild("Head", 5)
+			if ctx.loadTokens[name] ~= token or not ctx.selected[name] or (ctx.player and ctx.player.Character ~= character) then
+				if success and objects then
+					for _, obj in ipairs(objects) do
+						obj:Destroy()
+					end
+				end
+				if ctx.equipped[name] and ctx.equipped[name].loading then
+					ctx.equipped[name] = nil
+				end
+				return
+			end
+		end
+		local asset = success and objects and objects[1] or nil
+		local accessory = asset and (asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)) or nil
+		local handle = accessory and accessory:FindFirstChild("Handle") or nil
+		if not character or not accessory or not handle or not handle:IsA("BasePart") then
+			if asset then
+				asset:Destroy()
+			end
+			ctx.equipped[name] = nil
+			if ctx.notify then
+				Library:Notify({
+					Title = t("Accessories"),
+					Description = name .. ": " .. tostring(objects),
+					Time = 5,
+				})
+			end
+			return
+		end
+		accessory.Name = ctx.prefix .. name
+		for _, inst in ipairs(accessory:GetDescendants()) do
+			if inst:IsA("BasePart") then
+				inst.CanCollide = false
+				inst.CanTouch = false
+				inst.CanQuery = false
+				inst.Massless = true
+			end
+		end
+		handle.Anchored = true
+		local handleAtt = handle:FindFirstChildWhichIsA("Attachment")
+		local attName = handleAtt and handleAtt.Name or nil
+		local charAtt = VisualsAPI.Accessories.findAttachment(character, attName)
+		local entry = {
+			accessory = accessory,
+			handle = handle,
+			attName = attName,
+			offset = (handleAtt and charAtt) and handleAtt.CFrame:Inverse() or nil,
+		}
+		accessory.Parent = character
+		ctx.equipped[name] = entry
+		VisualsAPI.Accessories.weldToCharacter(ctx, entry)
+		if ctx.onEquipped then
+			ctx.onEquipped()
+		end
+	end)
+end
+
+function VisualsAPI.Accessories.unequip(ctx, name)
+	ctx.loadTokens[name] = (ctx.loadTokens[name] or 0) + 1
+	local entry = ctx.equipped[name]
+	ctx.equipped[name] = nil
+	if entry and entry.accessory then
+		entry.accessory:Destroy()
+	end
+end
+
+function VisualsAPI.Accessories.removeAll(ctx)
+	for name in pairs(ctx.equipped) do
+		VisualsAPI.Accessories.unequip(ctx, name)
+	end
+	ctx.following = false
+end
+
+function VisualsAPI.Accessories.setSelected(ctx, value)
+	local selected = {}
+	if type(value) == "table" then
+		for k, v in pairs(value) do
+			if type(k) == "string" and v == true and VisualsAPI.Accessories.items[k] then
+				selected[k] = true
+			elseif type(k) == "number" and type(v) == "string" and VisualsAPI.Accessories.items[v] then
+				selected[v] = true
+			end
+		end
+	end
+	ctx.selected = selected
+	for name in pairs(VisualsAPI.Accessories.items) do
+		if selected[name] and not ctx.equipped[name] then
+			VisualsAPI.Accessories.equip(ctx, name)
+		elseif not selected[name] and ctx.equipped[name] then
+			VisualsAPI.Accessories.unequip(ctx, name)
+		end
+	end
+end
+
+function VisualsAPI.Accessories.followDummy(ctx, dummyModel)
+	ctx.following = true
+	for _, entry in pairs(ctx.equipped) do
+		local handle = entry.handle
+		if handle and handle.Parent then
+			if not handle.Anchored then
+				VisualsAPI.Accessories.stripOutsideWelds(entry)
+				handle.Anchored = true
+				handle.CanCollide = false
+			end
+			local dummyAtt = VisualsAPI.Accessories.findAttachment(dummyModel, entry.attName)
+			if dummyAtt and entry.offset then
+				handle.CFrame = dummyAtt.WorldCFrame * entry.offset
+			else
+				local dummyHead = dummyModel:FindFirstChild("Head")
+				if dummyHead then
+					handle.CFrame = dummyHead.CFrame * CFrame.new(0, 1.2, 0)
+				end
+			end
+		end
+	end
+end
+
+function VisualsAPI.Accessories.restore(ctx)
+	if not ctx.following then
+		return
+	end
+	ctx.following = false
+	for _, entry in pairs(ctx.equipped) do
+		if entry.handle and entry.handle.Parent then
+			VisualsAPI.Accessories.weldToCharacter(ctx, entry)
+		end
+	end
+end
+
+function VisualsAPI.Accessories.respawnReequip(ctx)
+	local character = ctx.player and ctx.player.Character
+	for name, entry in pairs(ctx.equipped) do
+		if not entry.accessory or not character or not entry.accessory:IsDescendantOf(character) then
+			if entry.accessory then
+				entry.accessory:Destroy()
+			end
+			ctx.equipped[name] = nil
+		end
+	end
+	ctx.following = false
+	for name in pairs(ctx.selected) do
+		VisualsAPI.Accessories.equip(ctx, name)
+	end
+end
+
+VisualsAPI.Accessories.ctx = VisualsAPI.Accessories.newContext(LocalPlayer, "OVAccessory_")
+VisualsAPI.Accessories.ctx.notify = true
+VisualsAPI.Accessories.ctx.onEquipped = function()
+	local ctx = VisualsAPI.Accessories.ctx
+	if ctx.following and VisualsAPI.SpawnAs.data and VisualsAPI.SpawnAs.data.Model then
+		VisualsAPI.Accessories.followDummy(ctx, VisualsAPI.SpawnAs.data.Model)
+	end
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	VisualsAPI.Accessories.respawnReequip(VisualsAPI.Accessories.ctx)
+end))
+
+VisualsAPI.Accessories.box = Tabs.Character:AddRightGroupbox(t("Accessories"), "crown")
+
+VisualsAPI.Accessories.box:AddDropdown("AccessorySelect", {
+	Values = { "Wings of Duality", "Ice Valkyrie", "Clockwork's Shades", "The Ice Crown", "Dominus Aureus", "Lord of the Federation", "8-Bit Royal Crown", "Shaggy", "Gold Clockwork Headphones", "Verdant Crown", "Violet Valkyrie", "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
+	Default = {},
+	Multi = true,
+	Text = t("Accessories"),
+	Tooltip = t("Equip catalog accessories on your character. Peers running this script see them too."),
+	ValueImages = {
+		["Wings of Duality"] = "rbxthumb://type=Asset&id=493489765&w=150&h=150",
+		["Ice Valkyrie"] = "rbxthumb://type=Asset&id=4390891467&w=150&h=150",
+		["Clockwork's Shades"] = "rbxthumb://type=Asset&id=11748356&w=150&h=150",
+		["The Ice Crown"] = "rbxthumb://type=Asset&id=1323384&w=150&h=150",
+		["Dominus Aureus"] = "rbxthumb://type=Asset&id=138932314&w=150&h=150",
+		["Lord of the Federation"] = "rbxthumb://type=Asset&id=88885069&w=150&h=150",
+		["8-Bit Royal Crown"] = "rbxthumb://type=Asset&id=10159600649&w=150&h=150",
+		["Shaggy"] = "rbxthumb://type=Asset&id=20573078&w=150&h=150",
+		["Gold Clockwork Headphones"] = "rbxthumb://type=Asset&id=16477149823&w=150&h=150",
+		["Verdant Crown"] = "rbxthumb://type=Asset&id=13241836994&w=150&h=150",
+		["Violet Valkyrie"] = "rbxthumb://type=Asset&id=1402432199&w=150&h=150",
+		["Frozen Horns"] = "rbxthumb://type=Asset&id=74891470&w=150&h=150",
+		["Poisoned Horns of the Toxic Wasteland"] = "rbxthumb://type=Asset&id=1744060292&w=150&h=150",
+		["Fiery Horns of the Netherworld"] = "rbxthumb://type=Asset&id=215718515&w=150&h=150",
+	},
+	Callback = function(Value)
+		VisualsAPI.Accessories.setSelected(VisualsAPI.Accessories.ctx, Value)
+	end,
+})
+
+
+----------------------------------------------------------------
+-- Misc tab: teleport queue (queue_on_teleport)
+----------------------------------------------------------------
+VisualsAPI.TeleportQueue = {}
+
+VisualsAPI.TeleportQueue.selfCode = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()'
+
+function VisualsAPI.TeleportQueue.resolve()
+	if type(queue_on_teleport) == "function" then
+		return queue_on_teleport
+	end
+	if type(queueonteleport) == "function" then
+		return queueonteleport
+	end
+	if type(syn) == "table" and type(syn.queue_on_teleport) == "function" then
+		return syn.queue_on_teleport
+	end
+	return nil
+end
+
+function VisualsAPI.TeleportQueue.genv()
+	if type(getgenv) == "function" then
+		local ok, env = pcall(getgenv)
+		if ok and type(env) == "table" then
+			return env
+		end
+	end
+	return _G
+end
+
+function VisualsAPI.TeleportQueue.notify(desc)
+	Library:Notify({ Title = t("Teleport Queue"), Description = desc, Time = 4 })
+end
+
+-- Returns "queued", "already" (deduped for this server), or false.
+function VisualsAPI.TeleportQueue.enqueue(code, flagKey)
+	local env = VisualsAPI.TeleportQueue.genv()
+	local jobId = game.JobId
+	if flagKey and jobId ~= "" and env[flagKey] == jobId then
+		return "already"
+	end
+	local qot = VisualsAPI.TeleportQueue.resolve()
+	if not qot then
+		return false
+	end
+	local ok = pcall(qot, code)
+	if not ok then
+		return false
+	end
+	if flagKey and jobId ~= "" then
+		env[flagKey] = jobId
+	end
+	return "queued"
+end
+
+function VisualsAPI.TeleportQueue.report(status, queuedText)
+	if status == "queued" then
+		VisualsAPI.TeleportQueue.notify(queuedText)
+	elseif status == false then
+		local env = VisualsAPI.TeleportQueue.genv()
+		if env.__BVQueueUnsupportedJob ~= game.JobId then
+			env.__BVQueueUnsupportedJob = game.JobId
+			VisualsAPI.TeleportQueue.notify(t("queue_on_teleport is not supported by this executor."))
+		end
+	end
+end
+
+function VisualsAPI.TeleportQueue.queueSelf(notify)
+	local status = VisualsAPI.TeleportQueue.enqueue(VisualsAPI.TeleportQueue.selfCode, "__BVQueuedSelfJob")
+	if notify then
+		VisualsAPI.TeleportQueue.report(status, t("Script queued. It will re-run after teleport."))
+	end
+	return status
+end
+
+function VisualsAPI.TeleportQueue.queueCustom(notify, dedupe)
+	local code = op("QueueCodeInput")
+	if not code or code:match("^%s*$") then
+		if notify then
+			VisualsAPI.TeleportQueue.notify(t("Enter code first."))
+		end
+		return false
+	end
+	local status = VisualsAPI.TeleportQueue.enqueue(code, dedupe and "__BVQueuedCodeJob" or nil)
+	if notify then
+		VisualsAPI.TeleportQueue.report(status, t("Code queued for teleport."))
+	end
+	return status
+end
+
+VisualsAPI.TeleportQueue.box = Tabs.Misc:AddLeftGroupbox(t("Teleport"), "repeat")
+
+VisualsAPI.TeleportQueue.box:AddToggle("AutoReloadTeleport", {
+	Text = t("Auto Reload on Teleport"),
+	Default = true,
+	Tooltip = t("Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."),
+	Callback = function(Value)
+		if Value then
+			VisualsAPI.TeleportQueue.queueSelf(true)
+		end
+	end,
+})
+
+VisualsAPI.TeleportQueue.box:AddLabel(t("Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."), true)
+
+VisualsAPI.TeleportQueue.box:AddInput("QueueCodeInput", {
+	Text = t("Custom Queue Code"),
+	Placeholder = 'print("hello")',
+	Finished = false,
+})
+
+VisualsAPI.TeleportQueue.box:AddToggle("AutoQueueCustomCode", {
+	Text = t("Auto Queue Custom Code"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			VisualsAPI.TeleportQueue.queueCustom(true, true)
+		end
+	end,
+})
+
+VisualsAPI.TeleportQueue.box:AddButton({
+	Text = t("Queue Now"),
+	Func = function()
+		VisualsAPI.TeleportQueue.queueCustom(true, false)
+	end,
+})
+
 SaveManager:LoadAutoloadConfig()
 
--- Peer Sync is on from the start (the user's request). startPeerSync guards
--- itself and turns the toggle back off when the executor cannot make HTTP
--- requests or the place has no JobId. It runs after autoload so a saved
--- config with Peer Sync off is respected.
+if VisualsAPI.Accessories and Options.AccessorySelect then
+	VisualsAPI.Accessories.setSelected(VisualsAPI.Accessories.ctx, Options.AccessorySelect.Value)
+end
+
 if tg("PeerSyncToggle") then
 	startPeerSync()
 end
 
-local MusicBox = Tabs.Visuals:AddRightGroupbox("turtlemusic", "music")
-
-MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
-
-MusicBox:AddToggle("MusicToggle", {
-	Text = t("Play Music"),
-	Default = false,
-	Callback = function(Value)
-		if Value then
-			startMusic()
-		else
-			stopMusic()
-		end
-	end,
-})
-
-MusicBox:AddButton({
-	Text = t("⏭ Next Track"),
-	Func = function()
-		if music.playing then
-			playNextTrack()
-		end
-	end,
-	Tooltip = t("Skips to the next track if one is playing."),
-})
-
-MusicBox:AddSlider("MusicVolume", {
-	Text = t("Music Volume"),
-	Default = 100,
-	Min = 0,
-	Max = 100,
-	Rounding = 0,
-	Callback = function(Value)
-		music.volume = Value / 100
-		if music.sound then
-			music.sound.Volume = music.volume
-		end
-	end,
-})
+if tg("AutoReloadTeleport") then
+	VisualsAPI.TeleportQueue.queueSelf(true)
+end
+if tg("AutoQueueCustomCode") then
+	VisualsAPI.TeleportQueue.queueCustom(false, true)
+end
 
 ----------------------------------------------------------------
 -- Main loop (effect positions and colors)
@@ -4895,17 +9110,29 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 
 	local rainOn = tg("RainToggle")
 	local snowOn = tg("SnowToggle")
+	local rainAmt = op("RainAmount") or 600
+	local snowAmt = op("SnowAmount") or 400
+	if envOverride.active then
+		rainOn = envOverride.rain
+		snowOn = envOverride.snow
+		rainAmt = envOverride.rainAmt
+		snowAmt = envOverride.snowAmt
+	end
 	rainEmitter.Enabled = rainOn
 	snowEmitter.Enabled = snowOn
+	snowCoreEmitter.Enabled = snowOn
 	if rainOn or snowOn then
-		rainEmitter.Rate = op("RainAmount") or 600
-		snowEmitter.Rate = op("SnowAmount") or 400
+		rainEmitter.Rate = rainAmt
+		snowEmitter.Rate = snowAmt * 2
+		snowCoreEmitter.Rate = snowAmt
 		local cam = workspace_.CurrentCamera
 		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
 		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
 		weatherPart.CFrame = weatherCFrame
 		snowPart.CFrame = weatherCFrame
+		snowCorePart.CFrame = weatherCFrame
 	end
+	Car.update(deltaTime)
 	setRainSound(rainOn and tg("RainSoundToggle"))
 end))
 
@@ -4915,25 +9142,40 @@ function VisualsAPI.Cleanup()
 	end
 	vState.connections = {}
 	applyArcadeFont(false)
-	setHeadless(false)
+	if vState.headlessConn then
+		vState.headlessConn:Disconnect()
+		vState.headlessConn = nil
+	end
+	applyHeadFx(LocalPlayer.Character, true)
 	setGloss(false)
 	setForceField(false)
 	setResStretch(false)
 	setFollowers(false)
+	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
+	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll(VisualsAPI.Accessories.ctx) end
+	if VisualsAPI.KorbloxLegs then VisualsAPI.KorbloxLegs.stop(VisualsAPI.KorbloxLegs.localState) end
 	stopEmote()
+	cleanupSounds()
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	Car.setMode(false)
 	removeShader()
 	destroyRainSound()
 	removeSkybox()
 	stopPeerSync()
 	stopMusic()
-	if startupSong then
-		startupSong:Destroy()
-		startupSong = nil
-	end
+	Intro.stop()
 	haloFolder:Destroy()
 	angelFolder:Destroy()
 	trailFolder:Destroy()
 	weatherFolder:Destroy()
+	landingFolder:Destroy()
+	if Car.state.model then
+		Car.state.model:Destroy()
+	end
+	Car.gui:Destroy()
 	wmGui:Destroy()
 	crossGui:Destroy()
 end
@@ -4942,7 +9184,6 @@ if not visualsOk then
 	warn("[ObsidianVisuals] Visuals failed to initialize: " .. tostring(visualsErr))
 end
 
--- Always show the window right after startup
 Library:Toggle(true)
 
 end
