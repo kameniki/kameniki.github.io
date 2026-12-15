@@ -351,6 +351,8 @@ local LOCALES = {
 		["Generating..."] = "生成中...",
 		["Translating..."] = "翻訳中...",
 		["Story Language"] = "物語の言語",
+		["Translation error"] = "翻訳エラー",
+		["Translation rate limited (429). Wait a bit and try again."] = "翻訳がレート制限されました (429)。少し待ってから再試行してください",
 		["Translation failed. Showing Japanese."] = "翻訳に失敗しました。日本語で表示します",
 		["Done."] = "生成完了",
 		["⏭ Next Track"] = "⏭ 次の曲",
@@ -638,6 +640,8 @@ local LOCALES = {
 		["Generating..."] = "생성 중...",
 		["Translating..."] = "번역 중...",
 		["Story Language"] = "이야기 언어",
+		["Translation error"] = "번역 오류",
+		["Translation rate limited (429). Wait a bit and try again."] = "번역이 제한되었습니다 (429). 잠시 후 다시 시도하세요",
 		["Translation failed. Showing Japanese."] = "번역에 실패했습니다. 일본어로 표시합니다",
 		["Done."] = "생성 완료",
 		["⏭ Next Track"] = "⏭ 다음 곡",
@@ -925,6 +929,8 @@ local LOCALES = {
 		["Generating..."] = "生成中...",
 		["Translating..."] = "翻译中...",
 		["Story Language"] = "故事语言",
+		["Translation error"] = "翻译错误",
+		["Translation rate limited (429). Wait a bit and try again."] = "翻译被限流 (429)，请稍后再试",
 		["Translation failed. Showing Japanese."] = "翻译失败，显示日语原文",
 		["Done."] = "生成完成",
 		["⏭ Next Track"] = "⏭ 下一首",
@@ -1212,6 +1218,8 @@ local LOCALES = {
 		["Generating..."] = "Generando...",
 		["Translating..."] = "Traduciendo...",
 		["Story Language"] = "Idioma de la historia",
+		["Translation error"] = "Error de traducción",
+		["Translation rate limited (429). Wait a bit and try again."] = "Traducción limitada (429). Espera un poco e inténtalo de nuevo",
 		["Translation failed. Showing Japanese."] = "La traducción falló. Mostrando japonés",
 		["Done."] = "Listo",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
@@ -1499,6 +1507,8 @@ local LOCALES = {
 		["Generating..."] = "Gerando...",
 		["Translating..."] = "Traduzindo...",
 		["Story Language"] = "Idioma da história",
+		["Translation error"] = "Erro de tradução",
+		["Translation rate limited (429). Wait a bit and try again."] = "Tradução limitada (429). Aguarde um pouco e tente novamente",
 		["Translation failed. Showing Japanese."] = "A tradução falhou. Mostrando japonês",
 		["Done."] = "Concluído",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
@@ -1786,6 +1796,8 @@ local LOCALES = {
 		["Generating..."] = "Генерация...",
 		["Translating..."] = "Перевод...",
 		["Story Language"] = "Язык истории",
+		["Translation error"] = "Ошибка перевода",
+		["Translation rate limited (429). Wait a bit and try again."] = "Перевод ограничен (429). Подождите немного и попробуйте снова",
 		["Translation failed. Showing Japanese."] = "Перевод не удался. Показан японский текст",
 		["Done."] = "Готово",
 		["⏭ Next Track"] = "⏭ Следующий трек",
@@ -8209,33 +8221,68 @@ local function generate(m, prompt, onText)
 end
 
 
+	local function translateFetch(url)
+		local req = peerHttpRequest()
+		if req then
+			local ok, res = pcall(function()
+				return req({ Url = url, Method = "GET" })
+			end)
+			if not ok then
+				return nil, tostring(res)
+			end
+			if not res then
+				return nil, "no response"
+			end
+			local status = res.StatusCode or res.Status
+			if status and status ~= 200 then
+				return nil, "HTTP " .. tostring(status)
+			end
+			if res.Body then
+				return res.Body, nil
+			end
+			return nil, "empty response"
+		end
+		local ok, body = pcall(function()
+			return game:HttpGet(url)
+		end)
+		if not ok then
+			local errText = tostring(body)
+			local code = string.match(errText, "(%d%d%d)")
+			if code then
+				return nil, "HTTP " .. code
+			end
+			return nil, errText
+		end
+		return body, nil
+	end
+
 	local function translateText(text, targetLang)
 		if not text or text == "" or not targetLang then
-			return text
+			return text, nil
 		end
-		local ok, result = pcall(function()
-			local httpService = game:GetService("HttpService")
-			local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
-				.. targetLang .. "&dt=t&q=" .. httpService:UrlEncode(text)
-			local response = game:HttpGet(url)
-			local decoded = httpService:JSONDecode(response)
-			local parts = {}
-			if type(decoded) == "table" and type(decoded[1]) == "table" then
-				for _, seg in ipairs(decoded[1]) do
-					if type(seg) == "table" and type(seg[1]) == "string" then
-						table.insert(parts, seg[1])
-					end
-				end
-			end
-			if #parts > 0 then
-				return table.concat(parts)
-			end
-			return nil
+		local httpService = game:GetService("HttpService")
+		local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
+			.. targetLang .. "&dt=t&q=" .. httpService:UrlEncode(text)
+		local body, err = translateFetch(url)
+		if not body then
+			return text, err
+		end
+		local ok, decoded = pcall(function()
+			return httpService:JSONDecode(body)
 		end)
-		if ok and result then
-			return result
+		if not ok or type(decoded) ~= "table" or type(decoded[1]) ~= "table" then
+			return text, "bad response"
 		end
-		return text
+		local parts = {}
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and type(seg[1]) == "string" then
+				table.insert(parts, seg[1])
+			end
+		end
+		if #parts > 0 then
+			return table.concat(parts), nil
+		end
+		return text, "empty translation"
 	end
 
 	local function promptNeedsTranslation(prompt)
@@ -8313,34 +8360,34 @@ end
 	end
 
 	local function translatePromptToHiragana(prompt)
-		local ok, result = pcall(function()
-			local httpService = game:GetService("HttpService")
-			local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&dt=rm&q="
-				.. httpService:UrlEncode(prompt)
-			local response = game:HttpGet(url)
-			local decoded = httpService:JSONDecode(response)
-			if type(decoded) == "table" and type(decoded[1]) == "table" then
-				for _, seg in ipairs(decoded[1]) do
-					if type(seg) == "table" and seg[1] == nil and type(seg[3]) == "string" and seg[3] ~= "" then
-						return romajiToHiragana(seg[3])
-					end
-				end
-				local parts = {}
-				for _, seg in ipairs(decoded[1]) do
-					if type(seg) == "table" and type(seg[1]) == "string" then
-						table.insert(parts, seg[1])
-					end
-				end
-				if #parts > 0 then
-					return table.concat(parts)
-				end
-			end
-			return nil
-		end)
-		if ok and result and result ~= "" then
-			return result
+		local httpService = game:GetService("HttpService")
+		local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&dt=rm&q="
+			.. httpService:UrlEncode(prompt)
+		local body, err = translateFetch(url)
+		if not body then
+			return prompt, err
 		end
-		return prompt
+		local ok, decoded = pcall(function()
+			return httpService:JSONDecode(body)
+		end)
+		if not ok or type(decoded) ~= "table" or type(decoded[1]) ~= "table" then
+			return prompt, "bad response"
+		end
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and seg[1] == nil and type(seg[3]) == "string" and seg[3] ~= "" then
+				return romajiToHiragana(seg[3]), nil
+			end
+		end
+		local parts = {}
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and type(seg[1]) == "string" then
+				table.insert(parts, seg[1])
+			end
+		end
+		if #parts > 0 then
+			return table.concat(parts), nil
+		end
+		return prompt, "empty translation"
 	end
 
 	local AIBox = Tabs.Misc:AddRightGroupbox(t("AI Story (Beta)"), "sparkles")
@@ -8383,9 +8430,15 @@ end
 				if prompt == "" then
 					prompt = "むかしむかし、"
 				end
+				local translateError = nil
 				if promptNeedsTranslation(prompt) then
 					setStatus("Translating...")
-					prompt = translatePromptToHiragana(prompt)
+					local translatedPrompt, promptErr = translatePromptToHiragana(prompt)
+					prompt = translatedPrompt
+					if promptErr then
+						translateError = promptErr
+						print("[TinyJA] prompt translation error: " .. tostring(promptErr))
+					end
 				end
 				setStatus("Generating...")
 				local text = generate(TJ.model, prompt, function(partial)
@@ -8404,12 +8457,12 @@ end
 						end
 					end
 				end
-				local translationFailed = false
 				if targetLang ~= "ja" then
 					setStatus("Translating...")
-					local translated = translateText(text, targetLang)
-					if translated == text then
-						translationFailed = true
+					local translated, outputErr = translateText(text, targetLang)
+					if outputErr then
+						translateError = outputErr
+						print("[TinyJA] output translation error: " .. tostring(outputErr))
 					else
 						if TJ.outputLabel then
 							TJ.outputLabel:SetText(translated)
@@ -8417,8 +8470,12 @@ end
 						print("[TinyJA translated] " .. translated)
 					end
 				end
-				if translationFailed then
-					setStatus("Translation failed. Showing Japanese.")
+				if translateError then
+					if string.find(tostring(translateError), "429", 1, true) then
+						setStatus("Translation rate limited (429). Wait a bit and try again.")
+					elseif TJ.statusLabel then
+						TJ.statusLabel:SetText(t("Translation error") .. ": " .. tostring(translateError))
+					end
 				else
 					setStatus("Done.")
 				end
