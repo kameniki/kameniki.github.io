@@ -7834,7 +7834,12 @@ end)
 ----------------------------------------------------------------
 VisualsAPI.TinyJA = { busy = false, model = nil }
 (function()
-
+local WEIGHTS_URL = "https://raw.githubusercontent.com/kameniki/Script-Asset/main/tinyja_weights.b64"
+local EXPECTED_BIN_SIZE = 659544
+local EXPECTED_CHECKSUM = 83418142
+local CACHE_FOLDER = "TinyJA"
+local CACHE_FILE = CACHE_FOLDER .. "/tinyja_weights.b64"
+local VOCAB = "\n、。「」あいうえおかがきぎくぐけげこごさしじすずせぜそぞただちっつてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんガスダトペランー？"
 
 -- ===== 語彙 =====
 local chars = {}
