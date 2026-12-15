@@ -8235,6 +8235,102 @@ end
 		return false
 	end
 
+	local ROMAJI_MAP = { ["kya"] = "きゃ", ["kyu"] = "きゅ", ["kyo"] = "きょ", ["sha"] = "しゃ", ["shu"] = "しゅ", ["sho"] = "しょ", ["cha"] = "ちゃ", ["chu"] = "ちゅ", ["cho"] = "ちょ", ["nya"] = "にゃ", ["nyu"] = "にゅ", ["nyo"] = "にょ", ["hya"] = "ひゃ", ["hyu"] = "ひゅ", ["hyo"] = "ひょ", ["mya"] = "みゃ", ["myu"] = "みゅ", ["myo"] = "みょ", ["rya"] = "りゃ", ["ryu"] = "りゅ", ["ryo"] = "りょ", ["gya"] = "ぎゃ", ["gyu"] = "ぎゅ", ["gyo"] = "ぎょ", ["ja"] = "じゃ", ["ju"] = "じゅ", ["jo"] = "じょ", ["jya"] = "じゃ", ["jyu"] = "じゅ", ["jyo"] = "じょ", ["bya"] = "びゃ", ["byu"] = "びゅ", ["byo"] = "びょ", ["pya"] = "ぴゃ", ["pyu"] = "ぴゅ", ["pyo"] = "ぴょ", ["shi"] = "し", ["chi"] = "ち", ["tsu"] = "つ", ["ka"] = "か", ["ki"] = "き", ["ku"] = "く", ["ke"] = "け", ["ko"] = "こ", ["sa"] = "さ", ["su"] = "す", ["se"] = "せ", ["so"] = "そ", ["ta"] = "た", ["te"] = "て", ["to"] = "と", ["ti"] = "ち", ["tu"] = "つ", ["na"] = "な", ["ni"] = "に", ["nu"] = "ぬ", ["ne"] = "ね", ["no"] = "の", ["ha"] = "は", ["hi"] = "ひ", ["fu"] = "ふ", ["hu"] = "ふ", ["he"] = "へ", ["ho"] = "ほ", ["ma"] = "ま", ["mi"] = "み", ["mu"] = "む", ["me"] = "め", ["mo"] = "も", ["ya"] = "や", ["yu"] = "ゆ", ["yo"] = "よ", ["ra"] = "ら", ["ri"] = "り", ["ru"] = "る", ["re"] = "れ", ["ro"] = "ろ", ["wa"] = "わ", ["wi"] = "うぃ", ["we"] = "うぇ", ["wo"] = "を", ["ga"] = "が", ["gi"] = "ぎ", ["gu"] = "ぐ", ["ge"] = "げ", ["go"] = "ご", ["za"] = "ざ", ["ji"] = "じ", ["zu"] = "ず", ["ze"] = "ぜ", ["zo"] = "ぞ", ["di"] = "ぢ", ["du"] = "づ", ["da"] = "だ", ["de"] = "で", ["do"] = "ど", ["ba"] = "ば", ["bi"] = "び", ["bu"] = "ぶ", ["be"] = "べ", ["bo"] = "ぼ", ["pa"] = "ぱ", ["pi"] = "ぴ", ["pu"] = "ぷ", ["pe"] = "ぺ", ["po"] = "ぽ", ["fa"] = "ふぁ", ["fi"] = "ふぃ", ["fe"] = "ふぇ", ["fo"] = "ふぉ", ["a"] = "あ", ["i"] = "い", ["u"] = "う", ["e"] = "え", ["o"] = "お" }
+
+	local function romajiToHiragana(text)
+		local s = string.lower(text)
+		s = string.gsub(s, "'", "")
+		s = string.gsub(s, "ā", "aa")
+		s = string.gsub(s, "ī", "ii")
+		s = string.gsub(s, "ū", "uu")
+		s = string.gsub(s, "ē", "ee")
+		s = string.gsub(s, "ō", "ou")
+		local words = {}
+		for word in string.gmatch(s, "%S+") do
+			if word == "wa" then
+				word = "ha"
+			elseif word == "e" then
+				word = "he"
+			elseif word == "o" then
+				word = "wo"
+			end
+			table.insert(words, word)
+		end
+		s = table.concat(words, " ")
+		local out = {}
+		local i = 1
+		while i <= #s do
+			local c = string.sub(s, i, i)
+			if c == "," then
+				table.insert(out, "、")
+				i += 1
+			elseif c == "." then
+				table.insert(out, "。")
+				i += 1
+			elseif c == "?" then
+				table.insert(out, "？")
+				i += 1
+			elseif c == " " then
+				i += 1
+			elseif string.sub(s, i, i + 2) == "tch" then
+				table.insert(out, "っ")
+				i += 1
+			elseif string.sub(s, i + 1, i + 1) == c and not string.find("aiueon", c, 1, true) then
+				table.insert(out, "っ")
+				i += 1
+			else
+				local matched = false
+				for len = 3, 1, -1 do
+					local sub = string.sub(s, i, i + len - 1)
+					if ROMAJI_MAP[sub] then
+						table.insert(out, ROMAJI_MAP[sub])
+						i += len
+						matched = true
+						break
+					end
+				end
+				if not matched then
+					if c == "n" then
+						table.insert(out, "ん")
+					end
+					i += 1
+				end
+			end
+		end
+		return table.concat(out)
+	end
+
+	local function translatePromptToHiragana(prompt)
+		local ok, result = pcall(function()
+			local httpService = game:GetService("HttpService")
+			local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&dt=rm&q="
+				.. httpService:UrlEncode(prompt)
+			local response = game:HttpGet(url)
+			local decoded = httpService:JSONDecode(response)
+			if type(decoded) == "table" and type(decoded[1]) == "table" then
+				for _, seg in ipairs(decoded[1]) do
+					if type(seg) == "table" and seg[1] == nil and type(seg[3]) == "string" and seg[3] ~= "" then
+						return romajiToHiragana(seg[3])
+					end
+				end
+				local parts = {}
+				for _, seg in ipairs(decoded[1]) do
+					if type(seg) == "table" and type(seg[1]) == "string" then
+						table.insert(parts, seg[1])
+					end
+				end
+				if #parts > 0 then
+					return table.concat(parts)
+				end
+			end
+			return nil
+		end)
+		if ok and result and result ~= "" then
+			return result
+		end
+		return prompt
+	end
+
 	local AIBox = Tabs.Misc:AddRightGroupbox(t("AI Story (Beta)"), "sparkles")
 	AIBox:AddLabel(t("A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."), true)
 	AIBox:AddInput("AIStoryPrompt", {
@@ -8272,7 +8368,7 @@ end
 				end
 				if promptNeedsTranslation(prompt) then
 					setStatus("Translating...")
-					prompt = translateText(prompt, "ja")
+					prompt = translatePromptToHiragana(prompt)
 				end
 				setStatus("Generating...")
 				local text = generate(TJ.model, prompt, function(partial)
