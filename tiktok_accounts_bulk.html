@@ -1,0 +1,3101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>TikTokアカウント一覧</title>
+<style>
+:root { color-scheme:dark;--bg:#101014;--panel:#1b1b22;--muted:#a1a1ad;--line:#30303a;--accent:#fe2c55 }
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:#f7f7fa;font:15px/1.55 system-ui,-apple-system,sans-serif}
+main {width:min(100% - 28px,900px);margin:28px auto 60px}
+h1 {font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+.sub,.note {color:var(--muted)}
+.toolbar {position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(var(--bg) 85%,transparent)}
+input {width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);color:inherit;font:inherit}
+button {margin-top:10px;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font:inherit;font-weight:650;cursor:pointer}
+button:disabled {opacity:.55;cursor:wait}
+.count {color:var(--muted);font-size:13px;margin:8px 2px}
+.list {display:grid;gap:10px}
+.card {display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.avatar {width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#30303a;font-size:23px;overflow:hidden}
+.avatar img {width:100%;height:100%;object-fit:cover}
+.info {min-width:0}
+.display {font-weight:700;overflow-wrap:anywhere}
+.handle {color:#b8b8c4;font-size:13px;text-decoration:none;overflow-wrap:anywhere}
+.status {color:var(--muted);font-size:12px}
+.open {background:#30303a;color:white;text-decoration:none;border-radius:9px;padding:8px 10px;font-size:12px;white-space:nowrap}
+.embed {grid-column:1/-1;overflow:hidden}
+.embed blockquote {margin:0 auto!important}
+[hidden] {display:none!important}
+@media(max-width:520px) {.card {grid-template-columns:42px minmax(0,1fr)}.avatar {width:42px;height:42px}.open {grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+<h1>TikTokアカウント一覧</h1>
+<p class="sub">全アカウントのプロフィール埋め込みをまとめて読み込みます。</p>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="ユーザー名・表示名で検索…" autocomplete="off">
+  <button id="loadAll" type="button">全301件を一括読み込み</button>
+  <div class="count" id="count">全301件・未読み込み</div>
+</div>
+<section class="list" id="list">
+    <article class="card" data-user="samtwt">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@samtwt" target="_blank" rel="noopener noreferrer">@samtwt</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@samtwt" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kyouya41700000">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kyouya41700000" target="_blank" rel="noopener noreferrer">@kyouya41700000</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kyouya41700000" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kama67ka">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kama67ka" target="_blank" rel="noopener noreferrer">@kama67ka</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kama67ka" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="swish.winontop">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@swish.winontop" target="_blank" rel="noopener noreferrer">@swish.winontop</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@swish.winontop" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="unko11444551452">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@unko11444551452" target="_blank" rel="noopener noreferrer">@unko11444551452</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@unko11444551452" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="poophub10">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@poophub10" target="_blank" rel="noopener noreferrer">@poophub10</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@poophub10" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user2266759285626">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user2266759285626" target="_blank" rel="noopener noreferrer">@user2266759285626</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user2266759285626" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kanuresine">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kanuresine" target="_blank" rel="noopener noreferrer">@kanuresine</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kanuresine" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="a_neko_noob">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@a_neko_noob" target="_blank" rel="noopener noreferrer">@a_neko_noob</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@a_neko_noob" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="zuttouramu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@zuttouramu" target="_blank" rel="noopener noreferrer">@zuttouramu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@zuttouramu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="_poop._.poop">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@_poop._.poop" target="_blank" rel="noopener noreferrer">@_poop._.poop</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@_poop._.poop" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="haruhi_y3">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@haruhi_y3" target="_blank" rel="noopener noreferrer">@haruhi_y3</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@haruhi_y3" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="karage236568">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@karage236568" target="_blank" rel="noopener noreferrer">@karage236568</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@karage236568" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="togepiidayooo">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@togepiidayooo" target="_blank" rel="noopener noreferrer">@togepiidayooo</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@togepiidayooo" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="egusugidaro">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@egusugidaro" target="_blank" rel="noopener noreferrer">@egusugidaro</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@egusugidaro" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="coconut.hook">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@coconut.hook" target="_blank" rel="noopener noreferrer">@coconut.hook</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@coconut.hook" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="i_love_yuzupi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@i_love_yuzupi" target="_blank" rel="noopener noreferrer">@i_love_yuzupi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@i_love_yuzupi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kyouya4170sabu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kyouya4170sabu" target="_blank" rel="noopener noreferrer">@kyouya4170sabu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kyouya4170sabu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="psu_chan">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@psu_chan" target="_blank" rel="noopener noreferrer">@psu_chan</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@psu_chan" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ex_tanakakataoya">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ex_tanakakataoya" target="_blank" rel="noopener noreferrer">@ex_tanakakataoya</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ex_tanakakataoya" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="bananatteoisiiyone4649">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@bananatteoisiiyone4649" target="_blank" rel="noopener noreferrer">@bananatteoisiiyone4649</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@bananatteoisiiyone4649" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="pam._edit">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@pam._edit" target="_blank" rel="noopener noreferrer">@pam._edit</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@pam._edit" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yoshioza2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yoshioza2" target="_blank" rel="noopener noreferrer">@yoshioza2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yoshioza2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ftap_kakukaku250">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ftap_kakukaku250" target="_blank" rel="noopener noreferrer">@ftap_kakukaku250</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ftap_kakukaku250" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="a.s_brreeekhvh">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@a.s_brreeekhvh" target="_blank" rel="noopener noreferrer">@a.s_brreeekhvh</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@a.s_brreeekhvh" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="eternaly87">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@eternaly87" target="_blank" rel="noopener noreferrer">@eternaly87</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@eternaly87" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tintin_fmly">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tintin_fmly" target="_blank" rel="noopener noreferrer">@tintin_fmly</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tintin_fmly" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="s4491700">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@s4491700" target="_blank" rel="noopener noreferrer">@s4491700</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@s4491700" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="dmas1111">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@dmas1111" target="_blank" rel="noopener noreferrer">@dmas1111</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@dmas1111" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="vvvx657">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@vvvx657" target="_blank" rel="noopener noreferrer">@vvvx657</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@vvvx657" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="cimi_woo">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@cimi_woo" target="_blank" rel="noopener noreferrer">@cimi_woo</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@cimi_woo" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sakun39391">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sakun39391" target="_blank" rel="noopener noreferrer">@sakun39391</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sakun39391" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yui_1866">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yui_1866" target="_blank" rel="noopener noreferrer">@yui_1866</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yui_1866" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="w8d51">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@w8d51" target="_blank" rel="noopener noreferrer">@w8d51</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@w8d51" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="foxko2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@foxko2" target="_blank" rel="noopener noreferrer">@foxko2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@foxko2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="usudud764">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@usudud764" target="_blank" rel="noopener noreferrer">@usudud764</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@usudud764" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user44350448662861">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user44350448662861" target="_blank" rel="noopener noreferrer">@user44350448662861</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user44350448662861" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="pancakefujita">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@pancakefujita" target="_blank" rel="noopener noreferrer">@pancakefujita</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@pancakefujita" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="w_wy67">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@w_wy67" target="_blank" rel="noopener noreferrer">@w_wy67</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@w_wy67" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user357569211">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user357569211" target="_blank" rel="noopener noreferrer">@user357569211</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user357569211" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="susikunn6">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@susikunn6" target="_blank" rel="noopener noreferrer">@susikunn6</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@susikunn6" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="okotyamatiko.okot">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@okotyamatiko.okot" target="_blank" rel="noopener noreferrer">@okotyamatiko.okot</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@okotyamatiko.okot" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yokaiv6.2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yokaiv6.2" target="_blank" rel="noopener noreferrer">@yokaiv6.2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yokaiv6.2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="shadowgrz_rimu1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@shadowgrz_rimu1" target="_blank" rel="noopener noreferrer">@shadowgrz_rimu1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@shadowgrz_rimu1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="karasu_kobo_admin">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@karasu_kobo_admin" target="_blank" rel="noopener noreferrer">@karasu_kobo_admin</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@karasu_kobo_admin" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="7_rollq">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@7_rollq" target="_blank" rel="noopener noreferrer">@7_rollq</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@7_rollq" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="pros._126hg">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@pros._126hg" target="_blank" rel="noopener noreferrer">@pros._126hg</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@pros._126hg" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user4225445378882">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user4225445378882" target="_blank" rel="noopener noreferrer">@user4225445378882</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user4225445378882" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="i551664">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@i551664" target="_blank" rel="noopener noreferrer">@i551664</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@i551664" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="senbei170">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@senbei170" target="_blank" rel="noopener noreferrer">@senbei170</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@senbei170" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="maxy.win">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@maxy.win" target="_blank" rel="noopener noreferrer">@maxy.win</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@maxy.win" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="hub13538">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@hub13538" target="_blank" rel="noopener noreferrer">@hub13538</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@hub13538" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="money_6165">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@money_6165" target="_blank" rel="noopener noreferrer">@money_6165</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@money_6165" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="dabuchi_azarabo">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@dabuchi_azarabo" target="_blank" rel="noopener noreferrer">@dabuchi_azarabo</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@dabuchi_azarabo" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ch14193">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ch14193" target="_blank" rel="noopener noreferrer">@ch14193</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ch14193" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ughfd13">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ughfd13" target="_blank" rel="noopener noreferrer">@ughfd13</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ughfd13" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="urika115">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@urika115" target="_blank" rel="noopener noreferrer">@urika115</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@urika115" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="thecheetaharoundthere">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@thecheetaharoundthere" target="_blank" rel="noopener noreferrer">@thecheetaharoundthere</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@thecheetaharoundthere" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="masu_474desu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@masu_474desu" target="_blank" rel="noopener noreferrer">@masu_474desu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@masu_474desu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user602954960374">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user602954960374" target="_blank" rel="noopener noreferrer">@user602954960374</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user602954960374" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="raruji1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@raruji1" target="_blank" rel="noopener noreferrer">@raruji1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@raruji1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="lumi_ai_studio">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@lumi_ai_studio" target="_blank" rel="noopener noreferrer">@lumi_ai_studio</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@lumi_ai_studio" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="uni_evade">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@uni_evade" target="_blank" rel="noopener noreferrer">@uni_evade</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@uni_evade" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="httpsdiscordggdcus">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@httpsdiscordggdcus" target="_blank" rel="noopener noreferrer">@httpsdiscordggdcus</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@httpsdiscordggdcus" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="riadayo17">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@riadayo17" target="_blank" rel="noopener noreferrer">@riadayo17</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@riadayo17" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="seradayo7">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@seradayo7" target="_blank" rel="noopener noreferrer">@seradayo7</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@seradayo7" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user3027818133451">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user3027818133451" target="_blank" rel="noopener noreferrer">@user3027818133451</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user3027818133451" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="itigoame143">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@itigoame143" target="_blank" rel="noopener noreferrer">@itigoame143</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@itigoame143" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="xnkqi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@xnkqi" target="_blank" rel="noopener noreferrer">@xnkqi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@xnkqi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="mjajmeajgkt">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@mjajmeajgkt" target="_blank" rel="noopener noreferrer">@mjajmeajgkt</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@mjajmeajgkt" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tinanago0000">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tinanago0000" target="_blank" rel="noopener noreferrer">@tinanago0000</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tinanago0000" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="enaaadam2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@enaaadam2" target="_blank" rel="noopener noreferrer">@enaaadam2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@enaaadam2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="burakkumakusabu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@burakkumakusabu" target="_blank" rel="noopener noreferrer">@burakkumakusabu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@burakkumakusabu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="jpn652">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@jpn652" target="_blank" rel="noopener noreferrer">@jpn652</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@jpn652" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="miki_sp23">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@miki_sp23" target="_blank" rel="noopener noreferrer">@miki_sp23</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@miki_sp23" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kk24689575">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kk24689575" target="_blank" rel="noopener noreferrer">@kk24689575</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kk24689575" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="8xqom">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@8xqom" target="_blank" rel="noopener noreferrer">@8xqom</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@8xqom" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nekosuke.lol">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nekosuke.lol" target="_blank" rel="noopener noreferrer">@nekosuke.lol</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nekosuke.lol" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="oregatop_1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@oregatop_1" target="_blank" rel="noopener noreferrer">@oregatop_1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@oregatop_1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ericaraniego">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ericaraniego" target="_blank" rel="noopener noreferrer">@ericaraniego</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ericaraniego" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kaaaaaaaaaarafuru">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kaaaaaaaaaarafuru" target="_blank" rel="noopener noreferrer">@kaaaaaaaaaarafuru</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kaaaaaaaaaarafuru" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nyakunbokumetu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nyakunbokumetu" target="_blank" rel="noopener noreferrer">@nyakunbokumetu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nyakunbokumetu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tok1mar">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tok1mar" target="_blank" rel="noopener noreferrer">@tok1mar</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tok1mar" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="untiburiobantyou">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@untiburiobantyou" target="_blank" rel="noopener noreferrer">@untiburiobantyou</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@untiburiobantyou" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kurosuke_zinnsei">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kurosuke_zinnsei" target="_blank" rel="noopener noreferrer">@kurosuke_zinnsei</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kurosuke_zinnsei" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="chizousonshi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@chizousonshi" target="_blank" rel="noopener noreferrer">@chizousonshi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@chizousonshi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="owarinonaisyumi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@owarinonaisyumi" target="_blank" rel="noopener noreferrer">@owarinonaisyumi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@owarinonaisyumi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="eisaiharamasuko1923">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@eisaiharamasuko1923" target="_blank" rel="noopener noreferrer">@eisaiharamasuko1923</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@eisaiharamasuko1923" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="koiwypher">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@koiwypher" target="_blank" rel="noopener noreferrer">@koiwypher</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@koiwypher" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sora04779">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sora04779" target="_blank" rel="noopener noreferrer">@sora04779</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sora04779" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user5302597215126">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user5302597215126" target="_blank" rel="noopener noreferrer">@user5302597215126</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user5302597215126" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="warzsober">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@warzsober" target="_blank" rel="noopener noreferrer">@warzsober</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@warzsober" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="chuukuru">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@chuukuru" target="_blank" rel="noopener noreferrer">@chuukuru</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@chuukuru" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user8872969676266">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user8872969676266" target="_blank" rel="noopener noreferrer">@user8872969676266</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user8872969676266" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="_monalisa_anaru">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@_monalisa_anaru" target="_blank" rel="noopener noreferrer">@_monalisa_anaru</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@_monalisa_anaru" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tdkrkoj_roblox">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tdkrkoj_roblox" target="_blank" rel="noopener noreferrer">@tdkrkoj_roblox</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tdkrkoj_roblox" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nyanyamissile">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nyanyamissile" target="_blank" rel="noopener noreferrer">@nyanyamissile</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nyanyamissile" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user8485472501818">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user8485472501818" target="_blank" rel="noopener noreferrer">@user8485472501818</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user8485472501818" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nyanya2888">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nyanya2888" target="_blank" rel="noopener noreferrer">@nyanya2888</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nyanya2888" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ekekekdkdjfjfjd">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ekekekdkdjfjfjd" target="_blank" rel="noopener noreferrer">@ekekekdkdjfjfjd</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ekekekdkdjfjfjd" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="keimatwv4hm">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@keimatwv4hm" target="_blank" rel="noopener noreferrer">@keimatwv4hm</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@keimatwv4hm" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user3588126879659">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user3588126879659" target="_blank" rel="noopener noreferrer">@user3588126879659</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user3588126879659" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nakashimanagisa">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nakashimanagisa" target="_blank" rel="noopener noreferrer">@nakashimanagisa</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nakashimanagisa" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="iksuwu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@iksuwu" target="_blank" rel="noopener noreferrer">@iksuwu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@iksuwu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="uouoimosuke">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@uouoimosuke" target="_blank" rel="noopener noreferrer">@uouoimosuke</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@uouoimosuke" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kiyosama810">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kiyosama810" target="_blank" rel="noopener noreferrer">@kiyosama810</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kiyosama810" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ikuiku45403">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ikuiku45403" target="_blank" rel="noopener noreferrer">@ikuiku45403</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ikuiku45403" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="cockatieltiktok123">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@cockatieltiktok123" target="_blank" rel="noopener noreferrer">@cockatieltiktok123</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@cockatieltiktok123" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="editorfemboy_zn6e_0w0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@editorfemboy_zn6e_0w0" target="_blank" rel="noopener noreferrer">@editorfemboy_zn6e_0w0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@editorfemboy_zn6e_0w0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="l0vq_01">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@l0vq_01" target="_blank" rel="noopener noreferrer">@l0vq_01</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@l0vq_01" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yuzamaigot">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yuzamaigot" target="_blank" rel="noopener noreferrer">@yuzamaigot</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yuzamaigot" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tatatatat072119">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tatatatat072119" target="_blank" rel="noopener noreferrer">@tatatatat072119</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tatatatat072119" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="dorav6.3">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@dorav6.3" target="_blank" rel="noopener noreferrer">@dorav6.3</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@dorav6.3" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user6974151263800">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user6974151263800" target="_blank" rel="noopener noreferrer">@user6974151263800</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user6974151263800" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="zakotinko45450721">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@zakotinko45450721" target="_blank" rel="noopener noreferrer">@zakotinko45450721</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@zakotinko45450721" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nelig_fling">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nelig_fling" target="_blank" rel="noopener noreferrer">@nelig_fling</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nelig_fling" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="qiaoke_choco">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@qiaoke_choco" target="_blank" rel="noopener noreferrer">@qiaoke_choco</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@qiaoke_choco" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yu4_61">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yu4_61" target="_blank" rel="noopener noreferrer">@yu4_61</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yu4_61" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rinapupp70h">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rinapupp70h" target="_blank" rel="noopener noreferrer">@rinapupp70h</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rinapupp70h" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="maiknozuuuuuuu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@maiknozuuuuuuu" target="_blank" rel="noopener noreferrer">@maiknozuuuuuuu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@maiknozuuuuuuu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="r5122319">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@r5122319" target="_blank" rel="noopener noreferrer">@r5122319</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@r5122319" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ishiibrbuvk">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ishiibrbuvk" target="_blank" rel="noopener noreferrer">@ishiibrbuvk</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ishiibrbuvk" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="haru33rrrr">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@haru33rrrr" target="_blank" rel="noopener noreferrer">@haru33rrrr</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@haru33rrrr" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="elliot_pizza_007">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@elliot_pizza_007" target="_blank" rel="noopener noreferrer">@elliot_pizza_007</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@elliot_pizza_007" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="itsveryhot0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@itsveryhot0" target="_blank" rel="noopener noreferrer">@itsveryhot0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@itsveryhot0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="damn288996">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@damn288996" target="_blank" rel="noopener noreferrer">@damn288996</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@damn288996" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="satsumaballuheuhe">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@satsumaballuheuhe" target="_blank" rel="noopener noreferrer">@satsumaballuheuhe</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@satsumaballuheuhe" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ftapnonmhubv1.0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ftapnonmhubv1.0" target="_blank" rel="noopener noreferrer">@ftapnonmhubv1.0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ftapnonmhubv1.0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ebi.on.top">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ebi.on.top" target="_blank" rel="noopener noreferrer">@ebi.on.top</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ebi.on.top" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="teamcoolkid626">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@teamcoolkid626" target="_blank" rel="noopener noreferrer">@teamcoolkid626</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@teamcoolkid626" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="pofbbyxwqnf">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@pofbbyxwqnf" target="_blank" rel="noopener noreferrer">@pofbbyxwqnf</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@pofbbyxwqnf" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user=".sixseven.67_sixseven.67">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@.sixseven.67_sixseven.67" target="_blank" rel="noopener noreferrer">@.sixseven.67_sixseven.67</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@.sixseven.67_sixseven.67" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="s_i_x.s.e.v.e.n">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@s_i_x.s.e.v.e.n" target="_blank" rel="noopener noreferrer">@s_i_x.s.e.v.e.n</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@s_i_x.s.e.v.e.n" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="hamigaki_ko67">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@hamigaki_ko67" target="_blank" rel="noopener noreferrer">@hamigaki_ko67</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@hamigaki_ko67" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rui.gg38">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rui.gg38" target="_blank" rel="noopener noreferrer">@rui.gg38</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rui.gg38" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user1849177672277">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user1849177672277" target="_blank" rel="noopener noreferrer">@user1849177672277</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user1849177672277" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="siesx0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@siesx0" target="_blank" rel="noopener noreferrer">@siesx0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@siesx0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user2477159978078">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user2477159978078" target="_blank" rel="noopener noreferrer">@user2477159978078</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user2477159978078" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="myutojkrcv8">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@myutojkrcv8" target="_blank" rel="noopener noreferrer">@myutojkrcv8</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@myutojkrcv8" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="fluex_jus">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@fluex_jus" target="_blank" rel="noopener noreferrer">@fluex_jus</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@fluex_jus" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kamemaru1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kamemaru1" target="_blank" rel="noopener noreferrer">@kamemaru1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kamemaru1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kyouya4170">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kyouya4170" target="_blank" rel="noopener noreferrer">@kyouya4170</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kyouya4170" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yokaiv6">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yokaiv6" target="_blank" rel="noopener noreferrer">@yokaiv6</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yokaiv6" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kolax264">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kolax264" target="_blank" rel="noopener noreferrer">@kolax264</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kolax264" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="chanchannochankl1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@chanchannochankl1" target="_blank" rel="noopener noreferrer">@chanchannochankl1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@chanchannochankl1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="gaizi52">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@gaizi52" target="_blank" rel="noopener noreferrer">@gaizi52</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@gaizi52" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="muni_1011">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@muni_1011" target="_blank" rel="noopener noreferrer">@muni_1011</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@muni_1011" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="cp_bara">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@cp_bara" target="_blank" rel="noopener noreferrer">@cp_bara</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@cp_bara" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="starterplayerscripts">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@starterplayerscripts" target="_blank" rel="noopener noreferrer">@starterplayerscripts</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@starterplayerscripts" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yuz_uwu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yuz_uwu" target="_blank" rel="noopener noreferrer">@yuz_uwu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yuz_uwu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="poosopmp">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@poosopmp" target="_blank" rel="noopener noreferrer">@poosopmp</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@poosopmp" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="barpyartz">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@barpyartz" target="_blank" rel="noopener noreferrer">@barpyartz</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@barpyartz" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user3296106291804">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user3296106291804" target="_blank" rel="noopener noreferrer">@user3296106291804</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user3296106291804" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user3623399395699">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user3623399395699" target="_blank" rel="noopener noreferrer">@user3623399395699</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user3623399395699" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="dadadadadadadadada4">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@dadadadadadadadada4" target="_blank" rel="noopener noreferrer">@dadadadadadadadada4</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@dadadadadadadadada4" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="co_co955">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@co_co955" target="_blank" rel="noopener noreferrer">@co_co955</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@co_co955" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="campus.03">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@campus.03" target="_blank" rel="noopener noreferrer">@campus.03</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@campus.03" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rurunyan_sabu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rurunyan_sabu" target="_blank" rel="noopener noreferrer">@rurunyan_sabu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rurunyan_sabu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rusk_09">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rusk_09" target="_blank" rel="noopener noreferrer">@rusk_09</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rusk_09" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yomikomityuu25">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yomikomityuu25" target="_blank" rel="noopener noreferrer">@yomikomityuu25</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yomikomityuu25" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="planer862">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@planer862" target="_blank" rel="noopener noreferrer">@planer862</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@planer862" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="userggdjk63ypx">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@userggdjk63ypx" target="_blank" rel="noopener noreferrer">@userggdjk63ypx</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@userggdjk63ypx" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="2018thqd8cs">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@2018thqd8cs" target="_blank" rel="noopener noreferrer">@2018thqd8cs</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@2018thqd8cs" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="shinepenis">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@shinepenis" target="_blank" rel="noopener noreferrer">@shinepenis</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@shinepenis" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="saki50417">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@saki50417" target="_blank" rel="noopener noreferrer">@saki50417</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@saki50417" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="eri88009">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@eri88009" target="_blank" rel="noopener noreferrer">@eri88009</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@eri88009" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yuuuzuuupppiiiiii">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yuuuzuuupppiiiiii" target="_blank" rel="noopener noreferrer">@yuuuzuuupppiiiiii</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yuuuzuuupppiiiiii" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user7630627734062">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user7630627734062" target="_blank" rel="noopener noreferrer">@user7630627734062</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user7630627734062" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sora.win1">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sora.win1" target="_blank" rel="noopener noreferrer">@sora.win1</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sora.win1" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="_._2483">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@_._2483" target="_blank" rel="noopener noreferrer">@_._2483</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@_._2483" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nehakawaii0.404">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nehakawaii0.404" target="_blank" rel="noopener noreferrer">@nehakawaii0.404</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nehakawaii0.404" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="unkosaikou">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@unkosaikou" target="_blank" rel="noopener noreferrer">@unkosaikou</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@unkosaikou" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sasimlfs606">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sasimlfs606" target="_blank" rel="noopener noreferrer">@sasimlfs606</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sasimlfs606" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="tlpgjm">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@tlpgjm" target="_blank" rel="noopener noreferrer">@tlpgjm</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@tlpgjm" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ultimatelarp8000">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ultimatelarp8000" target="_blank" rel="noopener noreferrer">@ultimatelarp8000</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ultimatelarp8000" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sh33153sinaka">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sh33153sinaka" target="_blank" rel="noopener noreferrer">@sh33153sinaka</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sh33153sinaka" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="revald.lol">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@revald.lol" target="_blank" rel="noopener noreferrer">@revald.lol</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@revald.lol" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="niue57">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@niue57" target="_blank" rel="noopener noreferrer">@niue57</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@niue57" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="one_tan">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@one_tan" target="_blank" rel="noopener noreferrer">@one_tan</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@one_tan" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ieheudi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ieheudi" target="_blank" rel="noopener noreferrer">@ieheudi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ieheudi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="wahokamone">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@wahokamone" target="_blank" rel="noopener noreferrer">@wahokamone</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@wahokamone" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="takeshi2942">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@takeshi2942" target="_blank" rel="noopener noreferrer">@takeshi2942</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@takeshi2942" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ryuuhakudayo">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ryuuhakudayo" target="_blank" rel="noopener noreferrer">@ryuuhakudayo</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ryuuhakudayo" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kaisetuexploiter">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kaisetuexploiter" target="_blank" rel="noopener noreferrer">@kaisetuexploiter</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kaisetuexploiter" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="leilababi299">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@leilababi299" target="_blank" rel="noopener noreferrer">@leilababi299</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@leilababi299" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="racksvel">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@racksvel" target="_blank" rel="noopener noreferrer">@racksvel</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@racksvel" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rendayo1119">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rendayo1119" target="_blank" rel="noopener noreferrer">@rendayo1119</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rendayo1119" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="noob00239">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@noob00239" target="_blank" rel="noopener noreferrer">@noob00239</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@noob00239" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="campus.022">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@campus.022" target="_blank" rel="noopener noreferrer">@campus.022</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@campus.022" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="delta2737">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@delta2737" target="_blank" rel="noopener noreferrer">@delta2737</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@delta2737" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="k.k.k.k.k710warabiuk_260">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@k.k.k.k.k710warabiuk_260" target="_blank" rel="noopener noreferrer">@k.k.k.k.k710warabiuk_260</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@k.k.k.k.k710warabiuk_260" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="appleuser69248653">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@appleuser69248653" target="_blank" rel="noopener noreferrer">@appleuser69248653</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@appleuser69248653" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="chickenchicken2008">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@chickenchicken2008" target="_blank" rel="noopener noreferrer">@chickenchicken2008</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@chickenchicken2008" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kyoto_120">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kyoto_120" target="_blank" rel="noopener noreferrer">@kyoto_120</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kyoto_120" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="hakari_sub">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@hakari_sub" target="_blank" rel="noopener noreferrer">@hakari_sub</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@hakari_sub" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ban98409">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ban98409" target="_blank" rel="noopener noreferrer">@ban98409</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ban98409" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="coolkid92313">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@coolkid92313" target="_blank" rel="noopener noreferrer">@coolkid92313</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@coolkid92313" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sioensan">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sioensan" target="_blank" rel="noopener noreferrer">@sioensan</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sioensan" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="rasutoma_jp_nitijou">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@rasutoma_jp_nitijou" target="_blank" rel="noopener noreferrer">@rasutoma_jp_nitijou</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@rasutoma_jp_nitijou" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="chill.hub61">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@chill.hub61" target="_blank" rel="noopener noreferrer">@chill.hub61</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@chill.hub61" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="hub55407">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@hub55407" target="_blank" rel="noopener noreferrer">@hub55407</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@hub55407" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sasaki5454jp">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sasaki5454jp" target="_blank" rel="noopener noreferrer">@sasaki5454jp</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sasaki5454jp" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="campus.00">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@campus.00" target="_blank" rel="noopener noreferrer">@campus.00</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@campus.00" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="brlsili">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@brlsili" target="_blank" rel="noopener noreferrer">@brlsili</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@brlsili" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="l_px35">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@l_px35" target="_blank" rel="noopener noreferrer">@l_px35</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@l_px35" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="lxo._t4">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@lxo._t4" target="_blank" rel="noopener noreferrer">@lxo._t4</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@lxo._t4" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="bbaaaa113">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@bbaaaa113" target="_blank" rel="noopener noreferrer">@bbaaaa113</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@bbaaaa113" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="novaboku">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@novaboku" target="_blank" rel="noopener noreferrer">@novaboku</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@novaboku" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user6175953361977">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user6175953361977" target="_blank" rel="noopener noreferrer">@user6175953361977</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user6175953361977" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="www.tiktok.com.samsungs5">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@www.tiktok.com.samsungs5" target="_blank" rel="noopener noreferrer">@www.tiktok.com.samsungs5</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@www.tiktok.com.samsungs5" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="erjof8xdhx5rpi4jmypc57bm">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@erjof8xdhx5rpi4jmypc57bm" target="_blank" rel="noopener noreferrer">@erjof8xdhx5rpi4jmypc57bm</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@erjof8xdhx5rpi4jmypc57bm" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="brbrpamapi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@brbrpamapi" target="_blank" rel="noopener noreferrer">@brbrpamapi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@brbrpamapi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="exploiterkaisetsu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@exploiterkaisetsu" target="_blank" rel="noopener noreferrer">@exploiterkaisetsu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@exploiterkaisetsu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user9107959260982">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user9107959260982" target="_blank" rel="noopener noreferrer">@user9107959260982</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user9107959260982" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="cheriyu.kemofu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@cheriyu.kemofu" target="_blank" rel="noopener noreferrer">@cheriyu.kemofu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@cheriyu.kemofu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kanekure0803">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kanekure0803" target="_blank" rel="noopener noreferrer">@kanekure0803</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kanekure0803" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="noobnoobkawaii">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@noobnoobkawaii" target="_blank" rel="noopener noreferrer">@noobnoobkawaii</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@noobnoobkawaii" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user2963014361902">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user2963014361902" target="_blank" rel="noopener noreferrer">@user2963014361902</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user2963014361902" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="adam84218">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@adam84218" target="_blank" rel="noopener noreferrer">@adam84218</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@adam84218" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="anozino6">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@anozino6" target="_blank" rel="noopener noreferrer">@anozino6</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@anozino6" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ktts_dayon">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ktts_dayon" target="_blank" rel="noopener noreferrer">@ktts_dayon</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ktts_dayon" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sonetu117">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sonetu117" target="_blank" rel="noopener noreferrer">@sonetu117</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sonetu117" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yudayasaikyou">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yudayasaikyou" target="_blank" rel="noopener noreferrer">@yudayasaikyou</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yudayasaikyou" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kamyi13">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kamyi13" target="_blank" rel="noopener noreferrer">@kamyi13</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kamyi13" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="mamimumemo2137">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@mamimumemo2137" target="_blank" rel="noopener noreferrer">@mamimumemo2137</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@mamimumemo2137" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="aoharu14050">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@aoharu14050" target="_blank" rel="noopener noreferrer">@aoharu14050</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@aoharu14050" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="verity7533">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@verity7533" target="_blank" rel="noopener noreferrer">@verity7533</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@verity7533" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ryu_ryu1027.2tik">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ryu_ryu1027.2tik" target="_blank" rel="noopener noreferrer">@ryu_ryu1027.2tik</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ryu_ryu1027.2tik" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sethyoz">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sethyoz" target="_blank" rel="noopener noreferrer">@sethyoz</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sethyoz" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sillycatlovers1_">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sillycatlovers1_" target="_blank" rel="noopener noreferrer">@sillycatlovers1_</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sillycatlovers1_" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="1_bxyz">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@1_bxyz" target="_blank" rel="noopener noreferrer">@1_bxyz</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@1_bxyz" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user3675302906118">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user3675302906118" target="_blank" rel="noopener noreferrer">@user3675302906118</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user3675302906118" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nyankodaisensouosi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nyankodaisensouosi" target="_blank" rel="noopener noreferrer">@nyankodaisensouosi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nyankodaisensouosi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="wgwmtizxui8">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@wgwmtizxui8" target="_blank" rel="noopener noreferrer">@wgwmtizxui8</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@wgwmtizxui8" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="z4r0x_11">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@z4r0x_11" target="_blank" rel="noopener noreferrer">@z4r0x_11</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@z4r0x_11" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="mvs2.best">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@mvs2.best" target="_blank" rel="noopener noreferrer">@mvs2.best</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@mvs2.best" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="s1iqu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@s1iqu" target="_blank" rel="noopener noreferrer">@s1iqu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@s1iqu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kouyadouhuaikouka118.com">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kouyadouhuaikouka118.com" target="_blank" rel="noopener noreferrer">@kouyadouhuaikouka118.com</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kouyadouhuaikouka118.com" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="don_cabbage">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@don_cabbage" target="_blank" rel="noopener noreferrer">@don_cabbage</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@don_cabbage" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="discord">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@discord" target="_blank" rel="noopener noreferrer">@discord</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@discord" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="zatsugakuinu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@zatsugakuinu" target="_blank" rel="noopener noreferrer">@zatsugakuinu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@zatsugakuinu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nukko_ofgoat">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nukko_ofgoat" target="_blank" rel="noopener noreferrer">@nukko_ofgoat</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nukko_ofgoat" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="hebunzdowa_www">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@hebunzdowa_www" target="_blank" rel="noopener noreferrer">@hebunzdowa_www</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@hebunzdowa_www" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user561083570373">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user561083570373" target="_blank" rel="noopener noreferrer">@user561083570373</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user561083570373" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kemono_uwu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kemono_uwu" target="_blank" rel="noopener noreferrer">@kemono_uwu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kemono_uwu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="paonekucn019476251863726">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@paonekucn019476251863726" target="_blank" rel="noopener noreferrer">@paonekucn019476251863726</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@paonekucn019476251863726" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user5590986181583">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user5590986181583" target="_blank" rel="noopener noreferrer">@user5590986181583</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user5590986181583" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user8149932609659">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user8149932609659" target="_blank" rel="noopener noreferrer">@user8149932609659</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user8149932609659" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="aaaaahgeh5">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@aaaaahgeh5" target="_blank" rel="noopener noreferrer">@aaaaahgeh5</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@aaaaahgeh5" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="iruka_kamone">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@iruka_kamone" target="_blank" rel="noopener noreferrer">@iruka_kamone</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@iruka_kamone" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ona_0721">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ona_0721" target="_blank" rel="noopener noreferrer">@ona_0721</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ona_0721" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ftaq_kouwork">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ftaq_kouwork" target="_blank" rel="noopener noreferrer">@ftaq_kouwork</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ftaq_kouwork" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user28087262718455">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user28087262718455" target="_blank" rel="noopener noreferrer">@user28087262718455</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user28087262718455" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sunsunparadaisu5">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sunsunparadaisu5" target="_blank" rel="noopener noreferrer">@sunsunparadaisu5</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sunsunparadaisu5" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="grok_chickenhubowner">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@grok_chickenhubowner" target="_blank" rel="noopener noreferrer">@grok_chickenhubowner</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@grok_chickenhubowner" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="vrvrvrs0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@vrvrvrs0" target="_blank" rel="noopener noreferrer">@vrvrvrs0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@vrvrvrs0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ppppppppppppppp2531">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ppppppppppppppp2531" target="_blank" rel="noopener noreferrer">@ppppppppppppppp2531</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ppppppppppppppp2531" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yt_sentakudaniel">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yt_sentakudaniel" target="_blank" rel="noopener noreferrer">@yt_sentakudaniel</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yt_sentakudaniel" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="punchingbaghitbox">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@punchingbaghitbox" target="_blank" rel="noopener noreferrer">@punchingbaghitbox</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@punchingbaghitbox" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kisimenchanwakannai">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kisimenchanwakannai" target="_blank" rel="noopener noreferrer">@kisimenchanwakannai</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kisimenchanwakannai" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sime_sa_mon82">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sime_sa_mon82" target="_blank" rel="noopener noreferrer">@sime_sa_mon82</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sime_sa_mon82" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="love_tomato1212">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@love_tomato1212" target="_blank" rel="noopener noreferrer">@love_tomato1212</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@love_tomato1212" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="bubuzerajp">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@bubuzerajp" target="_blank" rel="noopener noreferrer">@bubuzerajp</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@bubuzerajp" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ozayoshi3">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ozayoshi3" target="_blank" rel="noopener noreferrer">@ozayoshi3</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ozayoshi3" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="jinjifushiguro0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@jinjifushiguro0" target="_blank" rel="noopener noreferrer">@jinjifushiguro0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@jinjifushiguro0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nakimshwkqt">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nakimshwkqt" target="_blank" rel="noopener noreferrer">@nakimshwkqt</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nakimshwkqt" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="masayosi670">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@masayosi670" target="_blank" rel="noopener noreferrer">@masayosi670</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@masayosi670" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="w208989">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@w208989" target="_blank" rel="noopener noreferrer">@w208989</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@w208989" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="yuzupiloveyou">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@yuzupiloveyou" target="_blank" rel="noopener noreferrer">@yuzupiloveyou</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@yuzupiloveyou" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user2284024996120">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user2284024996120" target="_blank" rel="noopener noreferrer">@user2284024996120</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user2284024996120" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="buildashogai">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@buildashogai" target="_blank" rel="noopener noreferrer">@buildashogai</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@buildashogai" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="im438641">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@im438641" target="_blank" rel="noopener noreferrer">@im438641</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@im438641" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ahirunosangurasu">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ahirunosangurasu" target="_blank" rel="noopener noreferrer">@ahirunosangurasu</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ahirunosangurasu" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="logfeetst">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@logfeetst" target="_blank" rel="noopener noreferrer">@logfeetst</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@logfeetst" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="emukundeltaman">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@emukundeltaman" target="_blank" rel="noopener noreferrer">@emukundeltaman</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@emukundeltaman" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="userkowh85ddu2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@userkowh85ddu2" target="_blank" rel="noopener noreferrer">@userkowh85ddu2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@userkowh85ddu2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="wacchi85">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@wacchi85" target="_blank" rel="noopener noreferrer">@wacchi85</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@wacchi85" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="seigi_masayoshi">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@seigi_masayoshi" target="_blank" rel="noopener noreferrer">@seigi_masayoshi</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@seigi_masayoshi" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="deleted___account133">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@deleted___account133" target="_blank" rel="noopener noreferrer">@deleted___account133</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@deleted___account133" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="_7cylm">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@_7cylm" target="_blank" rel="noopener noreferrer">@_7cylm</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@_7cylm" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="minhnguyenaxolotl">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@minhnguyenaxolotl" target="_blank" rel="noopener noreferrer">@minhnguyenaxolotl</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@minhnguyenaxolotl" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="numapo3">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@numapo3" target="_blank" rel="noopener noreferrer">@numapo3</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@numapo3" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="taxi3654">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@taxi3654" target="_blank" rel="noopener noreferrer">@taxi3654</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@taxi3654" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="mahou534">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@mahou534" target="_blank" rel="noopener noreferrer">@mahou534</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@mahou534" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="axgkx2">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@axgkx2" target="_blank" rel="noopener noreferrer">@axgkx2</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@axgkx2" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="biggo603">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@biggo603" target="_blank" rel="noopener noreferrer">@biggo603</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@biggo603" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="reotiktok0">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@reotiktok0" target="_blank" rel="noopener noreferrer">@reotiktok0</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@reotiktok0" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="short_joho">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@short_joho" target="_blank" rel="noopener noreferrer">@short_joho</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@short_joho" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user7175591595766">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user7175591595766" target="_blank" rel="noopener noreferrer">@user7175591595766</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user7175591595766" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="drr.r115">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@drr.r115" target="_blank" rel="noopener noreferrer">@drr.r115</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@drr.r115" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="nekoneko.k.k.k2013kuroio">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@nekoneko.k.k.k2013kuroio" target="_blank" rel="noopener noreferrer">@nekoneko.k.k.k2013kuroio</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@nekoneko.k.k.k2013kuroio" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sasamix_yuzupikami">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sasamix_yuzupikami" target="_blank" rel="noopener noreferrer">@sasamix_yuzupikami</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sasamix_yuzupikami" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="bacon74755">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@bacon74755" target="_blank" rel="noopener noreferrer">@bacon74755</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@bacon74755" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="pumpkinfujita">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@pumpkinfujita" target="_blank" rel="noopener noreferrer">@pumpkinfujita</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@pumpkinfujita" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="adgjp18">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@adgjp18" target="_blank" rel="noopener noreferrer">@adgjp18</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@adgjp18" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="user8621537456293">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@user8621537456293" target="_blank" rel="noopener noreferrer">@user8621537456293</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@user8621537456293" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ruru_nyan22">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ruru_nyan22" target="_blank" rel="noopener noreferrer">@ruru_nyan22</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ruru_nyan22" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="ki.chi582">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@ki.chi582" target="_blank" rel="noopener noreferrer">@ki.chi582</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@ki.chi582" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="poohchan21s">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@poohchan21s" target="_blank" rel="noopener noreferrer">@poohchan21s</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@poohchan21s" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="sasaki69jp">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@sasaki69jp" target="_blank" rel="noopener noreferrer">@sasaki69jp</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@sasaki69jp" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+    <article class="card" data-user="kame.dev">
+      <div class="avatar">♪</div>
+      <div class="info">
+        <div class="display">プロフィール情報を読み込み中…</div>
+        <a class="handle" href="https://www.tiktok.com/@kame.dev" target="_blank" rel="noopener noreferrer">@kame.dev</a>
+        <div class="status">待機中</div>
+      </div>
+      <a class="open" href="https://www.tiktok.com/@kame.dev" target="_blank" rel="noopener noreferrer">TikTokを開く</a>
+      <div class="embed"></div>
+    </article>
+</section>
+<p class="note">一括読み込みではTikTok公式のCreator Profile Embedを利用します。TikTok側の制限、埋め込み非対応、通信環境などにより、一部または全部のプロフィール情報・アイコンが表示されない場合があります。大量の埋め込みはページが重くなることがあります。</p>
+</main>
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const count=document.getElementById('count');
+const loadButton=document.getElementById('loadAll');
+let started=false;
+
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLocaleLowerCase();let n=0;
+ for(const card of cards){const ok=card.textContent.toLocaleLowerCase().includes(q);card.hidden=!ok;if(ok)n++;}
+ count.textContent=`${n} / ${cards.length}件`;
+});
+
+loadButton.addEventListener('click',()=>{
+ if(started)return;
+ started=true;loadButton.disabled=true;loadButton.textContent='一括読み込み中…';
+ let done=0;
+ for(const card of cards){
+   const user=card.dataset.user;
+   const embed=card.querySelector('.embed');
+   const quote=document.createElement('blockquote');
+   quote.className='tiktok-embed';
+   quote.setAttribute('cite',`https://www.tiktok.com/@${user}`);
+   quote.setAttribute('data-unique-id',user);
+   quote.setAttribute('data-embed-type','creator');
+   quote.style.cssText='max-width:720px;min-width:288px;';
+   const section=document.createElement('section');
+   const link=document.createElement('a');
+   link.href=`https://www.tiktok.com/@${user}`;
+   link.target='_blank';link.rel='noopener noreferrer';link.textContent=`@${user}`;
+   section.appendChild(link);quote.appendChild(section);embed.appendChild(quote);
+   card.querySelector('.status').textContent='埋め込みを送信済み';
+   done++;
+ }
+ count.textContent=`${done} / ${cards.length}件・埋め込みを読み込み中`;
+ const script=document.createElement('script');
+ script.src='https://www.tiktok.com/embed.js';script.async=true;
+ script.onload=()=>{count.textContent=`${cards.length}件・埋め込みスクリプト読み込み完了`;loadButton.textContent='読み込み済み';};
+ script.onerror=()=>{count.textContent='TikTok埋め込みスクリプトの読み込みに失敗しました';loadButton.disabled=false;loadButton.textContent='もう一度読み込む';started=false;};
+ document.head.appendChild(script);
+});
+</script>
+</body>
+</html>
