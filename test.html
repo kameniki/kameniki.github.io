@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+</head>
+<body>
+pong
+<script>
+const frames = [
+  "", "p|", "po|", "pon|", "pong|",
+  "pong", "pong|", "pon|", "po|", "p|", ""
+];
+let i = 0;
+setInterval(() => {
+  document.title = frames[i];
+  i = (i + 1) % frames.length;
+}, 350);
+</script>
+</body>
+</html>
