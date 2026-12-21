@@ -1835,6 +1835,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = "Turtle",
+	Icon = 76562005298017,
 	Footer = "Beijing visuals | V3.22.6 beta",
 	Size = computeWindowSize(),
 	Center = true,
@@ -2303,7 +2304,7 @@ do
 		corner.CornerRadius = UDim.new(0, 9)
 		corner.Parent = badge
 		local titleHolder = titleLabel.Parent
-		titleHolder.Size = UDim2.new(0, 300, 1, 0)
+		titleHolder.Size = UDim2.new(0, 345, 1, 0)
 		local layout = titleHolder:FindFirstChildOfClass("UIListLayout")
 		if layout then
 			layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
@@ -2339,7 +2340,7 @@ do
 		if searchBox and searchBox.Parent then
 			local wrapper = searchBox.Parent
 			wrapper.Position = UDim2.new(1, -49, 0.5, 0)
-			wrapper.Size = UDim2.new(1, -360, 1, -16)
+			wrapper.Size = UDim2.new(1, -405, 1, -16)
 			searchBox.Visible = w >= 560
 		end
 		local badge = main:FindFirstChild("SenseBadge", true)
