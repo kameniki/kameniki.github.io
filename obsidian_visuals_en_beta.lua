@@ -2291,7 +2291,7 @@ do
 		local turtleLabel = Instance.new("TextLabel")
 		turtleLabel.Name = "TurtleLabel"
 		turtleLabel.BackgroundTransparency = 1
-		turtleLabel.Size = UDim2.fromOffset(120, 38)
+		turtleLabel.Size = UDim2.fromOffset(108, 38)
 		turtleLabel.FontFace = fredoka
 		turtleLabel.Text = "Turtle"
 		turtleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -2317,7 +2317,7 @@ do
 		local layout = titleHolder:FindFirstChildOfClass("UIListLayout")
 		if layout then
 			layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
-			layout.Padding = UDim.new(0, 8)
+			layout.Padding = UDim.new(0, 4)
 		end
 		local pad = Instance.new("UIPadding")
 		pad.PaddingLeft = UDim.new(0, 10)
