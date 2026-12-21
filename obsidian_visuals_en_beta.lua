@@ -1825,11 +1825,23 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 -- Obsidian UI
 ----------------------------------------------------------------
+-- Turtle Sense UI: 画面サイズに応じてウィンドウサイズを決める
+local function computeWindowSize()
+	local vp = workspace.CurrentCamera.ViewportSize
+	local w = math.min(720, math.floor(vp.X * 0.92))
+	local h = math.min(560, math.floor(vp.Y * 0.88))
+	return UDim2.fromOffset(w, h)
+end
+
 local Window = Library:CreateWindow({
-	Title = t("Visuals"),
+	Title = "Turtle",
 	Footer = "Beijing visuals | V3.22.6 beta",
-	Icon = 76562005298017,
+	Size = computeWindowSize(),
+	Center = true,
 	AutoShow = true,
+	CornerRadius = 9,
+	DisableSearch = false,
+	GlobalSearch = true,
 	NotifySide = "Right",
 	ShowCustomCursor = true,
 })
@@ -2242,17 +2254,112 @@ task.spawn(function()
 	statsFpsConnection:Disconnect()
 end)
 
+-- Turtle Senseテーマ: 黒 + オレンジ(255,153,0)
 local BlackWhite = {
-	BackgroundColor = Color3.fromRGB(8, 8, 8),
+	BackgroundColor = Color3.fromRGB(0, 0, 0),
 	MainColor = Color3.fromRGB(18, 18, 18),
-	AccentColor = Color3.fromRGB(255, 255, 255),
-	OutlineColor = Color3.fromRGB(55, 55, 55),
-	FontColor = Color3.fromRGB(245, 245, 245),
+	AccentColor = Color3.fromRGB(255, 153, 0),
+	OutlineColor = Color3.fromRGB(128, 128, 128),
+	FontColor = Color3.fromRGB(255, 255, 255),
 	FontFace = Enum.Font.GothamBold,
 }
 
 Window:SetTheme(BlackWhite)
-Window:SetCornerRadius(14)
+Window:SetCornerRadius(9)
+
+-- Turtle Senseヘッダー後処理 (Senseバッジ / フォント / 検索バー位置 / リサイズ追従)
+do
+	local fredoka = Font.new("rbxasset://fonts/families/FredokaOne.json")
+	local pressStart = Font.new("rbxasset://fonts/families/PressStart2P.json")
+	local main = Library.ScreenGui:WaitForChild("Main")
+	main.BackgroundTransparency = 0.25
+
+	local titleLabel, footerLabel, searchBox
+	for _, obj in main:GetDescendants() do
+		if obj:IsA("TextLabel") and obj.Text == "Turtle" then
+			titleLabel = obj
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V3.22.6 beta" then
+			footerLabel = obj
+		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
+			searchBox = obj
+		end
+	end
+
+	if titleLabel then
+		titleLabel.FontFace = fredoka
+		titleLabel.TextSize = 36
+		titleLabel.Size = UDim2.new(0, 120, 1, 0)
+		local badge = Instance.new("TextLabel")
+		badge.Name = "SenseBadge"
+		badge.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
+		badge.BorderSizePixel = 0
+		badge.Size = UDim2.fromOffset(104, 38)
+		badge.FontFace = fredoka
+		badge.Text = "Sense"
+		badge.TextColor3 = Color3.fromRGB(0, 0, 0)
+		badge.TextSize = 32
+		badge.Parent = titleLabel.Parent
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 9)
+		corner.Parent = badge
+		local titleHolder = titleLabel.Parent
+		titleHolder.Size = UDim2.new(0, 300, 1, 0)
+		local layout = titleHolder:FindFirstChildOfClass("UIListLayout")
+		if layout then
+			layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+			layout.Padding = UDim.new(0, 8)
+		end
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 10)
+		pad.Parent = titleHolder
+	end
+
+	if footerLabel then
+		footerLabel.FontFace = pressStart
+		footerLabel.TextSize = 11
+		footerLabel.TextTransparency = 0
+	end
+
+	-- タブ名/説明をPressStart2Pに (一度だけ適用、テキストが変わってもフォントは残る)
+	for _, obj in main:GetDescendants() do
+		if obj:IsA("TextLabel") and obj ~= titleLabel and obj ~= footerLabel and obj.Name ~= "SenseBadge"
+			and obj.TextXAlignment == Enum.TextXAlignment.Left
+			and (obj.TextSize == 18 or obj.TextSize == 14) then
+			local parent = obj.Parent
+			local layout = parent and parent:FindFirstChildOfClass("UIListLayout")
+			if layout and layout.FillDirection == Enum.FillDirection.Vertical then
+				obj.FontFace = pressStart
+				obj.TextSize = obj.TextSize == 18 and 18 or 11
+			end
+		end
+	end
+
+	local function layoutHeader()
+		local w = main.AbsoluteSize.X
+		if searchBox and searchBox.Parent then
+			local wrapper = searchBox.Parent
+			wrapper.Position = UDim2.new(1, -49, 0.5, 0)
+			wrapper.Size = UDim2.new(1, -360, 1, -16)
+			searchBox.Visible = w >= 560
+		end
+		local badge = main:FindFirstChild("SenseBadge", true)
+		if badge then
+			badge.Visible = w >= 560
+		end
+	end
+	layoutHeader()
+
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		if not main.Parent then return end
+		local center = main.Position + UDim2.fromOffset(main.AbsoluteSize.X / 2, main.AbsoluteSize.Y / 2)
+		local size = computeWindowSize()
+		main.Size = size
+		main.Position = center - UDim2.fromOffset(size.X.Offset / 2, size.Y.Offset / 2)
+		local vp = workspace.CurrentCamera.ViewportSize
+		Library:SetDPIScale(vp.X < 700 and 75 or 100)
+		task.defer(layoutHeader)
+	end)
+end
 
 print("[ObsidianVisuals] loaded")
 
@@ -8306,6 +8413,11 @@ end
 		s = string.gsub(s, "ō", "ou")
 		local words = {}
 		for word in string.gmatch(s, "%S+") do
+			if string.find(word, "⓶", 1, true) then
+				-- 翻訳APIは「昔々」を "Mukashi ⓶" と返すので、直前の単語で置き換える
+				local prev = string.gsub(words[#words] or "", "[,.%?]$", "")
+				word = string.gsub(word, "⓶", prev)
+			end
 			if word == "wa" then
 				word = "ha"
 			elseif word == "e" then
