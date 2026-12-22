@@ -2347,11 +2347,18 @@ VisualsAPI.ApplyTurtleSense = function()
 	Library.GlobalSearch = true
 	pcall(function() Window:SetCompact(false) end)
 	pcall(function() Window:SetSidebarWidth(190) end)
+	if Library.GradientOverlay then Library.GradientOverlay.Visible = false end
+	if Library.TabButtons then
+		for _, entry in Library.TabButtons do
+			if entry.Label then entry.Label.Visible = true end
+			if entry.Icon then entry.Icon.Visible = true end
+		end
+	end
 	local main0 = Library.ScreenGui:WaitForChild("Main")
 	main0.Size = computeWindowSize()
 	main0.Position = UDim2.new(0.5, -main0.Size.X.Offset / 2, 0.5, -main0.Size.Y.Offset / 2)
 	local vp0 = workspace.CurrentCamera.ViewportSize
-	Library:SetDPIScale(vp0.X < 700 and 75 or 100)
+	Library:SetDPIScale(vp0.X < 700 and 75 or (vp0.X < 1200 and 85 or 100))
 	local fredoka = Font.new("rbxasset://fonts/families/FredokaOne.json")
 	local pressStart = Font.new("rbxasset://fonts/families/PressStart2P.json")
 	local main = Library.ScreenGui:WaitForChild("Main")
@@ -2359,7 +2366,7 @@ VisualsAPI.ApplyTurtleSense = function()
 
 	local titleLabel, footerLabel, searchBox
 	for _, obj in main:GetDescendants() do
-		if obj:IsA("TextLabel") and obj.Text == t("Visuals") then
+		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
 		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V3.22.6 beta" then
 			footerLabel = obj
@@ -2435,7 +2442,7 @@ VisualsAPI.ApplyTurtleSense = function()
 			local layout = parent and parent:FindFirstChildOfClass("UIListLayout")
 			if layout and layout.FillDirection == Enum.FillDirection.Vertical then
 				obj.FontFace = pressStart
-				obj.TextSize = obj.TextSize == 18 and 18 or 11
+				obj.TextSize = obj.TextSize == 18 and 15 or 10
 			end
 		end
 	end
@@ -2462,7 +2469,7 @@ VisualsAPI.ApplyTurtleSense = function()
 		main.Size = size
 		main.Position = center - UDim2.fromOffset(size.X.Offset / 2, size.Y.Offset / 2)
 		local vp = workspace.CurrentCamera.ViewportSize
-		Library:SetDPIScale(vp.X < 700 and 75 or 100)
+		Library:SetDPIScale(vp.X < 700 and 75 or (vp.X < 1200 and 85 or 100))
 		task.defer(layoutHeader)
 	end)
 end
